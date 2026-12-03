@@ -16,5 +16,13 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run check
       - run: bunx --bun tsc --noEmit
+      # Books and tax asserts, each on its own scratch PGlite database.
+      - name: Books checks
+        env:
+          SYNC_SCHEDULER: "off"
+        run: |
+          for name in books books-close books-export books-tax; do
+            DATABASE_URL="$RUNNER_TEMP/$name" bun "scripts/check-$name.ts"
+          done
       - run: bun run build
       - run: cd packages/cli && bun run build && bun run test
