@@ -24,7 +24,7 @@ Bun is the package manager and the runtime everywhere:
 - `bun run build` runs the app build. `bun build` is Bun's own bundler.
 - `postinstall` points `node_modules/.bin/intent` at `@tanstack/intent`. `@tanstack/devtools-vite` ships a broken `intent` bin, and Bun links that one otherwise.
 
-There is no test suite. Verify changes in the browser and with a production build when touching bundling, the database or `src/start.ts`. Books has assert scripts: `DATABASE_URL=/tmp/op-check SYNC_SCHEDULER=off bun scripts/check-books-tax.ts` (also `check-books`, `check-books-close`, `check-books-export`).
+There is no test suite. Verify changes in the browser and with a production build when touching bundling, the database or `src/start.ts`. Books has assert scripts, and CI runs all four: `DATABASE_URL=/tmp/op-check SYNC_SCHEDULER=off bun scripts/check-books-tax.ts` (also `check-books`, `check-books-close`, `check-books-export`).
 
 `biome.json` excludes every path under `.claude`, so `bun run check` inside a worktree in `.claude/worktrees/` checks nothing. Run Biome on each changed file through stdin there: `bunx biome check --write --stdin-file-path=<file> < <file>`.
 
