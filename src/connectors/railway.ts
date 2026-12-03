@@ -43,11 +43,18 @@ async function gql<T>(c: Credentials, query: string, variables: object) {
 		data?: T;
 		errors?: { message: string }[];
 	};
-	if (!res.ok || json.errors?.length)
+	if (!res.ok || json.errors?.length) {
+		const message = json.errors?.[0]?.message ?? `${res.status}`;
+		// A revoked or expired token comes back as HTTP 200 with a
+		// "Not Authorized" GraphQL error, not as a 401.
 		throw new ConnectorError(
-			json.errors?.[0]?.message ?? `${res.status}`,
+			message,
 			res.status,
+			res.status === 401 ||
+				res.status === 403 ||
+				/not authori[sz]ed|unauthori[sz]ed/i.test(message),
 		);
+	}
 	return json.data as T;
 }
 

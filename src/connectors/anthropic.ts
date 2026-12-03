@@ -75,6 +75,13 @@ export const anthropic = register({
 		const me = await getJson<{ name: string }>(`${BASE}/me`, {
 			headers: headers(c),
 		});
+		// /me has accepted keys the cost report then refuses with "The Admin
+		// API requires an Admin API key", so read one day of it here.
+		const today = new Date().toISOString().slice(0, 10);
+		await getJson<Report>(
+			`${BASE}/cost_report?starting_at=${addDays(today, -1)}T00:00:00Z&ending_at=${today}T00:00:00Z&bucket_width=1d&limit=1`,
+			{ headers: headers(c) },
+		);
 		return { label: me.name };
 	},
 	async fetchCosts(c, range: SyncRange) {

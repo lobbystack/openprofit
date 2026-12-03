@@ -37,6 +37,22 @@ async function teamId(c: Credentials) {
 	return u.user.defaultTeamId;
 }
 
+// FOCUS charges for [from, to), one JSON object per line. A token without
+// billing access to the team gets a 403 here even when /v2/user works.
+async function charges(c: Credentials, team: string, from: string, to: string) {
+	const res = await fetch(
+		`${BASE}/v1/billing/charges?teamId=${team}&from=${from}&to=${to}`,
+		{ headers: headers(c) },
+	);
+	if (!res.ok)
+		throw new ConnectorError(
+			`${res.status} ${await res.text().catch(() => "")}`.slice(0, 200),
+			res.status,
+			res.status === 401 || res.status === 403,
+		);
+	return res.text();
+}
+
 export const vercel = register({
 	id: "vercel",
 	name: "Vercel",
@@ -65,6 +81,15 @@ export const vercel = register({
 			headers: headers(c),
 		});
 		const team = await teamId(c);
+		// Read one day of charges so a token that can't see the team's
+		// billing fails here rather than on its first sync.
+		const today = Math.floor(Date.now() / DAY) * DAY;
+		await charges(
+			c,
+			team,
+			new Date(today - DAY).toISOString(),
+			new Date(today).toISOString(),
+		);
 		return { label: `${u.user.username} · ${team}` };
 	},
 	// FOCUS charges, one JSON object per line. One request covers at most a
@@ -87,16 +112,7 @@ export const vercel = register({
 		) {
 			const from = new Date(start).toISOString();
 			const to = new Date(Math.min(start + YEAR, end)).toISOString();
-			const res = await fetch(
-				`${BASE}/v1/billing/charges?teamId=${team}&from=${from}&to=${to}`,
-				{ headers: headers(c) },
-			);
-			if (!res.ok)
-				throw new ConnectorError(
-					`${res.status} ${await res.text().catch(() => "")}`.slice(0, 200),
-					res.status,
-				);
-			text += `${await res.text()}\n`;
+			text += `${await charges(c, team, from, to)}\n`;
 		}
 		const out: CostLine[] = [];
 		for (const line of text.split("\n")) {

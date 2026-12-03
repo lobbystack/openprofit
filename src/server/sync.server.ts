@@ -387,11 +387,39 @@ export async function syncConnection(
 					: "scheduled",
 			status: err instanceof ConnectorError ? err.status : undefined,
 			auth_error: err instanceof ConnectorError && err.auth,
+			reason: failureReason(err),
 			// False on backoff retries of a connection already failing.
 			first_failure: conn.status !== "error",
 		});
 		throw err;
 	}
+}
+
+// Why a sync failed, as a fixed code that is safe to send to analytics.
+// Provider messages can hold account or team names, so they never go out;
+// a provider's own snake_case error code (Vercel's `invalid_date_range`)
+// does.
+export function failureReason(err: unknown) {
+	const message = err instanceof Error ? err.message : String(err);
+	if (err instanceof ConnectorError) {
+		if (err.auth) return "auth";
+		if (err.status === 429) return "rate_limited";
+		if (err.status && err.status >= 500) return "provider_down";
+		const code = message.match(/"code"\s*:\s*"([a-z][a-z0-9_]{2,40})"/)?.[1];
+		if (code) return code;
+		return err.status ? `http_${err.status}` : "provider_error";
+	}
+	if (message.startsWith("FX ")) return "fx_rate";
+	if (/ciphertext|SECRET_KEY|decrypt|operation-specific reason/i.test(message))
+		return "credentials_unreadable";
+	if (
+		/fetch failed|ECONN|ETIMEDOUT|connection was closed|timed out/i.test(
+			message,
+		)
+	)
+		return "network";
+	if (err instanceof SyntaxError) return "bad_response";
+	return "other";
 }
 
 // A connection's first successful sync, and the workspace's activation: the
