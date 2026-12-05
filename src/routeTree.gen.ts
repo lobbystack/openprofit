@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as AppsRouteImport } from './routes/apps'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CliRouteImport } from './routes/cli'
 import { Route as CookiesRouteImport } from './routes/cookies'
@@ -79,6 +80,11 @@ const IndexRoute = IndexRouteImport.update({
 const AppRoute = AppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppsRoute = AppsRouteImport.update({
+  id: '/apps',
+  path: '/apps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChangelogRoute = ChangelogRouteImport.update({
@@ -382,6 +388,7 @@ const PWorkspaceProductOgDotpngRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
+  '/apps': typeof AppsRoute
   '/changelog': typeof ChangelogRoute
   '/cli': typeof CliRoute
   '/cookies': typeof CookiesRoute
@@ -444,6 +451,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/apps': typeof AppsRoute
   '/changelog': typeof ChangelogRoute
   '/cli': typeof CliRoute
   '/cookies': typeof CookiesRoute
@@ -506,6 +514,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
+  '/apps': typeof AppsRoute
   '/changelog': typeof ChangelogRoute
   '/cli': typeof CliRoute
   '/cookies': typeof CookiesRoute
@@ -571,6 +580,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/app'
+    | '/apps'
     | '/changelog'
     | '/cli'
     | '/cookies'
@@ -633,6 +643,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/apps'
     | '/changelog'
     | '/cli'
     | '/cookies'
@@ -694,6 +705,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/app'
+    | '/apps'
     | '/changelog'
     | '/cli'
     | '/cookies'
@@ -758,6 +770,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
+  AppsRoute: typeof AppsRoute
   ChangelogRoute: typeof ChangelogRoute
   CliRoute: typeof CliRoute
   CookiesRoute: typeof CookiesRoute
@@ -816,6 +829,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apps': {
+      id: '/apps'
+      path: '/apps'
+      fullPath: '/apps'
+      preLoaderRoute: typeof AppsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changelog': {
@@ -1305,6 +1325,7 @@ const ApiCliLoginRouteWithChildren = ApiCliLoginRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
+  AppsRoute: AppsRoute,
   ChangelogRoute: ChangelogRoute,
   CliRoute: CliRoute,
   CookiesRoute: CookiesRoute,

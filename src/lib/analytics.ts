@@ -129,6 +129,12 @@ export function onNavigate(path: string) {
 	void ph?.then((p) => record(p, path));
 }
 
+// An event from the browser, in whichever mode the page started (cookieless
+// for visitors). Dropped when PostHog is off or hasn't started yet.
+export function capture(event: string, props?: Record<string, unknown>) {
+	void ph?.then((p) => p.capture(event, props));
+}
+
 // From the app and onboarding: user id only, no email. The workspace is a
 // PostHog group. `on` is the user's Analytics switch.
 export function identify(
