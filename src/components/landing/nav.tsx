@@ -11,6 +11,7 @@ const LINKS = [
 	["Pricing", "/#pricing"],
 	["Docs", "/docs/connectors"],
 	["Blog", "/blog"],
+	["Apps", "/apps"],
 ];
 
 // Fixed, 56px, white, links 14px, Sign in bordered + Start free black, both 32px.
