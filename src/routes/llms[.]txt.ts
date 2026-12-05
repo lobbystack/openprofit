@@ -28,6 +28,11 @@ const BODY = [
 		"Revenue, costs and profit from products that publish their numbers, read from Stripe, OpenAI, Vercel and other provider APIs",
 	),
 	item(DATA.title, "/data", DATA.description),
+	item(
+		"Apps",
+		"/apps",
+		"Self-hosted apps and open-source alternatives to paid tools, by category, with prices and what each one replaces",
+	),
 	"",
 	"## Docs",
 	"",
