@@ -218,8 +218,8 @@ function AppsPage() {
 							</p>
 						) : selection.kind === "all" ? (
 							<p className="prose-landing mt-3 max-w-[560px]">
-								Every app our blog posts cover, with its price and what it
-								replaces.
+								Apps for your stack and your business, with their prices and
+								what each one replaces.
 							</p>
 						) : null}
 
