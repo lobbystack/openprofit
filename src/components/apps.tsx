@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { Badge } from "#/components/ui/badge";
 import {
 	type App,
@@ -6,6 +7,7 @@ import {
 	type CategoryId,
 	GROUPS,
 	type GroupId,
+	LIST_BY_SLUG,
 	LISTS,
 } from "#/lib/apps";
 
@@ -13,14 +15,20 @@ import {
 
 // The blog's logo-row tile: 40px, hairline border, the logo at 22px or
 // covering the tile, with a dark-theme variant when the brand has one.
-export function LogoTile({ logo }: { logo: App["logo"] }) {
+export function LogoTile({
+	logo,
+	eager = false,
+}: {
+	logo: App["logo"];
+	eager?: boolean;
+}) {
 	const img = (src: string, cls: string) => (
 		<img
 			src={src}
 			alt=""
 			width={logo.fill ? 40 : 22}
 			height={logo.fill ? 40 : 22}
-			loading="lazy"
+			loading={eager ? "eager" : "lazy"}
 			decoding="async"
 			className={`${logo.fill ? "size-full object-cover" : "size-[22px] object-contain"} ${cls}`}
 		/>
@@ -39,18 +47,25 @@ export function LogoTile({ logo }: { logo: App["logo"] }) {
 	);
 }
 
-export function AppCard({ app }: { app: App }) {
+// The card links to the app's site; the line under it links to the post
+// that covers the app, so the directory passes crawlers on to the blog.
+export function AppCard({ app, eager }: { app: App; eager?: boolean }) {
+	const post = app.posts.map((p) => LIST_BY_SLUG.get(p)).find(Boolean);
 	return (
-		<a
-			href={app.url}
-			target="_blank"
-			rel="noopener"
-			className="flex w-full flex-col rounded-xl border border-line bg-card p-4 transition-colors duration-150 hover:border-line-strong"
-		>
+		<div className="relative flex w-full flex-col rounded-xl border border-line bg-card p-4 transition-colors duration-150 hover:border-line-strong">
 			<div className="flex items-center gap-3">
-				<LogoTile logo={app.logo} />
+				<LogoTile logo={app.logo} eager={eager} />
 				<div className="min-w-0">
-					<h3 className="truncate text-[15px]">{app.name}</h3>
+					<h3 className="truncate text-[15px]">
+						<a
+							href={app.url}
+							target="_blank"
+							rel="noopener"
+							className="after:absolute after:inset-0 after:rounded-xl"
+						>
+							{app.name}
+						</a>
+					</h3>
 					<p className="truncate text-[12px] text-text-3">
 						{CATEGORIES[app.category]}
 					</p>
@@ -67,7 +82,16 @@ export function AppCard({ app }: { app: App }) {
 					)}
 				</div>
 			)}
-		</a>
+			{post && (
+				<Link
+					to="/blog/$slug"
+					params={{ slug: post.slug }}
+					className="relative mt-3 truncate text-[12px] text-text-3 underline-offset-4 hover:text-ink hover:underline"
+				>
+					Featured in {post.label}
+				</Link>
+			)}
+		</div>
 	);
 }
 
@@ -139,17 +163,26 @@ export function AppsSidebar({
 							{LIST_GROUPS[g]}
 						</li>
 						{LISTS.filter((l) => l.group === g).map((l) => (
-							<li key={l.slug}>
+							<li key={l.slug} className="flex items-center gap-1">
 								<Link
 									to="/apps"
 									search={{ list: l.slug }}
-									className={item}
+									className={`${item} min-w-0 flex-1`}
 									data-on={
 										selection.kind === "list" && selection.slug === l.slug
 									}
 									onClick={onPick}
 								>
 									{l.label}
+								</Link>
+								<Link
+									to="/blog/$slug"
+									params={{ slug: l.slug }}
+									aria-label={`Read ${l.title}`}
+									title="Read the post"
+									className="shrink-0 rounded-md p-1 text-text-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink"
+								>
+									<ArrowUpRight size={13} aria-hidden />
 								</Link>
 							</li>
 						))}

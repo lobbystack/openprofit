@@ -21,8 +21,9 @@ import { normalizeQuery, queryWords, searchApps } from "#/lib/app-search";
 import { APP_BY_SLUG, APPS, type App, LIST_BY_SLUG } from "#/lib/apps";
 import { rerankAppSearch } from "#/server/apps.functions";
 
+const TITLE = "Self-hosted apps and open-source alternatives · OpenProfit";
 const DESCRIPTION =
-	"Apps for builders and small businesses, from frameworks and hosting to AI receptionists and homelab apps, with prices and what each replaces.";
+	"Self-hosted apps and open-source alternatives to paid tools, from frameworks and hosting to AI receptionists, with prices and what each one replaces.";
 
 // The directory as schema.org ItemList, on /apps only.
 const ITEM_LIST = JSON.stringify({
@@ -35,7 +36,7 @@ const ITEM_LIST = JSON.stringify({
 		"@type": "ListItem",
 		position: i + 1,
 		name: a.name,
-		url: a.url,
+		url: a.posts[0] ? `${SITE_URL}/blog/${a.posts[0]}` : a.url,
 	})),
 });
 
@@ -57,9 +58,10 @@ export const Route = createFileRoute("/apps")({
 	head: ({ match }) => {
 		const { q, category, list } = match.search;
 		const base = seo({
-			title: "Apps · OpenProfit",
+			title: TITLE,
 			description: DESCRIPTION,
 			path: "/apps",
+			image: `${SITE_URL}/og-apps.png`,
 		});
 		if (!q && !category && !list) return base;
 		// Searches and filters are views of /apps: crawlers follow their links
@@ -191,7 +193,7 @@ function AppsPage() {
 	const heading =
 		selection.kind === "category"
 			? CATEGORIES[selection.id]
-			: (list?.title ?? "Apps");
+			: (list?.title ?? "Self-hosted apps and open-source alternatives");
 
 	return (
 		<>
@@ -309,9 +311,10 @@ function AppsPage() {
 						)}
 						{results.length ? (
 							<ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-								{results.map((a) => (
+								{results.map((a, i) => (
 									<li key={a.slug} className="flex">
-										<AppCard app={a} />
+										{/* The first rows show on load, so their logos skip lazy loading. */}
+										<AppCard app={a} eager={i < 12} />
 									</li>
 								))}
 							</ul>
