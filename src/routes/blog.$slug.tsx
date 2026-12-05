@@ -36,6 +36,20 @@ export const Route = createFileRoute("/blog/$slug")({
 										name: "Lobbystack Inc.",
 									},
 								},
+								// Read by AI answer engines; Google shows FAQ results
+								// only for government and health sites.
+								...(p.faq.length
+									? [
+											{
+												"@type": "FAQPage",
+												mainEntity: p.faq.map(({ q, a }) => ({
+													"@type": "Question",
+													name: q,
+													acceptedAnswer: { "@type": "Answer", text: a },
+												})),
+											},
+										]
+									: []),
 							],
 						}),
 					],

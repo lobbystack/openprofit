@@ -46,7 +46,12 @@ export const getPost = createServerFn({ method: "GET" })
 	.handler(({ data }) => {
 		const p = POSTS.find((x) => x.slug === data);
 		if (!p) throw notFound();
-		return { ...page(p), date: p.meta.date, author: p.meta.author };
+		return {
+			...page(p),
+			date: p.meta.date,
+			author: p.meta.author,
+			faq: faqOf(p.body),
+		};
 	});
 
 export const getPosts = createServerFn({ method: "GET" }).handler(() =>
