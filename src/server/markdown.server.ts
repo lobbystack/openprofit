@@ -1,4 +1,5 @@
 import home from "#/content/home.md?raw";
+import { APP_BY_SLUG, APPS, CATEGORIES, GROUPS, LISTS } from "#/lib/apps";
 import {
 	CHANGELOG,
 	COMPARISONS,
@@ -29,6 +30,45 @@ const blogIndex = [
 	),
 ].join("\n");
 
+const appLine = (slug: string) => {
+	const a = APP_BY_SLUG.get(slug);
+	if (!a) return "";
+	const notes = [
+		a.price,
+		a.replaces.length ? `replaces ${a.replaces.join(", ")}` : "",
+		a.openSource ? "open source" : "",
+		a.selfHostable ? "self-hostable" : "",
+		a.connects ? "connects to OpenProfit" : "",
+	].filter(Boolean);
+	return `- [${a.name}](${a.url}): ${a.summary}${notes.length ? ` (${notes.join("; ")})` : ""}`;
+};
+
+const appsIndex = [
+	"# Apps",
+	"",
+	"Every app our blog posts cover, with its price and what it replaces.",
+	...GROUPS.flatMap((g) => [
+		"",
+		`## ${g.label}`,
+		...g.categories.flatMap((c) => [
+			"",
+			`### ${CATEGORIES[c]}`,
+			"",
+			...APPS.filter((a) => a.category === c).map((a) => appLine(a.slug)),
+		]),
+	]),
+	"",
+	"## Lists",
+	...LISTS.flatMap((l) => [
+		"",
+		`### ${l.title}`,
+		"",
+		`From [the post](https://openprofit.dev/blog/${l.slug}).`,
+		"",
+		...l.apps.map(appLine),
+	]),
+].join("\n");
+
 // Markdown version of a public page, or null when the page has none.
 // Pages with live data (/open, /p/...) need the database, which this file
 // can't import, so their routes answer `Accept: text/markdown` themselves.
@@ -38,6 +78,7 @@ export function markdownFor(path: string): string | null {
 	if (p === "/integrations") return integrationsIndex;
 	if (p === "/changelog") return CHANGELOG.body;
 	if (p === "/blog") return blogIndex;
+	if (p === "/apps") return appsIndex;
 	if (p === "/privacy") return LEGAL_MD.privacy;
 	if (p === "/terms") return LEGAL_MD.terms;
 	if (p === "/cookies") return LEGAL_MD.cookies;

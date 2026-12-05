@@ -13,6 +13,7 @@ const COLUMNS: [string, [string, string][]][] = [
 			["Pricing", "/#pricing"],
 			["Changelog", "/changelog"],
 			["Blog", "/blog"],
+			["Apps", "/apps"],
 		],
 	],
 	[

@@ -85,6 +85,7 @@ Before editing files for a substantial task:
 
 - Docs: `src/docs/*.md` (order in `src/lib/docs.ts`). Marketing pages: `src/content/integrations/*.md`, `src/content/compare/*.md`, `src/content/changelog.md`, blog posts in `src/content/blog/*.md` (front matter `title`, `description`, `date`, `author`; listed newest first at /blog), with `key: value` front matter, loaded by `src/lib/content.ts` (server-only) and served to route loaders by `src/server/content.functions.ts`, so markdown and `marked` stay out of the client bundle. Legal: `src/legal/*.md`.
 - Public pages use `seo()` from `src/lib/app.ts` for title, description, canonical and social tags. App, login and onboarding use `NOINDEX`. `src/routes/sitemap[.]xml.ts` lists static pages plus public product pages from the db; add new public routes there.
+- App directory (/apps): the catalog in `src/lib/apps.ts` holds every app the blog posts cover, with facts from those posts only; update it when a post adds or changes an app. Categories live in `src/lib/app-categories.ts` because route config, which ships in the main bundle, reads them. MiniSearch (`src/lib/app-search.ts`) answers each keystroke, and `src/server/apps.server.ts` re-ranks longer searches with OpenAI's Decisions API when `OPENAI_API_KEY` is set. Searches and filters are search params, rendered on the server with `noindex, follow` and a canonical to /apps.
 - Comparison pages state competitor facts only from their official pages, cite them, and say "Not listed" rather than "not offered".
 
 ## Design rules

@@ -8,7 +8,7 @@ import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
 const PRERENDER =
-	/^\/(|changelog|privacy|terms|cookies|security|integrations|blog|(docs|integrations|compare|blog)\/[\w-]+)\/?$/;
+	/^\/(|changelog|privacy|terms|cookies|security|integrations|blog|apps|(docs|integrations|compare|blog)\/[\w-]+)\/?$/;
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },

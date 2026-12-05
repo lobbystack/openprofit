@@ -50,7 +50,10 @@ const edge = defineMiddleware(async (event) => {
 		});
 	}
 	const link = `<${url.pathname}>; rel="alternate"; type="text/markdown", </docs/self-host>; rel="service-doc"`;
-	const page = await prerendered(url.pathname.replace(/\/+$/, ""));
+	const path = url.pathname.replace(/\/+$/, "");
+	// /apps puts its search params in the head (searches and filters are
+	// noindex), so those URLs render on the server.
+	const page = path === "/apps" && url.search ? null : await prerendered(path);
 	if (!page) {
 		event.res.headers.append("Link", link);
 		event.res.headers.append("Vary", "Accept");

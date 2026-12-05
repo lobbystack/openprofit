@@ -12,6 +12,7 @@ const STATIC = [
 	...DOCS.map((d) => `/docs/${d.slug}`),
 	"/blog",
 	...POSTS.map((p) => `/blog/${p.slug}`),
+	"/apps",
 	"/changelog",
 	"/privacy",
 	"/terms",
