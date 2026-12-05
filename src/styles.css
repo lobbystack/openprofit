@@ -255,7 +255,20 @@
   & ol { list-style: decimal; }
   & li { margin: 4px 0; }
   & small { display: block; margin-top: 32px; font-size: 12px; line-height: 1.5; color: var(--text-3); }
+  /* Website screenshots in list posts. */
+  & img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; margin: 4px 0; }
+  /* List posts open with the hook under the title, then a row of the tools' logos. */
+  & .post-hook { font-size: 17px; line-height: 1.5; color: var(--text-2); margin: -8px 0 20px; }
+  & .post-logos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
+  & .post-logos span { display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-1); }
+  & .post-logos img { width: 24px; height: 24px; border: 0; border-radius: 0; margin: 0; }
+  & .post-logos .fill img { width: 100%; height: 100%; }
+  & .post-logos .logo-dark { display: none; }
 }
+
+/* A logo with a dark-theme variant swaps it in with the theme. */
+.dark .post-logos .logo-light { display: none; }
+.dark .post-logos .logo-dark { display: block; }
 
 /* Interaction and accessibility, applied system-wide. */
 @layer base {
