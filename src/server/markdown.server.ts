@@ -45,8 +45,6 @@ const appLine = (slug: string) => {
 
 const appsIndex = [
 	"# Apps",
-	"",
-	"Apps for your stack and your business, with their prices and what each one replaces.",
 	...GROUPS.flatMap((g) => [
 		"",
 		`## ${g.label}`,

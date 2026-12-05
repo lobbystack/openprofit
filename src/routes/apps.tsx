@@ -216,11 +216,6 @@ function AppsPage() {
 									Read the post
 								</Link>
 							</p>
-						) : selection.kind === "all" ? (
-							<p className="prose-landing mt-3 max-w-[560px]">
-								Apps for your stack and your business, with their prices and
-								what each one replaces.
-							</p>
 						) : null}
 
 						<div className="mt-8 flex gap-2">
