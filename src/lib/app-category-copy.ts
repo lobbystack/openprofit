@@ -460,8 +460,8 @@ const PICKS: Record<CategoryId, { app: string; why: string }> = {
 		why: "A free, open-source React framework with the biggest community. Your pages, dashboard and API ship as one app, so there's one thing to deploy.",
 	},
 	hosting: {
-		app: "coolify",
-		why: "Deploys apps, databases and 360+ one-click services to your own server on every git push, with SSL set up for you. Free to self-host.",
+		app: "dokploy",
+		why: "Turns a $4.54-a-month VPS into your own Vercel, with deploys on every push, SSL and database backups. Free to self-host.",
 	},
 	databases: {
 		app: "postgres",
