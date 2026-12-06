@@ -47,7 +47,7 @@ It's free and MIT open source. If you want your folder on a second device, you c
 
 [Jan](https://www.jan.ai/) is an open-source ChatGPT replacement that runs on your own computer. You download open models like Llama, Gemma or Qwen, and your chats stay on your machine.
 
-It's free and Apache-2.0 licensed. ChatGPT is a cloud service with [paid plans](https://openai.com/chatgpt/pricing/), and Jan has none to buy.
+It's free and Apache-2.0 licensed, while ChatGPT runs in the cloud with [paid plans](https://openai.com/chatgpt/pricing/).
 
 ## LocalSend, instead of AirDrop
 
