@@ -364,6 +364,94 @@ export const REPLACED_TOOLS: ReplacedTool[] = [
 			},
 		],
 	},
+	{
+		slug: "zapier",
+		name: "Zapier",
+		aliases: ["Zapier"],
+		keyword: "zapier alternatives",
+		title: "Zapier alternatives: 3 options, with prices",
+		description:
+			"Zapier alternatives with prices: n8n and Activepieces are free to self-host, and Gumloop builds AI agents from plain words for $37 a month after a free trial.",
+		h1: "3 Zapier alternatives, with prices",
+		intro:
+			"The Zapier alternatives below are n8n, Activepieces and Gumloop. n8n and Activepieces are free to self-host. Gumloop builds an AI agent from a chore you describe in plain words, and Pro costs $37 a month after a 14-day free trial. Zapier's paid plans start at $19.99 a month for 750 tasks.",
+		cost: "Zapier's free plan covers 100 tasks a month, and its paid plans start at $19.99 a month for 750 tasks.",
+		alternatives: [
+			{
+				app: "gumloop",
+				post: "best-ai-tools-small-business-autopilot",
+				why: "Gumloop builds the AI agent for a chore when you describe the chore in plain words. The agent runs inside the apps you already use. Pro costs $37 a month after a 14-day free trial.",
+			},
+			{
+				app: "n8n",
+				post: "self-hosted-alternatives-to-paid-tools",
+				why: "n8n builds automations and AI agents on a visual canvas, connected to Stripe, Slack and 1,500 more services. The community edition is free to self-host, so you never pay per task. Plan on about 420 MB of RAM for it.",
+			},
+			{
+				app: "activepieces",
+				post: "agency-software-open-source",
+				why: "Activepieces automates client busywork, from new lead alerts to follow-up emails, across more than 770 apps. Every piece is MIT-licensed, and you can host it yourself for free.",
+			},
+		],
+		faq: [
+			{
+				q: "What is a free alternative to Zapier?",
+				a: "n8n or Activepieces. Both are free to self-host, so you never pay per task.",
+			},
+			{
+				q: "Can I build automations without wiring steps together?",
+				a: "Gumloop builds the AI agent when you describe the chore in plain words. Pro costs $37 a month after a 14-day free trial.",
+			},
+			{
+				q: "How much does Zapier cost?",
+				a: "Zapier's free plan covers 100 tasks a month. Paid plans start at $19.99 a month for 750 tasks.",
+			},
+		],
+	},
+	{
+		slug: "quickbooks",
+		name: "QuickBooks",
+		aliases: ["QuickBooks"],
+		keyword: "quickbooks alternatives",
+		title: "QuickBooks alternatives: 3 options, with prices",
+		description:
+			"QuickBooks alternatives with prices: Wave is free, Bigcapital is free when you host it yourself, and Digits is accounting built on AI with a 30-day free trial.",
+		h1: "3 QuickBooks alternatives, with prices",
+		intro:
+			"The QuickBooks alternatives below are Wave, Bigcapital and Digits. Wave has a free plan with unlimited invoices and estimates, and Bigcapital is free when you host it yourself. Digits is accounting built on AI, with a 30-day free trial. QuickBooks' Simple Start plan costs $38 a month.",
+		cost: "QuickBooks' Simple Start plan costs $38 a month.",
+		alternatives: [
+			{
+				app: "digits",
+				post: "best-ai-tools-small-business-autopilot",
+				why: "Digits is accounting built on AI from day one. One customer on its site says bookkeeping that took four hours a day now takes 15 to 20 minutes. You can try it free for 30 days.",
+			},
+			{
+				app: "wave",
+				post: "business-stack-clickup-wave-rippling",
+				why: "Wave is accounting like QuickBooks on a free plan. You send unlimited invoices and estimates and track income and expenses, so you're ready at tax time.",
+			},
+			{
+				app: "bigcapital",
+				post: "free-microsoft-office-quickbooks-wordpress-alternatives",
+				why: "Bigcapital handles your bookkeeping and reports, and it's free when you host it yourself.",
+			},
+		],
+		faq: [
+			{
+				q: "What is a free alternative to QuickBooks?",
+				a: "Wave has a free plan with unlimited invoices and estimates. Bigcapital is free when you host it yourself.",
+			},
+			{
+				q: "Is there an AI alternative to QuickBooks?",
+				a: "Digits is accounting built on AI from day one, with a 30-day free trial.",
+			},
+			{
+				q: "How much does QuickBooks cost?",
+				a: "QuickBooks' Simple Start plan costs $38 a month.",
+			},
+		],
+	},
 ];
 
 export const REPLACED_TOOL_BY_SLUG = new Map(
