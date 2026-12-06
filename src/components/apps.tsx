@@ -17,26 +17,33 @@ import {
 
 // The blog's logo-row tile: 40px, hairline border, the logo at 22px or
 // covering the tile, with a dark-theme variant when the brand has one.
+// `small` is a 28px tile, for a logo inline with a heading.
 export function LogoTile({
 	logo,
 	eager = false,
+	small = false,
 }: {
 	logo: App["logo"];
 	eager?: boolean;
+	small?: boolean;
 }) {
+	const tile = small ? 28 : 40;
+	const glyph = small ? 16 : 22;
 	const img = (src: string, cls: string) => (
 		<img
 			src={src}
 			alt=""
-			width={logo.fill ? 40 : 22}
-			height={logo.fill ? 40 : 22}
+			width={logo.fill ? tile : glyph}
+			height={logo.fill ? tile : glyph}
 			loading={eager ? "eager" : "lazy"}
 			decoding="async"
-			className={`${logo.fill ? "size-full object-cover" : "size-[22px] object-contain"} ${cls}`}
+			className={`${logo.fill ? "size-full object-cover" : small ? "size-4 object-contain" : "size-[22px] object-contain"} ${cls}`}
 		/>
 	);
 	return (
-		<span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-[10px] border border-line bg-surface-1">
+		<span
+			className={`grid shrink-0 place-items-center overflow-hidden border border-line bg-surface-1 ${small ? "size-7 rounded-[7px]" : "size-10 rounded-[10px]"}`}
+		>
 			{logo.dark ? (
 				<>
 					{img(logo.light, "dark:hidden")}

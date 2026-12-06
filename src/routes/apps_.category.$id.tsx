@@ -155,8 +155,8 @@ function CategoryPage() {
 									className={`${h2} flex flex-wrap items-center gap-x-3 gap-y-2`}
 								>
 									Our recommendation:
-									<span className="flex items-center gap-3">
-										<LogoTile logo={page.pick.app.logo} eager />
+									<span className="flex items-center gap-2">
+										<LogoTile logo={page.pick.app.logo} eager small />
 										{hasPage(page.pick.app) ? (
 											<Link
 												to="/apps/$slug"
