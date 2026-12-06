@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import { AppCard, AppsSidebar } from "#/components/apps";
+import { AppCard, AppsSidebar, LogoTile } from "#/components/apps";
 import { Footer } from "#/components/landing/footer";
 import { Nav } from "#/components/landing/nav";
 import {
@@ -20,6 +20,7 @@ import {
 	CATEGORIES,
 	type CategoryId,
 	GROUPS,
+	hasPage,
 	LISTS,
 } from "#/lib/apps";
 import { getAppCategoryPage } from "#/server/app-categories.functions";
@@ -147,6 +148,37 @@ function CategoryPage() {
 									</span>
 								))}
 							</p>
+						)}
+						{page.pick && (
+							<div className="mt-8 flex max-w-[640px] items-start gap-4 rounded-xl border border-line bg-card p-5">
+								<LogoTile logo={page.pick.app.logo} eager />
+								<div className="min-w-0">
+									<p className="text-[13px] text-text-3">Our recommendation</p>
+									<p className="mt-0.5 text-[17px]">
+										{hasPage(page.pick.app) ? (
+											<Link
+												to="/apps/$slug"
+												params={{ slug: page.pick.app.slug }}
+												className="underline-offset-4 hover:underline"
+											>
+												{page.pick.app.name}
+											</Link>
+										) : (
+											<a
+												href={page.pick.app.url}
+												target="_blank"
+												rel="noopener"
+												className="underline-offset-4 hover:underline"
+											>
+												{page.pick.app.name}
+											</a>
+										)}
+									</p>
+									<p className="mt-1 text-[14px] text-text-2">
+										{page.pick.why}
+									</p>
+								</div>
+							</div>
 						)}
 
 						<section className="mt-12">

@@ -85,6 +85,9 @@ const categoryPage = (id: string) => {
 		"",
 		p.intro,
 		"",
+		...(p.pick
+			? [`Our recommendation: **${p.pick.app.name}**. ${p.pick.why}`, ""]
+			: []),
 		"## Compare",
 		"",
 		"| App | What it does | Price | Open source | Self-hostable |",

@@ -5,7 +5,14 @@
 // catalog, so they follow it.
 
 import { CATEGORY_PAGE_IDS } from "./app-category-pages";
-import { APPS, type App, CATEGORIES, type CategoryId, GROUPS } from "./apps";
+import {
+	APP_BY_SLUG,
+	APPS,
+	type App,
+	CATEGORIES,
+	type CategoryId,
+	GROUPS,
+} from "./apps";
 
 type Stats = { n: number; openSource: number; selfHostable: number };
 
@@ -444,6 +451,87 @@ const COPY: Record<CategoryId, Copy> = {
 	},
 };
 
+// "Our recommendation" at the top of each category page: one app and why,
+// from the catalog's facts.
+const PICKS: Record<CategoryId, { app: string; why: string }> = {
+	frameworks: {
+		app: "tanstack-start",
+		why: "Your frontend and backend in one React app, free, and it uses less memory than Next.js, so your app fits a smaller server.",
+	},
+	hosting: {
+		app: "dokploy",
+		why: "Turns a $4.54-a-month VPS into your own Vercel, with deploys on every push, SSL and database backups. Free to self-host.",
+	},
+	databases: {
+		app: "postgres",
+		why: "Free, runs on your server next to your app, and OpenAI scaled it to 800 million ChatGPT users.",
+	},
+	auth: {
+		app: "better-auth",
+		why: "Free and open source, with passkeys, magic links and Google sign-in. Your users stay in your own database, so you never pay per user.",
+	},
+	email: {
+		app: "resend",
+		why: "One API call sends an email once you connect your domain, and the free plan covers 3,000 emails a month.",
+	},
+	analytics: {
+		app: "posthog",
+		why: "Product analytics, web analytics, session replay and error tracking in one tool, free for 1 million events a month.",
+	},
+	payments: {
+		app: "stripe",
+		why: "No setup or monthly fees. You pay 2.9% + 30¢ when you make a sale.",
+	},
+	ai: {
+		app: "ai-sdk",
+		why: "Builds AI agents with tools in TypeScript, free and open source.",
+	},
+	"coding-agents": {
+		app: "opencode",
+		why: "Open source, with free models to start and your own key for Claude, GPT or Gemini when you want more.",
+	},
+	"dev-tools": {
+		app: "uv",
+		why: "Installs Python packages 10 to 100 times faster than pip and replaces pip, poetry, pyenv and virtualenv in one tool.",
+	},
+	voice: {
+		app: "gpt-live",
+		why: "Listens while it talks, so callers can cut in like they would with a person, for a flat 5¢ a minute.",
+	},
+	home: {
+		app: "home-assistant",
+		why: "One free app for lights, locks, thermostats and cameras from over 1,000 brands, with your data kept at home.",
+	},
+	privacy: {
+		app: "vaultwarden",
+		why: "A free password server you run yourself that works with the official Bitwarden apps and browser extensions.",
+	},
+	office: {
+		app: "craft-apps",
+		why: "Free, open-source apps that open your Word, Excel and PowerPoint files, so you can drop the Microsoft Office subscription.",
+	},
+	design: {
+		app: "filmcraft",
+		why: "Cuts, color-grades and mixes video on a pro timeline, free and open source, in place of a Premiere Pro subscription.",
+	},
+	"small-business": {
+		app: "wave",
+		why: "Accounting on a free plan, with unlimited invoices and estimates. QuickBooks Simple Start costs $38 a month.",
+	},
+	agencies: {
+		app: "n8n",
+		why: "Builds automations and AI agents on a visual canvas, connected to 1,500 services. Free to self-host, so you never pay per task.",
+	},
+	contractors: {
+		app: "companycam",
+		why: "Files every job photo in its project and sends customers a timeline or an AI-written report.",
+	},
+	"ai-receptionists": {
+		app: "lobbystack",
+		why: "Answers calls and website chats 24/7 and books appointments into your calendar. Open source, free to self-host, or $30 a month hosted.",
+	},
+};
+
 export type CategoryPage = {
 	id: CategoryId;
 	label: string;
@@ -453,6 +541,13 @@ export type CategoryPage = {
 	intro: string;
 	faq: { q: string; a: string }[];
 	apps: App[];
+	pick?: { app: App; why: string };
+};
+
+const pickFor = (id: CategoryId) => {
+	const p = PICKS[id];
+	const app = APP_BY_SLUG.get(p.app);
+	return app ? { app, why: p.why } : undefined;
 };
 
 export const CATEGORY_PAGES: CategoryPage[] = GROUPS.flatMap((g) =>
@@ -474,6 +569,7 @@ export const CATEGORY_PAGES: CategoryPage[] = GROUPS.flatMap((g) =>
 				}),
 				faq: c.faq,
 				apps,
+				pick: pickFor(id),
 			},
 		];
 	}),

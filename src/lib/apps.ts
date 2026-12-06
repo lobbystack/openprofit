@@ -691,7 +691,7 @@ export const APPS: App[] = [
 			"Sends email from your app with one API call once you connect your domain.",
 		tagline: "email from your app with one API call",
 		about:
-			"Resend sends email from your app with one API call once you connect your domain. The free plan covers 3,000 emails a month, up to 100 a day, enough for sign-in links and receipts in your first months. It's the posts' pick over SendGrid.",
+			"Resend sends email from your app with one API call once you connect your domain. The free plan covers 3,000 emails a month, up to 100 a day, enough for sign-in links and receipts in your first months.",
 		category: "email",
 		tags: ["saas", "transactional-email", "free-plan"],
 		price: "Free up to 3,000 emails a month",
