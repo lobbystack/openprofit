@@ -451,16 +451,17 @@ const COPY: Record<CategoryId, Copy> = {
 	},
 };
 
-// "Our recommendation" at the top of each category page: one app and why,
-// from the catalog's facts.
+// "Our recommendation" on each category page: the most user-friendly,
+// affordable and community-loved app in the category, with why, from the
+// catalog's facts.
 const PICKS: Record<CategoryId, { app: string; why: string }> = {
 	frameworks: {
-		app: "tanstack-start",
-		why: "Your frontend and backend in one React app, free, and it uses less memory than Next.js, so your app fits a smaller server.",
+		app: "nextjs",
+		why: "A free, open-source React framework with the biggest community. Your pages, dashboard and API ship as one app, so there's one thing to deploy.",
 	},
 	hosting: {
-		app: "dokploy",
-		why: "Turns a $4.54-a-month VPS into your own Vercel, with deploys on every push, SSL and database backups. Free to self-host.",
+		app: "coolify",
+		why: "Deploys apps, databases and 360+ one-click services to your own server on every git push, with SSL set up for you. Free to self-host.",
 	},
 	databases: {
 		app: "postgres",
@@ -483,16 +484,16 @@ const PICKS: Record<CategoryId, { app: string; why: string }> = {
 		why: "No setup or monthly fees. You pay 2.9% + 30¢ when you make a sale.",
 	},
 	ai: {
-		app: "ai-sdk",
-		why: "Builds AI agents with tools in TypeScript, free and open source.",
+		app: "claude",
+		why: "An AI assistant that's free on the web and on your phone. Pro costs $20 a month, or $17 billed yearly.",
 	},
 	"coding-agents": {
 		app: "opencode",
 		why: "Open source, with free models to start and your own key for Claude, GPT or Gemini when you want more.",
 	},
 	"dev-tools": {
-		app: "uv",
-		why: "Installs Python packages 10 to 100 times faster than pip and replaces pip, poetry, pyenv and virtualenv in one tool.",
+		app: "zed",
+		why: "A fast, free, open-source code editor from the people who made Atom, with AI agents you can turn off.",
 	},
 	voice: {
 		app: "gpt-live",
@@ -503,16 +504,16 @@ const PICKS: Record<CategoryId, { app: string; why: string }> = {
 		why: "One free app for lights, locks, thermostats and cameras from over 1,000 brands, with your data kept at home.",
 	},
 	privacy: {
-		app: "vaultwarden",
-		why: "A free password server you run yourself that works with the official Bitwarden apps and browser extensions.",
+		app: "bitwarden",
+		why: "Unlimited passwords on unlimited devices for free, with apps for web, desktop and your browser. Premium costs $1.65 a month.",
 	},
 	office: {
-		app: "craft-apps",
-		why: "Free, open-source apps that open your Word, Excel and PowerPoint files, so you can drop the Microsoft Office subscription.",
+		app: "affine",
+		why: "Docs, whiteboards and databases in one open-source workspace, free for up to 3 members. Notion's Plus plan costs $10 a seat a month.",
 	},
 	design: {
-		app: "filmcraft",
-		why: "Cuts, color-grades and mixes video on a pro timeline, free and open source, in place of a Premiere Pro subscription.",
+		app: "canva",
+		why: "Flyers and social posts from 1.6 million templates on the free plan, no design skills needed.",
 	},
 	"small-business": {
 		app: "wave",

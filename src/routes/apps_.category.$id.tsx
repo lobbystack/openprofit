@@ -150,11 +150,13 @@ function CategoryPage() {
 							</p>
 						)}
 						{page.pick && (
-							<div className="mt-8 flex max-w-[640px] items-start gap-4 rounded-xl border border-line bg-card p-5">
-								<LogoTile logo={page.pick.app.logo} eager />
-								<div className="min-w-0">
-									<p className="text-[13px] text-text-3">Our recommendation</p>
-									<p className="mt-0.5 text-[17px]">
+							<section className="mt-12">
+								<h2
+									className={`${h2} flex flex-wrap items-center gap-x-3 gap-y-2`}
+								>
+									Our recommendation:
+									<span className="flex items-center gap-3">
+										<LogoTile logo={page.pick.app.logo} eager />
 										{hasPage(page.pick.app) ? (
 											<Link
 												to="/apps/$slug"
@@ -173,12 +175,12 @@ function CategoryPage() {
 												{page.pick.app.name}
 											</a>
 										)}
-									</p>
-									<p className="mt-1 text-[14px] text-text-2">
-										{page.pick.why}
-									</p>
-								</div>
-							</div>
+									</span>
+								</h2>
+								<p className="prose-landing mt-3 max-w-[640px]">
+									{page.pick.why}
+								</p>
+							</section>
 						)}
 
 						<section className="mt-12">
