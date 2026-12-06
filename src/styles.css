@@ -264,6 +264,8 @@
   & .post-logos img { width: 24px; height: 24px; border: 0; border-radius: 0; margin: 0; }
   & .post-logos .fill img { width: 100%; height: 100%; }
   & .post-logos .logo-dark { display: none; }
+  /* One tile at the top of a section on the /alternatives pages. */
+  & .post-logos.alt-logo { margin: 0 0 12px; }
 }
 
 /* A logo with a dark-theme variant swaps it in with the theme. */

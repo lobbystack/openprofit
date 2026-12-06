@@ -18,7 +18,7 @@ import { capture } from "#/lib/analytics";
 import { SITE_URL, seo } from "#/lib/app";
 import { CATEGORIES, type CategoryId, MAX_QUERY } from "#/lib/app-categories";
 import { normalizeQuery, queryWords, searchApps } from "#/lib/app-search";
-import { APP_BY_SLUG, APPS, type App, LIST_BY_SLUG } from "#/lib/apps";
+import { APP_BY_SLUG, APPS, type App, hasPage, LIST_BY_SLUG } from "#/lib/apps";
 import { rerankAppSearch } from "#/server/apps.functions";
 
 const TITLE = "Self-hosted apps and open-source alternatives · OpenProfit";
@@ -36,7 +36,11 @@ const ITEM_LIST = JSON.stringify({
 		"@type": "ListItem",
 		position: i + 1,
 		name: a.name,
-		url: a.posts[0] ? `${SITE_URL}/blog/${a.posts[0]}` : a.url,
+		url: hasPage(a)
+			? `${SITE_URL}/apps/${a.slug}`
+			: a.posts[0]
+				? `${SITE_URL}/blog/${a.posts[0]}`
+				: a.url,
 	})),
 });
 

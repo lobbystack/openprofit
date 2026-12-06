@@ -25,6 +25,12 @@ export type App = {
 	// The app's website, as shown in a post.
 	screenshot?: string;
 	summary: string;
+	// What it is, for its page's H1: "Dokploy: self-hosted deploys for your
+	// own server".
+	tagline?: string;
+	// 2 to 4 sentences for the app's page: what it does, what it replaces
+	// and what it costs, from the posts.
+	about?: string;
 	category: CategoryId;
 	tags: string[];
 	// As the posts state it, December 2026.
@@ -53,6 +59,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/how-to-build-an-ai-receptionist/lobbystack.webp",
 		summary:
 			"An open-source AI receptionist that answers calls and website chats, books appointments and texts confirmations.",
+		tagline: "an open-source AI receptionist for calls and chats",
+		about:
+			"LobbyStack is an open-source AI receptionist that answers your calls and website chats 24/7, books appointments into your calendar and sends urgent calls to your team. The free plan includes 30 voice minutes, and Starter costs $30 a month for 150 minutes, then $0.20 a minute. Reception.ai's Basic plan charges $29 a month for 75 minutes. Agencies can resell it under their own brand, and the code is MIT-licensed if you'd rather host it yourself.",
 		category: "ai-receptionists",
 		tags: [
 			"ai-receptionist",
@@ -110,6 +119,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/5-dollar-startup-stack/postgresql.webp",
 		summary:
 			"The open-source database OpenAI scaled to 800 million ChatGPT users, run on your own server next to your app.",
+		tagline: "the open-source database for your own server",
+		about:
+			"Postgres is the open-source database OpenAI scaled to 800 million ChatGPT users. Run it on your own server next to your app and you skip Supabase Pro, which starts at $25 a month. One copy can hold the data for your app and tools like Umami and GlitchTip, and the pgvector extension adds search over your own content in the same database.",
 		category: "databases",
 		tags: ["sql", "saas", "ai-receptionist", "self-hosted"],
 		price: "Free",
@@ -150,6 +162,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/5-dollar-startup-stack/better-auth.webp",
 		summary:
 			"Free, open-source auth that keeps users in your own database, with passkeys, magic links and Google built in.",
+		tagline: "free sign-in that keeps users in your database",
+		about:
+			"Better Auth is free, open-source sign-in that keeps your users in your own database, so you never pay per user. Passkeys, magic links and Google sign-in come built in, and it runs inside your app. Clerk is free up to 50,000 monthly retained users, then its Pro plan costs $25 a month.",
 		category: "auth",
 		tags: ["typescript", "saas", "passkeys"],
 		price: "Free",
@@ -188,6 +203,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-stack-1gb-ram/glitchtip.webp",
 		summary:
 			"Error tracking that works with Sentry's SDKs, so you keep your code and drop the bill.",
+		tagline: "error tracking that works with Sentry's SDKs",
+		about:
+			"GlitchTip gives you the stack trace the moment your app crashes. It works with Sentry's SDKs, Rust included, so you keep your code and drop the Sentry bill. It's open source and used 147 to 184 MB of RAM in the posts' stacks.",
 		category: "analytics",
 		tags: ["error-tracking", "self-hosted"],
 		replaces: ["Sentry"],
@@ -222,6 +240,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/5-dollar-startup-stack/stripe.webp",
 		summary: "Takes your first payment today with no setup or monthly fees.",
+		tagline: "card payments with no monthly fee",
+		about:
+			"Stripe lets customers pay you by card, online or in person. It has no setup or monthly fees: you pay 2.9% + 30¢ when you make a sale, or $3.20 on a $100 sale. Stripe Billing adds 0.7% on subscriptions.",
 		category: "payments",
 		tags: ["saas", "small-business"],
 		price: "2.9% + 30¢ a sale",
@@ -257,6 +278,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/2gb-ram-startup-stack/bun.webp",
 		summary:
 			"A fast JavaScript runtime that runs TypeScript as is and has SQLite built in.",
+		tagline: "the JavaScript runtime that runs TypeScript as is",
+		about:
+			"Bun is the JavaScript runtime fast enough that Anthropic bought it. It runs TypeScript as is and has SQLite built in, so your app needs fewer packages than on Node.js. In the posts' stacks it used 41 MB at idle and up to 180 MB under load.",
 		category: "frameworks",
 		tags: ["typescript", "javascript", "saas", "low-ram"],
 		replaces: ["Node.js"],
@@ -290,6 +314,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/self-hosted-alternatives-to-paid-tools/n8n.webp",
 		summary:
 			"Builds automations and AI agents on a visual canvas, connected to hundreds of apps.",
+		tagline: "self-hosted automations and AI agents",
+		about:
+			"n8n builds automations and AI agents on a visual canvas, connected to Stripe, Slack and 1,500 more services, and you can drop into code when you need to. The community edition is free to self-host, so you never pay per task. Zapier's Professional plan starts from $19.99 a month for 750 tasks. Plan on about 420 MB of RAM for it.",
 		category: "agencies",
 		tags: ["typescript", "automations", "agents", "self-hosted"],
 		price: "Free to self-host",
@@ -325,6 +352,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/saas-tech-stack/railway.webp",
 		summary:
 			"Deploys your app on every push to GitHub, with Postgres in the same project and on the same bill.",
+		tagline: "push-to-deploy hosting with Postgres on the same bill",
+		about:
+			"Railway deploys your app on every push to GitHub, with your Postgres database in the same project and on the same bill. Its Hobby plan starts at $5 a month. Vercel's free Hobby plan is for non-commercial use only, so a paying app there needs Pro at $20 a month.",
 		category: "hosting",
 		tags: ["saas"],
 		price: "Hobby plan from $5/mo",
@@ -359,6 +389,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-stack-1gb-ram/umami.webp",
 		summary:
 			"Shows where visitors come from and which pages convert, with no cookies and no personal data.",
+		tagline: "cookie-free website analytics you host yourself",
+		about:
+			"Umami shows where your visitors come from and which pages turn them into customers. It sets no cookies and collects no personal data, so you can drop Google Analytics. It's open source, and you host it yourself in about 140 to 165 MB of RAM.",
 		category: "analytics",
 		tags: ["web-analytics", "privacy", "self-hosted"],
 		replaces: ["Google Analytics"],
@@ -392,6 +425,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/self-hosted-alternatives-to-paid-tools/uptime-kuma.webp",
 		summary:
 			"Checks your sites every 20 seconds and pings you on Slack, Discord, Telegram or 90+ other services.",
+		tagline: "self-hosted uptime checks every 20 seconds",
+		about:
+			"Uptime Kuma checks your sites as often as every 20 seconds and pings you on Slack, Discord, Telegram or 90+ other services when one goes down. A public status page comes with it. It's free and you host it yourself, so watching another site costs nothing, unlike UptimeRobot or Pingdom.",
 		category: "analytics",
 		tags: ["uptime", "self-hosted"],
 		price: "Free",
@@ -426,6 +462,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/open-source-typescript-repos-free-swaps/affine.webp",
 		summary: "Docs, whiteboards and databases in one open-source workspace.",
+		tagline: "open-source docs, whiteboards and databases",
+		about:
+			"AFFiNE puts docs, whiteboards and databases in one open-source workspace, and your notes stay on your device. The free plan syncs 10 GB to the cloud for up to 3 members. Notion's Plus plan costs $10 a seat a month.",
 		category: "office",
 		tags: ["typescript", "notes", "wiki", "small-business"],
 		price: "Free plan for up to 3 members",
@@ -451,6 +490,9 @@ export const APPS: App[] = [
 			"/blog/typescript-projects-signal-bitwarden-bluesky/bitwarden.webp",
 		summary:
 			"Unlimited passwords on unlimited devices for free, with apps for web, desktop, browser and the command line.",
+		tagline: "a free password manager for unlimited devices",
+		about:
+			"Bitwarden stores unlimited passwords on unlimited devices for free, with a web vault, browser extension, desktop app and CLI. Premium adds a built-in authenticator for $1.65 a month. 1Password's Individual plan lists at $3.99 a month, or $2.99 billed yearly.",
 		category: "privacy",
 		tags: ["typescript", "passwords", "free-plan"],
 		price: "Free, Premium $1.65/mo",
@@ -476,6 +518,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/5-dollar-startup-stack/dokploy.webp",
 		summary:
 			"Turns your own server into a Vercel: deploys each push from GitHub, sets up SSL and backs up your database.",
+		tagline: "self-hosted deploys for your own server",
+		about:
+			"Dokploy turns your own server into a Vercel. It deploys each push from GitHub, sets up SSL, runs your databases and backs them up to S3-compatible storage, and you can roll back a release from its dashboard. It's free to self-host, so a $4.54-a-month OVH VPS covers your app, Postgres and deploys. Vercel Pro starts at $20 a month before usage.",
 		category: "hosting",
 		tags: ["saas", "ai-receptionist", "self-hosted"],
 		price: "Free to self-host",
@@ -509,6 +554,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/2gb-ram-startup-stack/hono.webp",
 		summary:
 			"A backend in a few lines of TypeScript that runs on Bun, Node or Cloudflare.",
+		tagline: "a tiny TypeScript backend for Bun, Node or Cloudflare",
+		about:
+			"Hono gives you a backend in a few lines of TypeScript, and the same code runs on Bun, Node or Cloudflare. The tiny preset is under 14 kB. In a side-by-side test it used 34 MB at idle and served about 107,000 requests a second. It's free and open source, a lighter pick than Express.",
 		category: "frameworks",
 		tags: ["typescript", "saas", "low-ram"],
 		replaces: ["Express"],
@@ -570,6 +618,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/saas-tech-stack/posthog.webp",
 		summary:
 			"Funnels, session replays and error tracking in one tool, and 97% of its users pay nothing.",
+		tagline: "analytics, session replay and error tracking in one tool",
+		about:
+			"PostHog puts product analytics, web analytics, session replay and error tracking in one tool. It's free for 1 million events and 100,000 exceptions a month, and PostHog says 97% of its users pay nothing. That covers what Sentry, Mixpanel and Google Analytics would do separately.",
 		category: "analytics",
 		tags: [
 			"saas",
@@ -610,6 +661,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/apps-every-small-business-needs/quickbooks.webp",
 		summary:
 			"Matches receipts to your bank feed so your profit and loss is ready at tax time.",
+		tagline: "bookkeeping from your bank feed",
+		about:
+			"QuickBooks matches receipts to your bank feed, so your profit and loss is ready at tax time. Simple Start costs $38 a month. It imports journal entries from a CSV, which is how OpenProfit's export adds the sales behind each payout and the bills your bank feed never sees.",
 		category: "small-business",
 		tags: ["accounting", "small-business"],
 		price: "Simple Start, $38/mo",
@@ -635,6 +689,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/saas-tech-stack/resend.webp",
 		summary:
 			"Sends email from your app with one API call once you connect your domain.",
+		tagline: "email from your app with one API call",
+		about:
+			"Resend sends email from your app with one API call once you connect your domain. The free plan covers 3,000 emails a month, up to 100 a day, enough for sign-in links and receipts in your first months.",
 		category: "email",
 		tags: ["saas", "transactional-email", "free-plan"],
 		price: "Free up to 3,000 emails a month",
@@ -669,6 +726,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/open-source-projects-written-in-rust/rustdesk.webp",
 		summary:
 			"Controls any computer remotely for free, through your own server if you run one.",
+		tagline: "free remote desktop through your own server",
+		about:
+			"RustDesk controls any computer remotely for free, like TeamViewer or AnyDesk. Run it on your own server, and your screen and files never pass through anyone else's. Its GitHub repo has 133,372 stars.",
 		category: "privacy",
 		tags: ["rust", "remote-desktop", "self-hosted"],
 		price: "Free",
@@ -694,6 +754,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/agency-software-open-source/twenty.webp",
 		summary:
 			"A modern CRM for leads and deals, free when you host it yourself.",
+		tagline: "an open-source CRM you can host yourself",
+		about:
+			"Twenty tracks your leads and deals in an open-source CRM you own. It's free when you host it yourself, or $9 a user a month on Twenty's cloud. Salesforce's Starter Suite costs $25 a user a month.",
 		category: "agencies",
 		tags: ["crm", "agency", "self-hosted"],
 		price: "Free to self-host, $9/user/mo on cloud",
@@ -719,6 +782,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/open-source-projects-written-in-rust/vaultwarden.webp",
 		summary:
 			"A Bitwarden-compatible password server in Rust that works with the official Bitwarden apps.",
+		tagline: "a self-hosted Bitwarden password server",
+		about:
+			"Vaultwarden keeps every password for you and your family in one vault, with shared folders, on a server you own. It's an unofficial, Bitwarden-compatible server written in Rust, so the official Bitwarden apps and browser extensions work with it. It's free, uses far less memory than Bitwarden's own server, and replaces a 1Password subscription.",
 		category: "privacy",
 		tags: ["rust", "passwords", "homelab", "self-hosted"],
 		price: "Free",
@@ -745,6 +811,9 @@ export const APPS: App[] = [
 			"/blog/open-source-typescript-repos-free-swaps/actual-budget.webp",
 		summary:
 			"Free envelope budgeting that imports your YNAB history and keeps your data on your device.",
+		tagline: "free envelope budgeting that imports from YNAB",
+		about:
+			"Actual Budget gives every dollar a job with free envelope budgeting. It imports your YNAB history, keeps your data on your device, and syncs with your bank in the US, Canada, the UK and Europe. YNAB costs $14.99 a month, or $109 a year.",
 		category: "home",
 		tags: ["typescript", "budgeting", "homelab", "self-hosted"],
 		price: "Free",
@@ -768,6 +837,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-stack-1gb-ram/beszel.webp",
 		summary:
 			"CPU, memory and disk for your server and each Docker container, with alerts, in about 56 MB.",
+		tagline: "lightweight server and Docker monitoring",
+		about:
+			"Beszel shows CPU, memory and disk for your server and each Docker container, and alerts you when something runs hot. Its agent idles under 10 MB, and the whole tool uses about 56 MB, a third of Netdata. It's free and open source, in place of Datadog.",
 		category: "analytics",
 		tags: ["server-monitoring", "self-hosted", "low-ram"],
 		replaces: ["Datadog"],
@@ -797,6 +869,9 @@ export const APPS: App[] = [
 			"/blog/typescript-projects-signal-bitwarden-bluesky/bluesky.webp",
 		summary:
 			"A social app with millions of users, whose website and phone apps come from one React Native codebase.",
+		tagline: "an open-source social app",
+		about:
+			"Bluesky is a social app with millions of users, built from one TypeScript codebase. The same React Native code ships the website and the iPhone and Android apps, and the repo is MIT-licensed. It's a free alternative to X.",
 		category: "privacy",
 		tags: ["typescript", "react", "social"],
 		replaces: ["X"],
@@ -820,6 +895,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/self-hosted-alternatives-to-paid-tools/cap.webp",
 		summary:
 			"Records your screen, edits the recording and gives you a link to share.",
+		tagline: "open-source screen recording with share links",
+		about:
+			"Cap records your screen, lets you edit the recording in Studio Mode and gives you a share link the moment you stop. It's free for personal use, with 4K export, and its Loom importer brings your old recordings with you. It's open source and you can host it yourself.",
 		category: "design",
 		tags: ["video", "screen-recording", "agency"],
 		price: "Free",
@@ -863,6 +941,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/open-source-projects-written-in-rust/codex.webp",
 		summary:
 			"OpenAI's coding agent, written in Rust, for your terminal and VS Code.",
+		tagline: "OpenAI's coding agent, written in Rust",
+		about:
+			"Codex is OpenAI's coding agent for your terminal and VS Code. It's written in Rust, so it starts fast and stays light. It comes with your ChatGPT plan, and the code is open source under Apache-2.0.",
 		category: "coding-agents",
 		tags: ["rust", "openai", "vibe-coding", "terminal"],
 		price: "With your ChatGPT plan",
@@ -903,6 +984,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/agency-software-open-source/documenso.webp",
 		summary:
 			"Gets contracts signed without a DocuSign bill, with no limit when you host it yourself.",
+		tagline: "open-source e-signatures for contracts",
+		about:
+			"Documenso gets contracts and proposals signed without a DocuSign bill. Host the open-source version yourself and send as many documents as you want. On its cloud, the free plan includes 5 documents a month and the Individual plan costs $25 a month.",
 		category: "agencies",
 		tags: ["e-signature", "contracts", "self-hosted", "free-plan"],
 		price: "Free to self-host, 5 documents a month free on cloud",
@@ -926,6 +1010,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-stack-1gb-ram/gatus.webp",
 		summary:
 			"Checks your site around the clock and alerts you on Slack, Discord or email, set up in one YAML file.",
+		tagline: "uptime checks set up in one YAML file",
+		about:
+			"Gatus checks your site around the clock and pings you on Slack, Discord or email before your customers notice it's down. You set it up in one YAML file. It's free and you host it yourself, in place of UptimeRobot.",
 		category: "analytics",
 		tags: ["uptime", "self-hosted", "low-ram"],
 		replaces: ["UptimeRobot"],
@@ -955,6 +1042,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/apps-every-small-business-needs/google-workspace.webp",
 		summary:
 			"Business email, a shared calendar and Drive, so quotes stop coming from a Gmail address.",
+		tagline: "business email, calendar and Drive",
+		about:
+			"Google Workspace gives you business email at your own domain, a shared calendar, Drive and Meet, with the Gmail you already know. Starter includes 30 GB a person, and you can try it free for 14 days.",
 		category: "office",
 		tags: ["email", "small-business"],
 		price: "Starter includes 30 GB a person",
@@ -979,6 +1069,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/ai-receptionist-cost-per-minute/gpt-live.webp",
 		summary:
 			"OpenAI's voice model that listens while it talks, so callers can cut in like they would with a person.",
+		tagline: "OpenAI's voice model for phone calls",
+		about:
+			"GPT-Live is OpenAI's voice model, and it listens while it talks, so callers can cut in like they would with a person. It hands bookings to an agent while it keeps the conversation going. It costs a flat 5¢ a minute of active conversation, the biggest line in an AI receptionist's 6¢-a-minute bill.",
 		category: "voice",
 		tags: ["openai", "ai", "voice", "ai-receptionist"],
 		price: "5¢ a minute",
@@ -1009,6 +1102,9 @@ export const APPS: App[] = [
 			"/blog/typescript-projects-signal-bitwarden-bluesky/immich.webp",
 		summary:
 			"Backs up your phone's photos to your own server and finds them by face or by what's in them.",
+		tagline: "your own Google Photos on your own server",
+		about:
+			"Immich backs up every photo and video from your family's phones to your own server, and finds them by face or by what's in them. It feels like Google Photos, and the only storage limit is the size of your hard drive. It's free, and its GitHub repo has 120,911 stars.",
 		category: "home",
 		tags: ["typescript", "homelab", "photos", "self-hosted"],
 		price: "Free",
@@ -1032,6 +1128,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/2gb-ram-startup-stack/kamal.webp",
 		summary:
 			"Deploys from your laptop with one command, with a small proxy on the server for HTTPS and zero-downtime deploys.",
+		tagline: "one-command deploys from your laptop",
+		about:
+			"Kamal deploys your app from your laptop with one command. Your server runs only a small proxy that handles HTTPS and zero-downtime deploys, and that proxy used 3 to 8 MB of RAM in the posts' tests. It's free and open source, a lighter pick than Coolify.",
 		category: "hosting",
 		tags: ["saas", "low-ram"],
 		replaces: ["Coolify"],
@@ -1060,6 +1159,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/replace-6-subscriptions-self-hosted-apps/listmonk.webp",
 		summary:
 			"Sends your newsletter to any number of subscribers from one small binary, paying only your email provider.",
+		tagline: "self-hosted newsletters with no per-subscriber fee",
+		about:
+			"Listmonk sends your newsletter to as many subscribers as you like from your own server. You pay your email provider for what you send, never per subscriber, which is how Mailchimp bills. It ships as a single binary and used 27 MB under load.",
 		category: "email",
 		tags: ["go", "newsletters", "self-hosted", "low-ram"],
 		price: "Free, plus your email provider",
@@ -1093,6 +1195,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-stack-657-mb-ram/meilisearch.webp",
 		summary:
 			"Search-as-you-type for your app with results in under 50 milliseconds, and no fee per search.",
+		tagline: "self-hosted search-as-you-type",
+		about:
+			"Meilisearch gives your app search-as-you-type, with results in under 50 milliseconds. You host it yourself, so you never pay per search the way you do on Algolia. It used 41 MB of RAM under load.",
 		category: "databases",
 		tags: ["rust", "search", "self-hosted"],
 		replaces: ["Algolia"],
@@ -1120,6 +1225,9 @@ export const APPS: App[] = [
 		},
 		summary:
 			"Hosted Postgres with scale to zero, an option in place of Supabase's database.",
+		tagline: "hosted Postgres that scales to zero",
+		about:
+			"Neon is hosted Postgres with scale to zero, an option in place of Supabase's database. Keeping compute always on for a small app comes to about $20 a month on the Launch plan, by the posts' estimate at its published rates. OpenProfit reads Neon's bill through its API.",
 		category: "databases",
 		tags: ["postgres", "saas", "serverless"],
 		price: "Launch plan, about $20/mo with compute always on",
@@ -1141,6 +1249,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/2gb-ram-startup-stack/netdata.webp",
 		summary:
 			"Live CPU, memory and disk for your server and each container, updated every second.",
+		tagline: "live server monitoring, updated every second",
+		about:
+			"Netdata shows live CPU, memory and disk for your server and each container, updated every second. It needs no setup and warns you before your disk fills up. It's free and you host it yourself in about 160 MB, in place of Datadog.",
 		category: "analytics",
 		tags: ["server-monitoring", "self-hosted"],
 		replaces: ["Datadog"],
@@ -1169,6 +1280,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/ai-receptionist-720mb-ram/nextjs.webp",
 		summary:
 			"One React app that serves your pages, dashboard and API, so there's one thing to deploy.",
+		tagline: "one React app for your pages, dashboard and API",
+		about:
+			"Next.js is a free, open-source React framework that serves your pages, dashboard and API from one app, so there's one thing to deploy. LobbyStack runs on Next.js 16.4, where it is the biggest piece of the stack at about 300 MB of RAM.",
 		category: "frameworks",
 		tags: ["typescript", "react", "saas", "ai-receptionist"],
 		price: "Free",
@@ -1199,6 +1313,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/open-source-typescript-repos-free-swaps/plane.webp",
 		summary:
 			"Tracks issues and runs sprints on a board, a list or a Gantt chart.",
+		tagline: "open-source issue tracking and sprints",
+		about:
+			"Plane tracks issues and runs sprints on a board, a list or a Gantt chart, with every project, task and team doc in one place. The free plan covers up to 12 people. Jira's Standard plan costs $8.48 per user a month.",
 		category: "office",
 		tags: ["typescript", "project-management", "free-plan"],
 		replaces: ["Jira", "ClickUp"],
@@ -1270,6 +1387,9 @@ export const APPS: App[] = [
 			"/blog/typescript-projects-signal-bitwarden-bluesky/signal.webp",
 		summary:
 			"The private messenger run by a nonprofit, encrypted so even Signal can't read your messages.",
+		tagline: "the encrypted messenger run by a nonprofit",
+		about:
+			"Signal is the private messenger run by a nonprofit that can never be sold. Its encryption means even Signal can't read your messages, and it's free for everyone. Its desktop app is open source and written in TypeScript.",
 		category: "privacy",
 		tags: ["typescript", "messaging", "encryption"],
 		replaces: ["WhatsApp"],
@@ -1292,6 +1412,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-stack-1gb-ram/sqlite.webp",
 		summary:
 			"The most used database in the world: a file next to your app, with no database server to run.",
+		tagline: "a database that lives in a file next to your app",
+		about:
+			"SQLite is the most used database in the world, and it's a file next to your app. You run no database server, so it costs you no extra memory. It's free, and on a small server it takes the place of Supabase.",
 		category: "databases",
 		tags: ["sql", "saas", "low-ram"],
 		replaces: ["Supabase"],
@@ -1322,6 +1445,9 @@ export const APPS: App[] = [
 			"/blog/replace-6-subscriptions-self-hosted-apps/stirling-pdf.webp",
 		summary:
 			"60+ PDF tools to edit, sign, merge and convert, in your browser, on your desktop or on your server.",
+		tagline: "60+ PDF tools you can run yourself",
+		about:
+			"Stirling PDF edits, signs, merges, redacts and converts PDFs without an Acrobat subscription. It has more than 60 PDF tools that run in your browser, on your desktop or on your own server. It's free for up to 5 people, and its free plan includes 1,000 automation credits a month.",
 		category: "office",
 		tags: ["pdf", "self-hosted", "free-plan"],
 		price: "Free for up to 5 people",
@@ -1344,6 +1470,9 @@ export const APPS: App[] = [
 		},
 		summary:
 			"Hosted Postgres with sign-in; the free plan pauses a project after a week without activity.",
+		tagline: "hosted Postgres with sign-in built in",
+		about:
+			"Supabase is hosted Postgres with sign-in built in. The free plan pauses a project after a week without activity and lists no backups, so a paying app needs Pro, which starts at $25 a month. Postgres on your own server plus Better Auth covers the database and sign-in for free.",
 		category: "databases",
 		tags: ["postgres", "saas", "auth"],
 		price: "Pro from $25/mo",
@@ -1365,6 +1494,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/5-dollar-startup-stack/tanstack-start.webp",
 		summary:
 			"Full-stack React with server functions next to your pages, type-safe routing and streaming.",
+		tagline: "full-stack React with server functions",
+		about:
+			"TanStack Start puts your frontend and backend in one full-stack React app, with server functions running next to your pages. You get type-safe routing, server rendering and streaming, and it uses less memory than Next.js, so your app fits a smaller server. It's free and open source, and OpenProfit runs on it.",
 		category: "frameworks",
 		tags: ["typescript", "react", "saas"],
 		price: "Free",
@@ -1394,6 +1526,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/ai-receptionist-tech-stack/twilio.webp",
 		summary:
 			"Phone numbers and SIP trunks that carry calls straight to an AI voice model.",
+		tagline: "phone numbers and SIP trunks for AI calls",
+		about:
+			"Twilio sells phone numbers and SIP trunks that carry each call straight to an AI voice model such as OpenAI's. You pay per minute: across 100 calls, Twilio billed $0.6888 for 95.1 minutes, or 0.72¢ a minute. Rates vary by country.",
 		category: "voice",
 		tags: ["phone", "sip", "ai-receptionist"],
 		price: "Pay per minute, 0.72¢ a minute on a SIP trunk",
@@ -1424,6 +1559,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/2gb-ram-startup-stack/valkey.webp",
 		summary:
 			"The Linux Foundation's open-source Redis, caching slow queries and running job queues in about 30 MB.",
+		tagline: "the Linux Foundation's open-source Redis",
+		about:
+			"Valkey is the Linux Foundation's open-source Redis. It caches your app's slow queries and runs job queues in about 14 to 30 MB of memory. It's free on your own server, in place of Redis Cloud.",
 		category: "databases",
 		tags: ["queues", "cache", "low-ram"],
 		replaces: ["Redis Cloud", "Redis"],
@@ -1452,6 +1590,9 @@ export const APPS: App[] = [
 		},
 		summary:
 			"Hosting for Next.js and other frontends; the Hobby plan is for non-commercial use only.",
+		tagline: "hosting for Next.js and other frontends",
+		about:
+			"Vercel hosts Next.js and other frontends. The free Hobby plan is for non-commercial use only, so the day you charge for your app you need Pro at $20 a month. Pro includes 1 million CDN requests and 1 TB of transfer, then moves you to a $20 tier with 10 million requests.",
 		category: "hosting",
 		tags: ["saas", "nextjs"],
 		price: "Pro from $20/mo",
@@ -1471,6 +1612,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/business-stack-clickup-wave-rippling/wave.webp",
 		summary: "Accounting with unlimited invoices and estimates on a free plan.",
+		tagline: "free invoicing and accounting",
+		about:
+			"Wave is accounting like QuickBooks on a free plan. You send unlimited invoices and estimates and track income and expenses, so you're ready at tax time. QuickBooks Simple Start costs $38 a month.",
 		category: "small-business",
 		tags: ["accounting", "invoicing", "small-business", "free-plan"],
 		price: "Free plan",
@@ -1495,6 +1639,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/best-vibe-coding-tools/wispr-flow.webp",
 		summary:
 			"Turns your speech into text in any app, cleaning up the ums and restarts.",
+		tagline: "voice dictation for any app",
+		about:
+			"Wispr Flow turns your speech into text in any app and cleans up the ums and restarts. Talking through a long prompt is faster than typing it. The free plan has a weekly dictation allowance, and Pro costs $15 a month.",
 		category: "office",
 		tags: ["dictation", "vibe-coding"],
 		price: "$15/mo",
@@ -1516,6 +1663,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/agency-software-open-source/activepieces.webp",
 		summary:
 			"Automates client busywork across 770+ apps, with every piece MIT-licensed.",
+		tagline: "MIT-licensed automations across 770+ apps",
+		about:
+			"Activepieces automates client busywork, from new lead alerts to follow-up emails, across more than 770 apps. Every piece is MIT-licensed, and you can host it yourself for free in place of Zapier.",
 		category: "agencies",
 		tags: ["automations", "agency", "self-hosted"],
 		price: "Free to self-host",
@@ -1537,6 +1687,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/ai-receptionist-tech-stack/ai-sdk.webp",
 		summary:
 			"Builds AI agents with tools in TypeScript, like a receptionist that books, cancels and transfers.",
+		tagline: "AI agents with tools in TypeScript",
+		about:
+			"The AI SDK builds AI agents with tools in TypeScript. LobbyStack's receptionist is one: its tools book, cancel and transfer, and website chat and phone calls share the same agent. It's free and open source.",
 		category: "ai",
 		tags: ["typescript", "agents", "ai-receptionist"],
 		price: "Free",
@@ -1567,6 +1720,9 @@ export const APPS: App[] = [
 			"/blog/free-acrobat-grammarly-midjourney-alternatives/artcraft.webp",
 		summary:
 			"Makes product photos, ads and short videos with AI while you control every pose, scene and background.",
+		tagline: "open-source AI for product photos, ads and videos",
+		about:
+			"ArtCraft makes product photos, ads and short videos with AI, and you control every pose, scene and background. It's free and open source on Mac, Windows and the web. Midjourney's Basic plan costs $10 a month.",
 		category: "design",
 		tags: ["ai", "images", "video", "craft-apps"],
 		replaces: ["Midjourney"],
@@ -1586,6 +1742,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/free-ynab-alternative-home-apps/audiobookshelf.webp",
 		summary:
 			"Your own audiobook and podcast app, keeping each person's place in sync across devices.",
+		tagline: "your own audiobook and podcast server",
+		about:
+			"Audiobookshelf is your own audiobook and podcast app for the books you already own. It keeps each person's place in sync across devices and downloads new podcast episodes for you. It's free and you host it yourself.",
 		category: "home",
 		tags: ["homelab", "audiobooks", "podcasts", "self-hosted"],
 		price: "Free",
@@ -1607,6 +1766,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/white-label-ai-receptionist/autocalls.webp",
 		summary:
 			"Every model, voice and transcriber in one per-minute rate, with no API keys to manage.",
+		tagline: "white-label voice agents at one per-minute rate",
+		about:
+			"Autocalls bundles every model, voice and transcriber into one per-minute rate, so you manage no API keys. Extra minutes cost $0.09 on its Agency plans. White label with your own Stripe starts at $419 a month, with 3,500 minutes included.",
 		category: "ai-receptionists",
 		tags: ["ai-receptionist", "white-label", "agency"],
 		price: "$419/mo white label",
@@ -1628,6 +1790,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-stack-657-mb-ram/axum.webp",
 		summary:
 			"The Rust web framework from the Tokio team, running a whole backend on 6 MB of memory.",
+		tagline: "the Rust web framework from the Tokio team",
+		about:
+			"Axum is the Rust web framework from the team behind Tokio. In the posts' Rust stack, a whole backend with sign-in ran on 6 MB of memory. It's free and open source, in place of Express.",
 		category: "frameworks",
 		tags: ["rust", "saas", "low-ram"],
 		replaces: ["Express"],
@@ -1657,6 +1822,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-vibe-coding-stack/axum-session-auth.webp",
 		summary:
 			"The sign-in Dioxus's docs use, keeping users and sessions in your own database.",
+		tagline: "sign-in for Rust apps built on Axum",
+		about:
+			"axum_session_auth is the sign-in Dioxus's own docs use. It runs inside your app and keeps users and sessions in your database, so you never pay per user the way you would on Clerk. It's free and open source.",
 		category: "auth",
 		tags: ["rust", "sessions", "vibe-coding"],
 		replaces: ["Clerk"],
@@ -1677,6 +1845,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-stack-657-mb-ram/axum-login.webp",
 		summary:
 			"Sign-up, log-in and sessions for your Axum app, stored in your own SQLite file.",
+		tagline: "sessions and sign-in for your Axum app",
+		about:
+			"axum-login handles sign-up, log-in and sessions for your Axum app. Your users and their sessions stay in your own SQLite file, so you never pay per user the way you would on Clerk. It's free and open source.",
 		category: "auth",
 		tags: ["rust", "sessions"],
 		replaces: ["Clerk"],
@@ -1725,6 +1896,9 @@ export const APPS: App[] = [
 		screenshot:
 			"/blog/free-microsoft-office-quickbooks-wordpress-alternatives/bigcapital.webp",
 		summary: "Bookkeeping and reports, free when you host it yourself.",
+		tagline: "open-source bookkeeping you host yourself",
+		about:
+			"Bigcapital handles your bookkeeping and reports, and it's free when you host it yourself. QuickBooks Simple Start costs $38 a month.",
 		category: "small-business",
 		tags: ["accounting", "self-hosted"],
 		replaces: ["QuickBooks"],
@@ -1745,6 +1919,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/self-hosted-alternatives-to-paid-tools/bruno.webp",
 		summary:
 			"An API client that keeps your requests as plain files in your repo.",
+		tagline: "an API client that keeps requests in your repo",
+		about:
+			"Bruno keeps your API requests as plain files in your repo. They go through git and code review with the rest of your code, and teammates get them when they pull. Postman keeps collections in its own workspace instead. Bruno is free and open source.",
 		category: "dev-tools",
 		tags: ["api", "git"],
 		replaces: ["Postman"],
@@ -1765,6 +1942,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/business-stack-mercury-stripe-mailchimp/buffer.webp",
 		summary:
 			"Publishes a week of planned posts for you, with 10 scheduled posts per channel on the free plan.",
+		tagline: "scheduled posts for your social channels",
+		about:
+			"Buffer publishes a week of planned social posts for you, so you can write them in one sitting. The free plan covers 3 channels, with 10 scheduled posts on each.",
 		category: "small-business",
 		tags: ["social-media", "marketing", "free-plan"],
 		price: "Free plan, 3 channels",
@@ -1787,6 +1967,9 @@ export const APPS: App[] = [
 			"/blog/free-calendly-docusign-typeform-alternatives/calcom.webp",
 		summary:
 			"Lets clients book you without the back-and-forth, with Stripe or PayPal payments on the free plan.",
+		tagline: "open-source scheduling links",
+		about:
+			"Cal.com lets clients book you without the back-and-forth emails. The free plan covers unlimited event types and calendars and takes Stripe or PayPal payments. It imports your Calendly events in one click, and Calendly's Standard plan costs $10 a seat a month.",
 		category: "small-business",
 		tags: ["scheduling", "booking", "free-plan"],
 		replaces: ["Calendly"],
@@ -1806,6 +1989,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/apps-every-small-business-needs/canva.webp",
 		summary:
 			"Flyers, van lettering and social posts from 1.6 million templates on the free plan.",
+		tagline: "flyers and social posts from templates",
+		about:
+			"Canva makes flyers, van lettering and social posts from templates that already look professional. The free plan includes 1.6 million templates.",
 		category: "design",
 		tags: ["small-business", "marketing", "free-plan"],
 		price: "Free plan",
@@ -1827,6 +2013,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/free-apps-small-business-owners/capcut.webp",
 		summary:
 			"Turns a phone video of a job into a TikTok or Reel with templates made for businesses.",
+		tagline: "short videos for TikTok and Reels",
+		about:
+			"CapCut turns a phone video of a job into a TikTok or Reel in minutes, with templates made for businesses. It's free to start.",
 		category: "design",
 		tags: ["video", "small-business", "free-plan"],
 		price: "Free to start",
@@ -1847,6 +2036,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/free-apps-small-business-owners/claude.webp",
 		summary:
 			"An AI assistant that turns your notes into quotes, job posts and replies to reviews.",
+		tagline: "an AI assistant for the writing you put off",
+		about:
+			"Claude is an AI assistant that turns your notes into quotes, job posts and replies to reviews. It's free on the web and on your phone. Pro costs $20 a month, or $17 billed yearly.",
 		category: "ai",
 		tags: ["writing", "small-business", "free-plan"],
 		price: "Free, Pro $20/mo",
@@ -1867,6 +2059,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/business-stack-clickup-wave-rippling/clickup.webp",
 		summary:
 			"Puts every task and doc in one place, free for unlimited members.",
+		tagline: "tasks and docs for the whole team",
+		about:
+			"ClickUp gets your projects out of text threads and sticky notes by putting every task and doc in one place. The free plan includes unlimited members, with storage capped at 60 MB.",
 		category: "office",
 		tags: ["project-management", "small-business", "free-plan"],
 		price: "Free for unlimited members",
@@ -1887,6 +2082,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/5-dollar-startup-stack/cloudflare.webp",
 		summary:
 			"Sells your domain at cost and adds free DNS, caching, DDoS protection and Turnstile.",
+		tagline: "at-cost domains, DNS and DDoS protection",
+		about:
+			"Cloudflare sells your domain at cost: $11.17 a year for a .com, where Namecheap renews one at $18.48. The free plan adds DNS, caching, DDoS protection and Turnstile to keep bots off your signup form.",
 		category: "hosting",
 		tags: ["cloudflare", "saas", "free-plan", "dns"],
 		price: "$11.17/yr for a .com",
@@ -1916,6 +2114,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/cloudflare-free-tier-stack/d1.webp",
 		summary:
 			"A SQL database built into Workers that you can restore to any minute of the last 30 days.",
+		tagline: "a SQL database built into Workers",
+		about:
+			"D1 is a SQL database built into Cloudflare Workers, so it sits right next to your code. You can restore it to any minute of the last 30 days. The free plan covers 5 million rows read a day, and each database can hold 500 MB, which makes it a stand-in for Supabase on a Workers app.",
 		category: "databases",
 		tags: ["cloudflare", "sql", "sqlite", "free-plan"],
 		price: "Free for 5 million rows read a day",
@@ -1945,6 +2146,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/cloudflare-free-tier-stack/queues.webp",
 		summary:
 			"Moves slow work out of the request, with guaranteed delivery and retries built in.",
+		tagline: "background jobs for Cloudflare Workers",
+		about:
+			"Cloudflare Queues moves slow work out of the request so your app stays fast. Guaranteed delivery and retries are built in. You get 10,000 operations a day free, in place of Amazon SQS.",
 		category: "hosting",
 		tags: ["cloudflare", "queues", "free-plan"],
 		price: "Free for 10,000 operations a day",
@@ -1973,6 +2177,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/cloudflare-free-tier-stack/r2.webp",
 		summary: "Stores uploads, images and backups with zero egress fees.",
+		tagline: "object storage with zero egress fees",
+		about:
+			"Cloudflare R2 stores uploads, images and backups with zero egress fees, so a popular file never turns into a surprise bill. The first 10 GB of storage are free every month. It takes the job of Amazon S3.",
 		category: "databases",
 		tags: ["cloudflare", "storage", "free-plan"],
 		price: "First 10 GB a month free, no egress fees",
@@ -2002,6 +2209,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/cloudflare-free-tier-stack/workers.webp",
 		summary:
 			"Runs your whole backend on Cloudflare's network, deployed once and served worldwide with no server to patch.",
+		tagline: "your backend on Cloudflare's network",
+		about:
+			"Cloudflare Workers runs your whole backend on Cloudflare's network, with no server to manage or patch. You deploy your full-stack app once and it runs worldwide. It's free for 100,000 requests a day, then paid plans start at $5 a month, in place of Vercel.",
 		category: "hosting",
 		tags: ["cloudflare", "saas", "free-plan", "serverless"],
 		price: "Free for 100,000 requests a day, then from $5/mo",
@@ -2031,6 +2241,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/cloudflare-free-tier-stack/workflows.webp",
 		summary:
 			"Runs jobs that take minutes, hours or days, retrying failed steps on their own.",
+		tagline: "long-running jobs that retry failed steps",
+		about:
+			"Cloudflare Workflows runs jobs that take minutes, hours or days. Failed steps retry on their own, and a job can sleep for a week before its next step. It's on Cloudflare's free plan, in place of Inngest.",
 		category: "hosting",
 		tags: ["cloudflare", "queues", "free-plan"],
 		price: "On the free plan",
@@ -2121,6 +2334,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/self-hosted-alternatives-to-paid-tools/coolify.webp",
 		summary:
 			"Deploys apps, databases and 360+ one-click services to your own server on every git push.",
+		tagline: "self-hosted deploys with 360+ one-click services",
+		about:
+			"Coolify deploys apps, databases and 360+ one-click services to your own server on every git push, with SSL set up for you. It's free to self-host, so you pay for the server and drop Vercel or Heroku from your bill.",
 		category: "hosting",
 		tags: ["saas", "self-hosted"],
 		price: "Free to self-host",
@@ -2142,6 +2358,9 @@ export const APPS: App[] = [
 			"/blog/free-microsoft-office-quickbooks-wordpress-alternatives/craft-apps.webp",
 		summary:
 			"WordCraft, GridCraft, DeckCraft and PdfCraft: free, open-source apps that open your Office files.",
+		tagline: "free, open-source apps for your Office files",
+		about:
+			"Craft Apps are WordCraft, GridCraft, DeckCraft and PdfCraft: free, open-source apps that replace Word, Excel and PowerPoint. They open your existing Office files, so you can stop paying for a Microsoft Office subscription.",
 		category: "office",
 		tags: [
 			"rust",
@@ -2170,6 +2389,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/microsoft-office-alternatives/deckcraft.webp",
 		summary:
 			"Presentations with slide masters, Morph transitions and a presenter view that open and save .pptx.",
+		tagline: "free presentations that open and save .pptx",
+		about:
+			"DeckCraft makes presentations with slide masters, Morph transitions and a presenter view with your notes. It opens and saves .pptx, has over 150 vector shapes and exports slides as a PDF. It's free, runs offline, and replaces PowerPoint without a subscription.",
 		category: "office",
 		tags: ["rust", "presentations", "craft-apps"],
 		price: "Free",
@@ -2191,6 +2413,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/microsoft-office-alternatives/designcraft.webp",
 		summary:
 			"Lays out flyers, newsletters and magazines and exports print-ready PDFs with bleed and crop marks.",
+		tagline: "free print layout for flyers and newsletters",
+		about:
+			"Microsoft retired Publisher in October, and DesignCraft takes over its job. It lays out flyers, newsletters and magazines with spreads, parent pages and threaded text, and exports print-ready PDFs with bleed and crop marks. It's free and open source.",
 		category: "office",
 		tags: ["rust", "page-layout", "craft-apps"],
 		price: "Free",
@@ -2212,6 +2437,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-vibe-coding-stack/dioxus.webp",
 		summary:
 			"One Rust codebase for your web, desktop and mobile apps and your server, with instant UI reloads.",
+		tagline: "one Rust codebase for web, desktop and mobile",
+		about:
+			"Dioxus gives you one Rust codebase for your web, desktop and mobile apps and your server. Change the UI and you see it in milliseconds, with no rebuild, which suits an agent changing the UI many times an hour. It's free and open source, in place of React Native.",
 		category: "frameworks",
 		tags: ["rust", "vibe-coding"],
 		replaces: ["React Native"],
@@ -2232,6 +2460,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/replace-6-subscriptions-self-hosted-apps/docmost.webp",
 		summary:
 			"A shared team wiki with live editing and Excalidraw and Draw.io built in.",
+		tagline: "a self-hosted team wiki",
+		about:
+			"Docmost is a shared wiki your team edits together in real time, with Excalidraw and Draw.io built in. It imports your pages from Notion and Confluence. It's free and you host it yourself.",
 		category: "office",
 		tags: ["wiki", "self-hosted"],
 		price: "Free",
@@ -2253,6 +2484,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/how-to-build-an-ai-receptionist/dograh.webp",
 		summary:
 			"An open-source alternative to Vapi and Retell with a visual call-flow builder, on your own server.",
+		tagline: "open-source voice agents on your own server",
+		about:
+			"Dograh is an open-source alternative to Vapi and Retell for building voice agents on your own server. You drag the call flow together in a visual builder, connect Twilio or Telnyx for the phone line, and plug in the AI models you already pay for. Hosting it is free; you pay for the phone line and the models.",
 		category: "voice",
 		tags: ["ai-receptionist", "voice-agents", "self-hosted"],
 		price: "Free to host; you pay for the phone line and AI models",
@@ -2272,6 +2506,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/free-ynab-alternative-home-apps/donetick.webp",
 		summary: "Shares chores across the household and rotates whose turn it is.",
+		tagline: "a self-hosted chore tracker for the household",
+		about:
+			"Donetick shares chores across the household, from the dishes to the furnace filter. It rotates whose turn it is each time someone finishes. It's free and you host it yourself.",
 		category: "home",
 		tags: ["homelab", "chores", "self-hosted"],
 		price: "Free",
@@ -2293,6 +2530,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/ai-receptionist-tech-stack/drizzle.webp",
 		summary:
 			"Writes your Postgres queries in TypeScript, so a renamed column breaks the build before it breaks production.",
+		tagline: "type-safe Postgres queries in TypeScript",
+		about:
+			"Drizzle lets you write Postgres queries in TypeScript, so a renamed column breaks the build before it breaks production. It's free and open source, and LobbyStack uses it for its database code.",
 		category: "databases",
 		tags: ["typescript", "orm", "sql"],
 		price: "Free",
@@ -2323,6 +2563,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-to-self-host/dub.webp",
 		summary:
 			"Short links that show which clicks turn into sales, with a built-in affiliate program.",
+		tagline: "short links that track sales",
+		about:
+			"Dub makes short links that show which clicks turn into sales, and it has a built-in affiliate program. Twilio, Vercel and Raycast run their links on it. It's open source, while Bitly charges for custom domains and link limits on its paid plans.",
 		category: "small-business",
 		tags: ["typescript", "links", "affiliates", "marketing"],
 		replaces: ["Bitly"],
@@ -2342,6 +2585,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/cloudflare-free-tier-stack/durable-objects.webp",
 		summary:
 			"Adds live chat, notifications and multiplayer to a Workers app without running a WebSocket server.",
+		tagline: "realtime features for Workers apps",
+		about:
+			"Durable Objects add live chat, notifications and multiplayer to a Cloudflare Workers app without a WebSocket server to run. Storage comes built in. You can start free, in place of Pusher.",
 		category: "hosting",
 		tags: ["cloudflare", "realtime", "free-plan"],
 		price: "Start free",
@@ -2371,6 +2617,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/hono-vs-elysia/elysia.webp",
 		summary:
 			"A Bun web framework that served the most requests per second in a side-by-side test with Hono.",
+		tagline: "a fast backend framework built for Bun",
+		about:
+			"Elysia is a backend framework built for Bun. In a side-by-side test with Hono it served about 118,000 requests a second, roughly 10% more, and used 40 MB at idle and 47 MB under load. It's free and open source, in place of Express.",
 		category: "frameworks",
 		tags: ["typescript", "saas"],
 		replaces: ["Express"],
@@ -2392,6 +2641,9 @@ export const APPS: App[] = [
 			"/blog/free-microsoft-office-quickbooks-wordpress-alternatives/emdash.webp",
 		summary:
 			"Cloudflare's free, open-source successor to WordPress that your AI agent can update.",
+		tagline: "Cloudflare's open-source successor to WordPress",
+		about:
+			"EmDash is Cloudflare's free, open-source successor to WordPress. Your AI agent can update your website for you, and you pay only for hosting.",
 		category: "small-business",
 		tags: ["website", "cms", "cloudflare"],
 		replaces: ["WordPress"],
@@ -2413,6 +2665,9 @@ export const APPS: App[] = [
 			"/blog/typescript-projects-signal-bitwarden-bluesky/excalidraw.webp",
 		summary:
 			"The hand-drawn whiteboard developers use for diagrams, with end-to-end encrypted drawing together.",
+		tagline: "a hand-drawn whiteboard for diagrams",
+		about:
+			"Excalidraw is the hand-drawn whiteboard developers use for diagrams. It's free and open source, and drawing with your team is end-to-end encrypted. With 136,947 GitHub stars, it's a free pick in place of Miro.",
 		category: "office",
 		tags: ["typescript", "whiteboard", "diagrams"],
 		replaces: ["Miro"],
@@ -2434,6 +2689,9 @@ export const APPS: App[] = [
 			"/blog/free-photoshop-premiere-notion-alternatives/filmcraft.webp",
 		summary:
 			"Cuts, color-grades and mixes video on a pro timeline, with about 55 effects and 30 transitions.",
+		tagline: "a free video editor with a pro timeline",
+		about:
+			"FilmCraft cuts, color-grades and mixes your videos on a pro timeline, with about 55 effects and 30 transitions. It's free and open source, runs in your browser too, and replaces a Premiere Pro subscription.",
 		category: "design",
 		tags: ["video", "craft-apps"],
 		replaces: ["Premiere Pro"],
@@ -2475,6 +2733,9 @@ export const APPS: App[] = [
 			"/blog/free-calendly-docusign-typeform-alternatives/formbricks.webp",
 		summary:
 			"Surveys and forms that adapt to each answer, free forever on your own server.",
+		tagline: "open-source surveys and forms",
+		about:
+			"Formbricks runs surveys and forms that adapt to each answer. Its Community Edition is open source under AGPLv3 and free forever on your own server. Typeform's Basic plan costs $39 a month, or $28 billed yearly, for 100 responses a month.",
 		category: "small-business",
 		tags: ["surveys", "forms", "self-hosted"],
 		replaces: ["Typeform"],
@@ -2495,6 +2756,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/homelab-apps-run-your-house/frigate.webp",
 		summary:
 			"Turns IP cameras into a security system with AI that runs at home and no cloud fee.",
+		tagline: "AI camera recording that runs at home",
+		about:
+			"Frigate turns your IP cameras into a security system that tells a person from a passing shadow. The AI runs at home, so you pay no cloud fee and no one else sees your footage. It's free and open source, in place of Ring.",
 		category: "home",
 		tags: ["homelab", "cameras", "local-ai", "self-hosted"],
 		price: "Free",
@@ -2516,6 +2780,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/5-dollar-startup-stack/github.webp",
 		summary:
 			"Holds your code and runs your CI, with unlimited private repos and 2,000 Actions minutes a month free.",
+		tagline: "code hosting and CI with a free plan",
+		about:
+			"GitHub holds your code and runs your CI. The free plan gives you unlimited private repos and 2,000 Actions minutes a month, so you don't need CircleCI. Dokploy can deploy each push to your main branch, which keeps your tests and deploys in one place.",
 		category: "dev-tools",
 		tags: ["git", "ci", "saas", "free-plan"],
 		price: "Free",
@@ -2566,6 +2833,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-you-didnt-know/github-desktop.webp",
 		summary:
 			"GitHub's app for commits, branches and pull requests with no command line.",
+		tagline: "Git without the terminal",
+		about:
+			"GitHub Desktop is GitHub's own app for commits, branches and pull requests without the command line. It's free and open source, an Electron app written in TypeScript and React.",
 		category: "dev-tools",
 		tags: ["typescript", "git", "desktop"],
 		price: "Free",
@@ -2586,6 +2856,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-stack-1gb-ram/go.webp",
 		summary:
 			"Google's language that compiles your whole backend to one small file idling at about 14 MB.",
+		tagline: "Google's language for small, fast backends",
+		about:
+			"Go is the language Google built, and Uber, Netflix and PayPal run on it. Your whole backend compiles to one small file that idles at about 14 MB of memory, which leaves most of a 1 GB server for the tools around your app. It's free and open source, a lighter pick than Node.js.",
 		category: "frameworks",
 		tags: ["go", "saas", "low-ram"],
 		replaces: ["Node.js"],
@@ -2615,6 +2888,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/best-ai-receptionist-small-business/goodcall.webp",
 		summary:
 			"An AI receptionist priced per customer, never per minute, so long calls cost the same.",
+		tagline: "an AI receptionist priced per customer",
+		about:
+			"Goodcall is an AI receptionist that charges per customer, never per minute, so a nine-minute booking costs the same as a wrong number. Starter costs $79 a month for 100 unique customers, then 79¢ each, and Growth costs $129 for 500. You build the agent by chatting with Gabi, Goodcall's builder.",
 		category: "ai-receptionists",
 		tags: ["ai-receptionist", "small-business"],
 		price: "$79/mo for 100 customers",
@@ -2636,6 +2912,9 @@ export const APPS: App[] = [
 			"/blog/free-apps-small-business-owners/google-business-profile.webp",
 		summary:
 			"Puts you on Google Maps when someone nearby searches for what you do.",
+		tagline: "your free listing on Google Maps",
+		about:
+			"Google Business Profile puts you on Google Maps when someone nearby searches for what you do. Customers can call you or book straight from your listing. It's free.",
 		category: "small-business",
 		tags: ["local", "small-business", "free-plan"],
 		price: "Free",
@@ -2676,6 +2955,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-stack-1gb-ram/goth.webp",
 		summary:
 			"Sign-in with Google, GitHub, Apple and 60 more for your Go app, with users in your own database.",
+		tagline: "social sign-in for Go apps",
+		about:
+			"Goth adds sign-in with Google, GitHub, Apple and 60 more providers to your Go app. Your users stay in your own database, so you never pay per user the way you would on Clerk. It's free and open source.",
 		category: "auth",
 		tags: ["go", "oauth"],
 		replaces: ["Clerk"],
@@ -2705,6 +2987,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/ai-receptionist-cost-per-minute/gpt-6-luna.webp",
 		summary:
 			"OpenAI's model behind a receptionist's backend, checking the calendar and the business's info.",
+		tagline: "the OpenAI model behind an AI receptionist's lookups",
+		about:
+			"GPT-6 Luna is the OpenAI model LobbyStack uses behind its calls: it checks the calendar and the business's info while the voice keeps talking. Over 325.6 call minutes it cost $0.1869, or about 0.06¢ a minute.",
 		category: "ai",
 		tags: ["openai", "ai", "ai-receptionist"],
 		price: "About 0.06¢ per call minute",
@@ -2726,6 +3011,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/microsoft-office-alternatives/gridcraft.webp",
 		summary:
 			"Spreadsheets with 500+ functions, PivotTables and 17 chart types that open your .xlsx files as they are.",
+		tagline: "free spreadsheets that open your .xlsx files",
+		about:
+			"GridCraft has over 500 functions, PivotTables and 17 chart types, and your .xlsx files open as they are. Only the cells you change recalculate, so big sheets stay fast, and dynamic arrays, LET and LAMBDA work too. It's free and open source, in place of Excel.",
 		category: "office",
 		tags: ["rust", "spreadsheets", "craft-apps"],
 		price: "Free",
@@ -2747,6 +3035,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/free-ynab-alternative-home-apps/grocy.webp",
 		summary:
 			"Tracks what's in the fridge and when it expires, and adds what runs low to your shopping list.",
+		tagline: "a self-hosted pantry and shopping list",
+		about:
+			"Grocy tracks what's in your fridge and when it expires: you scan groceries with your phone's camera. It adds whatever runs low to your shopping list. It's free and you host it yourself.",
 		category: "home",
 		tags: ["homelab", "groceries", "self-hosted"],
 		price: "Free",
@@ -2768,6 +3059,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/apps-every-small-business-needs/gusto.webp",
 		summary:
 			"Runs payroll in five minutes and files the payroll taxes and new-hire paperwork.",
+		tagline: "payroll with the tax filings done for you",
+		about:
+			"Gusto runs payroll in five minutes, files the payroll taxes and handles new-hire paperwork. It costs $49 a month plus $6 a person.",
 		category: "small-business",
 		tags: ["payroll", "small-business"],
 		price: "$49/mo plus $6 a person",
@@ -2789,6 +3083,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/wispr-flow-alternative-hex/hex.webp",
 		summary:
 			"Dictation and meeting notes in one open-source app built in Rust, with one shared speech model.",
+		tagline: "free, local dictation and meeting notes",
+		about:
+			"Hex is local voice dictation and meeting notes for Mac, Windows and Linux. You hold a key, talk, and the text pastes where your cursor is, transcribed on your own computer. It's free and MIT-licensed, in place of Wispr Flow at $15 a month and Granola at $14 a month.",
 		category: "office",
 		tags: ["rust", "dictation", "meeting-notes"],
 		price: "Free",
@@ -2809,6 +3106,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/homelab-apps-run-your-house/home-assistant.webp",
 		summary:
 			"One app for your lights, locks, thermostat and cameras from over 1,000 brands, with your data at home.",
+		tagline: "one app for your whole smart home",
+		about:
+			"Home Assistant is one app for your lights, locks, thermostat and cameras from over 1,000 brands. It runs in 2.7 million homes, and your data stays in the house. It's free and open source.",
 		category: "home",
 		tags: ["homelab", "smart-home", "self-hosted"],
 		price: "Free",
@@ -2829,6 +3129,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/free-apps-small-business-owners/homebase.webp",
 		summary: "Posts your team's schedule and tracks clock-ins in one app.",
+		tagline: "team schedules and clock-ins",
+		about:
+			"Homebase posts your team's schedule and tracks clock-ins in one app, so you stop texting shifts. It's free for up to 10 employees at one location.",
 		category: "small-business",
 		tags: ["scheduling", "small-business", "free-plan"],
 		price: "Free for up to 10 employees",
@@ -2849,6 +3152,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/free-ynab-alternative-home-apps/homebox.webp",
 		summary:
 			"Logs what you own with photos, serial numbers and receipts, with QR codes for each storage box.",
+		tagline: "a self-hosted home inventory",
+		about:
+			"Homebox logs what you own with photos, serial numbers and receipts, ready for an insurance claim or a warranty repair. A QR code on each storage box shows what's inside. It's free and you host it yourself.",
 		category: "home",
 		tags: ["homelab", "inventory", "self-hosted"],
 		price: "Free",
@@ -2869,6 +3175,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/small-business-apps/honeybook.webp",
 		summary: "Sends the proposal, the contract and the invoice in one flow.",
+		tagline: "proposals, contracts and invoices in one flow",
+		about:
+			"HoneyBook sends the proposal, the contract and the invoice in one flow, so clients book you faster. It says 90% of its invoices get paid on time or early. Starter costs $29 a month billed yearly, and Essentials costs $49.",
 		category: "small-business",
 		tags: ["invoicing", "contracts", "small-business"],
 		price: "From $29/mo billed yearly",
@@ -2909,6 +3218,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/cloudflare-free-tier-stack/hyperdrive.webp",
 		summary:
 			"Pools connections and caches queries so the Postgres you already have feels fast everywhere.",
+		tagline: "fast Postgres from Cloudflare Workers",
+		about:
+			"Hyperdrive pools connections and caches queries, so the Postgres you already have feels fast from Cloudflare Workers. It's free for 100,000 queries a day and takes the job of PgBouncer. Use it when your data lives in Postgres and you don't want to move it to D1.",
 		category: "databases",
 		tags: ["cloudflare", "postgres", "free-plan"],
 		price: "Free for 100,000 queries a day",
@@ -2939,6 +3251,9 @@ export const APPS: App[] = [
 			"/blog/free-acrobat-grammarly-midjourney-alternatives/invoice-ninja.webp",
 		summary:
 			"Sends invoices and takes payment through Stripe, PayPal or Square.",
+		tagline: "invoices with online payments",
+		about:
+			"Invoice Ninja sends invoices and gets you paid online through Stripe, PayPal or Square. The free plan covers 5 clients with unlimited invoices, and Pro costs $14 a month. FreshBooks Lite lists at $23 a month before its launch discount.",
 		category: "small-business",
 		tags: ["invoicing", "free-plan"],
 		price: "Free for 5 clients, Pro $14/mo",
@@ -2960,6 +3275,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/agency-software-open-source/invoiceshelf.webp",
 		summary:
 			"Recurring invoices for retainers, with a portal where each client views and pays.",
+		tagline: "open-source recurring invoices with a client portal",
+		about:
+			"InvoiceShelf bills monthly retainers with recurring invoices, and each client gets a private portal to view, download and pay. It's free and charges no fee per seat. FreshBooks lists Lite at $23 a month and adds $11 a month for each team member.",
 		category: "agencies",
 		tags: ["invoicing", "agency", "self-hosted"],
 		price: "Free, no fee per seat",
@@ -2981,6 +3299,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/homelab-apps-run-your-house/jellyfin.webp",
 		summary:
 			"Your own Netflix for the movies and shows you own, streamed to your TV, Roku, Fire TV or phone.",
+		tagline: "your own Netflix for the media you own",
+		about:
+			"Jellyfin is your own Netflix for the movies and shows you already own. You stream them to your TV, Roku, Fire TV or phone, and it never tracks what you watch. It's free and open source, in place of Plex.",
 		category: "home",
 		tags: ["homelab", "media", "self-hosted"],
 		price: "Free",
@@ -3002,6 +3323,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-you-didnt-know/jitsi.webp",
 		summary:
 			"Starts a video call in your browser with no account and no download, on your own server if you like.",
+		tagline: "video calls with no account or download",
+		about:
+			"Jitsi Meet starts a video call in your browser with no account and no download. It's free and open source, and you can host it on your own server in place of Zoom.",
 		category: "privacy",
 		tags: ["typescript", "video-calls", "self-hosted"],
 		price: "Free",
@@ -3042,6 +3366,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-you-didnt-know/joplin.webp",
 		summary:
 			"Free notes and to-dos on every device, synced with end-to-end encryption.",
+		tagline: "free notes with end-to-end encrypted sync",
+		about:
+			"Joplin keeps your notes and to-dos on every device, synced with end-to-end encryption. It's free and open source, and it imports your Evernote notes.",
 		category: "office",
 		tags: ["typescript", "notes", "encryption"],
 		price: "Free",
@@ -3063,6 +3390,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-to-self-host/karakeep.webp",
 		summary:
 			"Saves links, notes, images and PDFs from any device, tagged by AI so you find them again.",
+		tagline: "a self-hosted read-later app with AI tags",
+		about:
+			"Karakeep saves your links, notes, images and PDFs from any device, and AI tags them so you find them again. Mozilla shut Pocket down, and Karakeep imports your Pocket saves. It's open source and you host it yourself.",
 		category: "home",
 		tags: ["typescript", "bookmarks", "ai", "self-hosted"],
 		replaces: ["Pocket"],
@@ -3084,6 +3414,9 @@ export const APPS: App[] = [
 			"/blog/free-acrobat-grammarly-midjourney-alternatives/languagetool.webp",
 		summary:
 			"Catches typos and grammar mistakes in more than 30 languages, with a free plan in your browser.",
+		tagline: "grammar checks in more than 30 languages",
+		about:
+			"LanguageTool catches typos and grammar mistakes in your emails and posts before you hit send. It checks more than 30 languages, and the free plan works in your browser. Grammarly Pro costs $12 a month.",
 		category: "office",
 		tags: ["writing", "grammar", "free-plan"],
 		replaces: ["Grammarly"],
@@ -3122,6 +3455,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/how-to-build-an-ai-receptionist/livekit.webp",
 		summary:
 			"An open-source Agents framework for writing a voice agent in Python or Node.js and taking calls over SIP.",
+		tagline: "an open-source framework for voice agents",
+		about:
+			"LiveKit's open-source Agents framework lets you write a voice agent in Python or Node.js, take phone calls over SIP and control every detail, down to turn-taking. OpenAI built ChatGPT's Advanced Voice on LiveKit Cloud. The framework is free; you pay for hosting and the AI models.",
 		category: "voice",
 		tags: ["ai-receptionist", "voice-agents", "python", "sip"],
 		price: "Open-source framework; you pay for hosting and AI models",
@@ -3143,6 +3479,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/open-source-typescript-repos-free-swaps/lobehub.webp",
 		summary:
 			"Chats with OpenAI, Claude, Gemini and local Ollama models in one app, and adds agents to team chats.",
+		tagline: "one open-source app for every AI model",
+		about:
+			"LobeHub chats with OpenAI, Claude, Gemini and local Ollama models in one app, and adds AI agents to your team chats. It's open source and written in TypeScript, so you can drop the separate AI chat apps.",
 		category: "ai",
 		tags: ["typescript", "chat", "agents"],
 		replaces: ["Separate AI chat apps"],
@@ -3162,6 +3501,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/free-ynab-alternative-home-apps/lubelogger.webp",
 		summary:
 			"Logs every oil change, repair and fill-up, and reminds you when service is due.",
+		tagline: "a self-hosted car maintenance log",
+		about:
+			"LubeLogger keeps every oil change, repair and fill-up for your cars in one log. It reminds you when service is due, by date or mileage, and tracks your fuel economy. It's free and you host it yourself.",
 		category: "home",
 		tags: ["homelab", "cars", "self-hosted"],
 		price: "Free",
@@ -3182,6 +3524,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/business-stack-mercury-stripe-mailchimp/mailchimp.webp",
 		summary: "Emails past customers automatically based on what they do.",
+		tagline: "automated email marketing",
+		about:
+			"Mailchimp emails past customers automatically based on what they do, so they come back without you chasing them. You can try it free for 14 days.",
 		category: "email",
 		tags: ["small-business", "newsletters", "marketing"],
 		price: "14-day free trial",
@@ -3202,6 +3547,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/homelab-apps-run-your-house/mealie.webp",
 		summary:
 			"Keeps just the recipe from a link, plans the week's dinners and fills your shopping list.",
+		tagline: "self-hosted recipes and meal planning",
+		about:
+			"Mealie keeps only the recipe when you paste a recipe link, without the ads and the life story. You plan the week's dinners and it adds every ingredient to your shopping list. It's free and you host it yourself.",
 		category: "home",
 		tags: ["homelab", "recipes", "self-hosted"],
 		price: "Free",
@@ -3223,6 +3571,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/open-source-typescript-repos-free-swaps/medusa.webp",
 		summary:
 			"An open-source commerce platform for selling online without giving up a cut of every sale.",
+		tagline: "open-source commerce with no cut of your sales",
+		about:
+			"Medusa is an open-source commerce platform for selling online without giving up a cut of every sale, as you do on Shopify. Heineken and Mitsubishi Motors are on its customer list. The platform is written in TypeScript.",
 		category: "small-business",
 		tags: ["typescript", "ecommerce"],
 		replaces: ["Shopify"],
@@ -3242,6 +3593,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/business-stack-mercury-stripe-mailchimp/mercury.webp",
 		summary: "Business banking, cards and invoicing for $0 a month.",
+		tagline: "business banking for $0 a month",
+		about:
+			"Mercury gives your business banking, cards and invoicing for $0 a month, so business money stays out of your personal account. You can apply in 10 minutes.",
 		category: "small-business",
 		tags: ["banking", "small-business"],
 		price: "$0/mo",
@@ -3263,6 +3617,9 @@ export const APPS: App[] = [
 			"/blog/free-photoshop-premiere-notion-alternatives/clarity.webp",
 		summary:
 			"Heatmaps and session recordings that show where visitors click, scroll and leave.",
+		tagline: "free heatmaps and session recordings",
+		about:
+			"Microsoft Clarity shows where visitors click, scroll and leave your website, with heatmaps and session recordings. It's free forever with no limit on traffic, in place of Hotjar.",
 		category: "analytics",
 		tags: ["session-replay", "heatmaps", "free-plan", "small-business"],
 		price: "Free, no traffic limit",
@@ -3324,6 +3681,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-projects-you-should-know/navidrome.webp",
 		summary:
 			"Streams the music you own from anywhere, light enough to run on a Raspberry Pi.",
+		tagline: "your own music streaming server",
+		about:
+			"Navidrome streams the music you own from anywhere, like your own Spotify. It's light enough to run on a Raspberry Pi and works with many iPhone and Android apps. It's open source, with 25,184 GitHub stars.",
 		category: "home",
 		tags: ["go", "homelab", "music", "self-hosted"],
 		replaces: ["Spotify"],
@@ -3345,6 +3705,9 @@ export const APPS: App[] = [
 			"/blog/free-photoshop-premiere-notion-alternatives/nextcloud.webp",
 		summary:
 			"Stores, syncs and shares files on a server you control, with calendar, contacts and docs built in.",
+		tagline: "self-hosted file sync and sharing",
+		about:
+			"Nextcloud stores, syncs and shares your files on a server you control, with calendar, contacts and online docs built in. It's free and open source, in place of Dropbox.",
 		category: "office",
 		tags: ["file-storage", "self-hosted", "homelab"],
 		replaces: ["Dropbox"],
@@ -3365,6 +3728,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/best-apps-for-contractors/nextdoor.webp",
 		summary:
 			"Where neighbors ask who to hire; claim your free business page so they can recommend you.",
+		tagline: "local referrals from your neighbors",
+		about:
+			"Nextdoor is where neighbors ask each other who to hire, and 1 in 3 U.S. households use it. A business page is free to claim, so neighbors can recommend you.",
 		category: "contractors",
 		tags: ["contractors", "local", "small-business", "free-plan"],
 		price: "Free business page",
@@ -3405,6 +3771,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-to-self-host/notesnook.webp",
 		summary:
 			"Notes encrypted on your device before they sync, unlimited on the free plan.",
+		tagline: "end-to-end encrypted notes",
+		about:
+			"Notesnook encrypts every note on your device before it syncs, so only you can read them. The free plan gives you unlimited notes on every platform. It's open source, in place of Evernote.",
 		category: "office",
 		tags: ["typescript", "notes", "encryption", "free-plan"],
 		replaces: ["Evernote"],
@@ -3445,6 +3814,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/5-dollar-startup-stack/opencode.webp",
 		summary:
 			"The open-source coding agent, with free models to start and your own key for Claude, GPT or Gemini.",
+		tagline: "the open-source coding agent",
+		about:
+			"OpenCode is the open-source coding agent 22 million developers use every month. It comes with free models, so you can start building before you pay for a subscription, and you can connect Claude, GPT or Gemini with your own key. Claude Code needs a Claude plan, and Pro costs $20 a month.",
 		category: "coding-agents",
 		tags: ["vibe-coding", "terminal"],
 		price: "Free",
@@ -3475,6 +3847,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/open-source-typescript-repos-free-swaps/opencut.webp",
 		summary:
 			"A free video editor in your browser, built to keep your footage private.",
+		tagline: "a free video editor in your browser",
+		about:
+			"OpenCut edits your videos for free in your browser, with an editor built to keep your footage private. It's open source and works on any platform. CapCut sells paid plans for its extra features.",
 		category: "design",
 		tags: ["typescript", "video"],
 		replaces: ["CapCut"],
@@ -3495,6 +3870,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/small-business-apps/otter.webp",
 		summary:
 			"Joins your Zoom, Teams or Google Meet calls and writes the notes and action items.",
+		tagline: "meeting notes written for you",
+		about:
+			"Otter.ai joins your Zoom, Teams or Google Meet calls and takes the notes while you talk. Afterward it writes a summary with action items. The free plan includes 300 transcription minutes a month.",
 		category: "office",
 		tags: ["meeting-notes", "small-business", "free-plan"],
 		price: "Free, 300 minutes a month",
@@ -3516,6 +3894,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-to-self-host/outline.webp",
 		summary:
 			"Your team's wiki, with a fast markdown editor and live editing together.",
+		tagline: "an open-source team wiki",
+		about:
+			"Outline is your team's wiki, with a fast markdown editor and live editing together. Over 2,000 companies pay for the cloud version, or you can host the open-source code yourself in place of Confluence.",
 		category: "office",
 		tags: ["typescript", "wiki", "self-hosted"],
 		replaces: ["Confluence"],
@@ -3534,6 +3915,9 @@ export const APPS: App[] = [
 		},
 		summary:
 			"A merchant of record that files sales tax and VAT in each country, with international cards and PayPal in its fee.",
+		tagline: "a merchant of record that files your sales tax",
+		about:
+			"Paddle is a merchant of record: it sells your product in its own name, adds the right sales tax or VAT and files the returns in each country. It charges 5% + 50¢ a sale, with international cards and PayPal included, so a $20 subscription leaves you $18.50. It pays out once a month above $100.",
 		category: "payments",
 		tags: ["saas", "merchant-of-record"],
 		price: "5% + 50¢ a sale",
@@ -3555,6 +3939,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/business-stack-clickup-wave-rippling/pandadoc.webp",
 		summary:
 			"Sends quotes clients can sign on their phone and shows when they open them.",
+		tagline: "quotes clients sign on their phone",
+		about:
+			"PandaDoc sends quotes your clients can sign on their phone, and shows you the moment they open them. The free plan covers 5 documents a month, and paid plans start at $19 a seat.",
 		category: "small-business",
 		tags: ["contracts", "quotes", "small-business", "free-plan"],
 		price: "Free for 5 documents a month, then from $19 a seat",
@@ -3576,6 +3963,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/homelab-apps-run-your-house/papra.webp",
 		summary:
 			"Keeps every bill, receipt and warranty in one searchable place, saved from forwarded emails.",
+		tagline: "a self-hosted home for bills and receipts",
+		about:
+			"Papra keeps every bill, receipt and warranty in one searchable place, in place of a paper drawer. Forward an email to your Papra address and it saves the attachments for you. It's free and you host it yourself.",
 		category: "home",
 		tags: ["homelab", "documents", "self-hosted"],
 		price: "Free",
@@ -3598,6 +3988,9 @@ export const APPS: App[] = [
 			"/blog/free-photoshop-premiere-notion-alternatives/photocraft.webp",
 		summary:
 			"Edits photos with layers, masks and familiar shortcuts, and opens and saves layered PSD files.",
+		tagline: "a free photo editor that opens PSD files",
+		about:
+			"PhotoCraft edits photos with the layers, masks and shortcuts you know from Photoshop, and it opens and saves layered PSD files as they are. It's free and open source on Mac, Windows, Linux and the web.",
 		category: "design",
 		tags: ["photo-editing", "craft-apps"],
 		replaces: ["Photoshop"],
@@ -3617,6 +4010,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/homelab-apps-run-your-house/pi-hole.webp",
 		summary:
 			"Blocks ads on every device on your Wi-Fi, smart TV and phone apps included.",
+		tagline: "ad blocking for your whole network",
+		about:
+			"Pi-hole blocks ads on every device on your Wi-Fi, including the smart TV and phone apps a browser extension can't reach. It's free, and a Raspberry Pi or an old PC can run it.",
 		category: "home",
 		tags: ["homelab", "ad-blocking", "self-hosted"],
 		price: "Free",
@@ -3637,6 +4033,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/open-source-projects-written-in-rust/pingora.webp",
 		summary:
 			"Cloudflare's Rust proxy that replaced Nginx and handles over 40 million requests a second.",
+		tagline: "Cloudflare's Rust proxy",
+		about:
+			"Pingora is the Rust proxy Cloudflare built to replace Nginx, and it now handles over 40 million requests a second. It's open source, and you can build your own proxy or load balancer on it.",
 		category: "hosting",
 		tags: ["rust", "cloudflare"],
 		replaces: ["Nginx"],
@@ -3656,6 +4055,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/startup-stack-4gb-ram/plausible.webp",
 		summary:
 			"Shows where your visitors come from, ChatGPT and Claude included, with no cookie banner.",
+		tagline: "cookie-free analytics you can host",
+		about:
+			"Plausible shows where your visitors come from, ChatGPT and Claude included, without a cookie banner. You can run it yourself in place of Google Analytics. Its ClickHouse database takes about 1.3 GB of RAM, so plan for a 4 GB server.",
 		category: "analytics",
 		tags: ["web-analytics", "privacy", "self-hosted"],
 		replaces: ["Google Analytics"],
@@ -3684,6 +4086,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-projects-you-should-know/pocketbase.webp",
 		summary:
 			"A whole backend in one file: a realtime database, sign-in, file storage and an admin panel.",
+		tagline: "a whole backend in one file",
+		about:
+			"PocketBase is a whole backend in one file: a realtime database, user sign-in, file storage and an admin panel. Download it, run it, and your app has an API, in place of Firebase. The GitHub repo is archived now, and its README points to the project's new home.",
 		category: "databases",
 		tags: ["go", "backend", "self-hosted"],
 		replaces: ["Firebase"],
@@ -3703,6 +4108,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-projects-you-should-know/polars.webp",
 		summary:
 			"A DataFrame library that spreads each query across all your CPU cores.",
+		tagline: "fast DataFrames for Python",
+		about:
+			"Polars is a DataFrame library with over 900 million downloads that spreads each query across all your CPU cores. You write it from Python, and a Rust query engine runs underneath, so your notebook stops waiting on pandas. It's free and open source.",
 		category: "dev-tools",
 		tags: ["rust", "python", "data"],
 		replaces: ["pandas"],
@@ -3723,6 +4131,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/agency-software-open-source/postiz.webp",
 		summary:
 			"Schedules posts on Instagram, TikTok, LinkedIn and 30+ networks from one calendar.",
+		tagline: "self-hosted social media scheduling",
+		about:
+			"Postiz schedules posts on Instagram, TikTok, LinkedIn and more than 30 networks from one calendar. AI agents can draft the posts, and you review them before they go out. It's free to self-host, in place of Hootsuite.",
 		category: "agencies",
 		tags: ["social-media", "agency", "self-hosted"],
 		price: "Free to self-host",
@@ -3744,6 +4155,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/small-business-apps/ramp.webp",
 		summary:
 			"Matches each receipt photo to the card charge and sorts the expense.",
+		tagline: "corporate cards that match receipts for you",
+		about:
+			"Ramp matches each receipt photo to its card charge and sorts the expense, so you skip the end-of-month receipt hunt. More than 85,000 businesses use it. The free plan costs $0 a user, and Plus adds accounting automation for $15 a user a month.",
 		category: "small-business",
 		tags: ["expenses", "cards", "small-business"],
 		price: "Free, Plus $15/user/mo",
@@ -3765,6 +4179,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/best-ai-receptionist-small-business/reception-ai.webp",
 		summary:
 			"An AI receptionist built on ElevenLabs, with a human-sounding voice in 90+ languages.",
+		tagline: "an AI receptionist built on ElevenLabs",
+		about:
+			"Reception.ai is an AI receptionist built on ElevenLabs, with a voice that sounds human in 90+ languages. You paste your website and it starts answering calls in about five minutes. Basic costs $29 a month for 75 minutes, then $0.40 a minute, and Plus costs $79 for 275 minutes.",
 		category: "ai-receptionists",
 		tags: ["ai-receptionist", "small-business"],
 		price: "$29/mo for 75 minutes",
@@ -3786,6 +4203,9 @@ export const APPS: App[] = [
 			"/blog/typescript-projects-signal-bitwarden-bluesky/remotion.webp",
 		summary:
 			"Makes videos with React code, or from your agent, and renders millions of versions from one template.",
+		tagline: "videos made with React code",
+		about:
+			"Remotion makes videos with React code, or your agent can write them for you. You can then render millions of versions from one template on your own servers, a job you'd otherwise do by hand in After Effects. It's open source, with 77,805 GitHub stars.",
 		category: "design",
 		tags: ["typescript", "react", "video"],
 		replaces: ["After Effects"],
@@ -3825,6 +4245,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/how-to-build-an-ai-receptionist/retell.webp",
 		summary:
 			"Builds a voice agent without code, which pairs with an n8n workflow to book callers in.",
+		tagline: "no-code voice agents",
+		about:
+			"Retell builds a voice agent without code. Pair it with an n8n workflow that checks Google Calendar and it books callers in. It charges 7 to 31 cents a minute, depending on the voice and model you pick.",
 		category: "voice",
 		tags: ["ai-receptionist", "voice-agents", "no-code"],
 		price: "7 to 31¢ a minute",
@@ -3866,6 +4289,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/best-ai-receptionist-small-business/rosie.webp",
 		summary:
 			"An AI receptionist that trains itself from your Google Business Profile and website.",
+		tagline: "an AI receptionist trained from your Google profile",
+		about:
+			"Rosie is an AI receptionist that trains itself from your Google Business Profile and website, so setup takes minutes. Professional costs $49 a month for 250 minutes, and Scale costs $149 for 1,000 minutes with calendar booking and live transfers. It charges no overage; past your limit, it moves you to the next plan.",
 		category: "ai-receptionists",
 		tags: ["ai-receptionist", "small-business"],
 		price: "$49/mo for 250 minutes",
@@ -3887,6 +4313,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-to-self-host/seerr.webp",
 		summary:
 			"Lets friends and family request movies and shows for your Plex or Jellyfin server.",
+		tagline: "movie and show requests for Plex and Jellyfin",
+		about:
+			"Seerr lets friends and family request movies and shows for your Plex or Jellyfin server, so they stop messaging you. It checks what you already have and sends each request to Sonarr or Radarr. It's open source and you host it yourself.",
 		category: "home",
 		tags: ["typescript", "homelab", "media", "self-hosted"],
 		replaces: ["Manual requests to the Plex owner"],
@@ -3907,6 +4336,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/best-ai-receptionist-small-business/smith-ai.webp",
 		summary:
 			"An AI receptionist with live agents behind it, so a tricky call can go to a person.",
+		tagline: "an AI receptionist with live agents behind it",
+		about:
+			"Smith.ai puts live agents behind its AI receptionist, so a tricky call can go to a person. Its AI Receptionist plan costs $50 a month for 25 calls, then $3 a call, and the $150 Pro plan covers 75 calls. Human-first plans start at $300 a month for 30 calls.",
 		category: "ai-receptionists",
 		tags: ["ai-receptionist", "small-business"],
 		price: "$50/mo for 25 calls",
@@ -3928,6 +4360,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-stack-657-mb-ram/sqlx.webp",
 		summary:
 			"Checks your SQL when you compile, so a typo in a query never reaches production.",
+		tagline: "compile-time checked SQL for Rust",
+		about:
+			"SQLx checks your SQL when you compile your Rust app, so a typo in a query never reaches production. It's free and open source, and it works with SQLite, a single file next to your app, in place of Supabase.",
 		category: "databases",
 		tags: ["rust", "sql", "sqlite"],
 		replaces: ["Supabase"],
@@ -3957,6 +4392,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/apps-every-small-business-needs/square.webp",
 		summary:
 			"Takes a card at the job or sends an invoice, with the money in your account the next business day.",
+		tagline: "card payments and invoices for small businesses",
+		about:
+			"Square takes a card at the job or sends an invoice, and the money lands in your account the next business day. The app is free, with no monthly fee and no contract.",
 		category: "small-business",
 		tags: ["payments", "small-business"],
 		price: "Free app, no monthly fee",
@@ -3978,6 +4416,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/small-business-apps/squarespace.webp",
 		summary:
 			"Builds your website with AI, ready to take bookings, sell products and send invoices.",
+		tagline: "a website built for you by AI",
+		about:
+			"Squarespace builds your website with AI after you answer a few questions, and the site can take bookings, sell products and send invoices. Squarespace says 14 million entrepreneurs run their business on it. You can start with a free trial.",
 		category: "small-business",
 		tags: ["website", "small-business"],
 		price: "Free trial",
@@ -4020,6 +4461,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/white-label-ai-receptionist/stammer.webp",
 		summary:
 			"Resells chat and voice agents on your own domain, with clients prepaying a wallet at your prices.",
+		tagline: "white-label chat and voice agents",
+		about:
+			"Stammer.ai lets you resell chat and voice agents on your own domain for $99 a month on its Pro White Label plan. Your clients prepay a wallet at your prices and pay you directly for usage. The standard $49 plan has no white labeling.",
 		category: "ai-receptionists",
 		tags: ["ai-receptionist", "white-label", "agency"],
 		price: "$99/mo white label",
@@ -4040,6 +4484,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/startup-stack-4gb-ram/sveltekit.webp",
 		summary:
 			"The full-stack Svelte framework, with pages, forms and API routes in one app.",
+		tagline: "the full-stack Svelte framework",
+		about:
+			"SvelteKit is the full-stack Svelte framework, with pages, forms and API routes in one app. It's free and open source, a lighter pick than Next.js: one app with sign-in peaked under 100 MB of RAM.",
 		category: "frameworks",
 		tags: ["typescript", "saas"],
 		replaces: ["Next.js"],
@@ -4069,6 +4516,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-projects-you-should-know/syncthing.webp",
 		summary:
 			"Keeps folders in sync across your computers, device to device, never stored on anyone else's server.",
+		tagline: "device-to-device file sync",
+		about:
+			"Syncthing keeps folders in sync across your computers in real time. Your files go straight from one device to another and never sit on anyone else's server, in place of Dropbox. It's free and open source, with 91,331 GitHub stars.",
 		category: "home",
 		tags: ["go", "file-sync", "homelab", "self-hosted"],
 		replaces: ["Dropbox"],
@@ -4089,6 +4539,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/white-label-ai-receptionist/synthflow.webp",
 		summary:
 			"A voice AI platform behind 1M+ calls a day, with white label inside an annual enterprise agreement.",
+		tagline: "voice AI for BPOs and platforms",
+		about:
+			"Synthflow is the voice AI platform behind 1M+ calls a day. Each client gets its own agents, numbers and reports under your brand. White label comes inside an annual enterprise agreement, and the pricing page lists no plan or per-minute rate, so you ask sales for a quote.",
 		category: "ai-receptionists",
 		tags: ["ai-receptionist", "white-label", "agency"],
 		price: "No public price",
@@ -4110,6 +4563,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/typescript-repos-to-self-host/tabby.webp",
 		summary:
 			"A terminal for Windows, Mac and Linux with split panes, remembered tabs and an SSH manager.",
+		tagline: "a cross-platform terminal with an SSH manager",
+		about:
+			"Tabby is a terminal for Windows, Mac and Linux with split panes, tabs it remembers and a built-in SSH manager. You can theme every part of it. It's free, open source and MIT-licensed.",
 		category: "dev-tools",
 		tags: ["typescript", "terminal", "ssh"],
 		replaces: ["Your default terminal"],
@@ -4130,6 +4586,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/go-projects-you-should-know/tailscale.webp",
 		summary:
 			"Connects your laptop, phone and servers into one private network built on WireGuard.",
+		tagline: "a private network for all your devices",
+		about:
+			"Tailscale connects your laptop, phone and servers into one private network in minutes, in place of a VPN. It's built on WireGuard, and the free plan covers 6 users and unlimited devices.",
 		category: "privacy",
 		tags: ["go", "networking", "homelab"],
 		price: "Free for 6 users and unlimited devices",
@@ -4150,6 +4609,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-projects-you-should-know/tauri.webp",
 		summary:
 			"Turns a web app into a desktop and mobile app with a tiny installer and a Rust core.",
+		tagline: "desktop and mobile apps from your web app",
+		about:
+			"Tauri turns your web app into a desktop and mobile app with a tiny installer. It uses the system's built-in webview, so your app doesn't ship a whole browser the way Electron does. Your frontend stays in JavaScript and a Rust core handles the rest.",
 		category: "frameworks",
 		tags: ["rust", "desktop"],
 		replaces: ["Electron"],
@@ -4169,6 +4631,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/white-label-ai-receptionist/trillet.webp",
 		summary:
 			"Unlimited client workspaces on your own domain, building each client's agent from their website.",
+		tagline: "white-label voice agents for unlimited clients",
+		about:
+			"Trillet gives agencies unlimited client workspaces on their own domain for $299 a month, with 3,000 minutes included and $0.12 a minute after that. It builds each client's agent from their website in about 10 minutes. The $99 Studio plan covers up to 3 client workspaces.",
 		category: "ai-receptionists",
 		tags: ["ai-receptionist", "white-label", "agency"],
 		price: "$299/mo white label",
@@ -4189,6 +4654,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/cloudflare-free-tier-stack/turnstile.webp",
 		summary:
 			"Keeps bots off your signup form without making people solve a puzzle.",
+		tagline: "bot checks without puzzles",
+		about:
+			"Turnstile keeps bots off your signup form without making people solve a puzzle. It's free from Cloudflare, with unlimited challenges, in place of reCAPTCHA.",
 		category: "auth",
 		tags: ["cloudflare", "bots", "free-plan"],
 		price: "Free, unlimited challenges",
@@ -4238,6 +4706,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-projects-you-should-know/uv.webp",
 		summary:
 			"Installs Python packages 10 to 100 times faster than pip, and installs Python for you too.",
+		tagline: "a fast Python package manager",
+		about:
+			"uv installs Python packages 10 to 100 times faster than pip. One tool replaces pip, poetry, pyenv and virtualenv, and it installs Python for you too. It's free, open source and written in Rust.",
 		category: "dev-tools",
 		tags: ["rust", "python"],
 		replaces: ["pip", "poetry", "pyenv", "virtualenv"],
@@ -4258,6 +4729,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/how-to-build-an-ai-receptionist/vapi.webp",
 		summary:
 			"A platform for developers building voice agents: you set the voice, call flow and number, and it runs the calls.",
+		tagline: "a voice agent platform for developers",
+		about:
+			"Vapi is a platform for developers building voice agents, and Amazon Ring runs all of its inbound support calls through it. You set up the voice, the call flow and the phone number, and Vapi runs the calls for about 8 to 13 cents a minute, AI models included.",
 		category: "voice",
 		tags: ["ai-receptionist", "voice-agents", "developers"],
 		price: "About 8 to 13¢ a minute, AI models included",
@@ -4278,6 +4752,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/free-ynab-alternative-home-apps/wallos.webp",
 		summary:
 			"Shows every subscription you pay for and reminds you before each payment.",
+		tagline: "a self-hosted subscription tracker",
+		about:
+			"Wallos shows every subscription you pay for and what they cost you each month. It reminds you before each payment, so you can cancel a free trial before it bills you. It's free and you host it yourself.",
 		category: "home",
 		tags: ["homelab", "subscriptions", "self-hosted"],
 		price: "Free",
@@ -4299,6 +4776,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/microsoft-office-alternatives/wordcraft.webp",
 		summary:
 			"A word processor with the ribbon, styles and track changes you know from Word, opening and saving .docx.",
+		tagline: "a free word processor that opens .docx",
+		about:
+			"WordCraft gives you the ribbon, styles, track changes and citations you know from Word, and it opens and saves .docx. Typing stays instant even in a 188-page document. It also reads and writes .odt, .rtf, .html, .md and .txt and exports PDF, free under the Apache-2.0 license.",
 		category: "office",
 		tags: ["rust", "documents", "craft-apps"],
 		price: "Free",
@@ -4319,6 +4799,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/cloudflare-free-tier-stack/workers-ai.webp",
 		summary:
 			"Runs 50+ open-source models with one API call and no GPUs to manage.",
+		tagline: "open-source AI models with one API call",
+		about:
+			"Workers AI runs open-source models with one API call and no GPUs to manage. You pick from 50+ models, with a free allowance that resets every day, in place of Replicate.",
 		category: "ai",
 		tags: ["cloudflare", "free-plan"],
 		price: "Free daily allowance",
@@ -4347,6 +4830,9 @@ export const APPS: App[] = [
 		},
 		screenshot: "/blog/cloudflare-free-tier-stack/kv.webp",
 		summary: "Caches API responses and user settings close to every visitor.",
+		tagline: "a key-value cache close to every visitor",
+		about:
+			"Workers KV caches API responses and user settings close to every visitor. Cloudflare's free plan covers 100,000 reads a day and 1 GB of storage, which covers the caching you'd otherwise run on Redis.",
 		category: "databases",
 		tags: ["cloudflare", "cache", "free-plan"],
 		price: "Free for 100,000 reads a day and 1 GB",
@@ -4397,6 +4883,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/small-business-apps/zapier.webp",
 		summary:
 			"Connects 9,000+ apps so a new lead lands in your CRM and inbox on its own.",
+		tagline: "automations across 9,000+ apps",
+		about:
+			"Zapier connects more than 9,000 apps, so a new lead lands in your CRM and your inbox without you copying it. The free plan covers 100 tasks a month, and paid plans start at $19.99 a month for 750 tasks.",
 		category: "small-business",
 		tags: ["automations", "small-business", "free-plan"],
 		price: "Free, 100 tasks a month",
@@ -4418,6 +4907,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/rust-projects-you-should-know/zed.webp",
 		summary:
 			"A fast open-source code editor from the makers of Atom, with AI agents you can turn off.",
+		tagline: "a fast, open-source code editor",
+		about:
+			"Zed is a fast, open-source code editor from the people who made Atom, written in Rust. It has AI agents built in, and you can turn the AI off. It's free, in place of VS Code.",
 		category: "dev-tools",
 		tags: ["rust", "editor", "ai"],
 		replaces: ["VS Code"],
@@ -4439,6 +4931,9 @@ export const APPS: App[] = [
 			"/blog/free-microsoft-office-quickbooks-wordpress-alternatives/zero.webp",
 		summary:
 			"An open-source email app where you chat with your inbox and AI labels the rest.",
+		tagline: "an open-source email app with AI",
+		about:
+			"Zero is an open-source email app where you chat with your inbox to find any email, and AI labels the rest. It has a free plan for one inbox, in place of Superhuman.",
 		category: "email",
 		tags: ["ai", "inbox", "small-business"],
 		price: "Free plan for one inbox",
@@ -5027,3 +5522,12 @@ export const LISTS: AppList[] = [
 
 export const APP_BY_SLUG = new Map(APPS.map((a) => [a.slug, a]));
 export const LIST_BY_SLUG = new Map(LISTS.map((l) => [l.slug, l]));
+
+// Apps with a page at /apps/<slug>: an about of at least 2 sentences, and a
+// price or something it replaces. The rest would be thin, so they have no
+// page and links to them go to the app's site.
+export const hasPage = (a: App) =>
+	!!a.tagline &&
+	(a.about?.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).length ?? 0) >= 2 &&
+	(!!a.price || a.replaces.length > 0);
+export const APPS_WITH_PAGE = APPS.filter(hasPage);

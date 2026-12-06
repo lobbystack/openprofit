@@ -8,10 +8,16 @@ import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
 const PRERENDER =
-	/^\/(|changelog|privacy|terms|cookies|security|integrations|blog|apps|(docs|integrations|compare|blog)\/[\w-]+)\/?$/;
+	/^\/(|changelog|privacy|terms|cookies|security|integrations|blog|apps|(docs|integrations|compare|blog)\/[\w-]+|apps\/category\/[\w-]+|apps\/[\w-]+)\/?$/;
+// The /alternatives pages, kept apart so the two patterns stay easy to read.
+const PRERENDER_ALTERNATIVES = /^\/alternatives(\/[\w-]+)?\/?$/;
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
+	// The prerender crawls a preview server that Nitro puts on port 3000.
+	// Binding it to 127.0.0.1 keeps the crawl off a dev server listening on
+	// localhost:3000, whose pages would end up in the build.
+	preview: { host: "127.0.0.1" },
 	// PGlite docs: keep it out of Vite's dependency pre-bundling.
 	optimizeDeps: { exclude: ["@electric-sql/pglite"] },
 	// devtools first; tanstackStart before nitro and react.
@@ -25,7 +31,8 @@ const config = defineConfig({
 			prerender: {
 				enabled: true,
 				crawlLinks: true,
-				filter: ({ path }) => PRERENDER.test(path),
+				filter: ({ path }) =>
+					PRERENDER.test(path) || PRERENDER_ALTERNATIVES.test(path),
 			},
 		}),
 		nitro({

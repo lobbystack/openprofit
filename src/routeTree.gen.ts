@@ -29,6 +29,8 @@ import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as DotwellKnownSplatRouteImport } from './routes/[.]well-known/$'
+import { Route as AlternativesIndexRouteImport } from './routes/alternatives.index'
+import { Route as AlternativesToolRouteImport } from './routes/alternatives.$tool'
 import { Route as ApiConnectionsRouteImport } from './routes/api/connections'
 import { Route as ApiExportDotcsvRouteImport } from './routes/api/export[.]csv'
 import { Route as ApiJournalDotcsvRouteImport } from './routes/api/journal[.]csv'
@@ -40,6 +42,7 @@ import { Route as AppBooksRouteImport } from './routes/app/books'
 import { Route as AppCostsRouteImport } from './routes/app/costs'
 import { Route as AppProductsRouteImport } from './routes/app/products'
 import { Route as AppSettingsRouteImport } from './routes/app/settings'
+import { Route as AppsSlugRouteImport } from './routes/apps_.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CompareSlugRouteImport } from './routes/compare.$slug'
@@ -67,6 +70,7 @@ import { Route as ApiPolarWebhookRouteImport } from './routes/api/polar/webhook'
 import { Route as AppConnectProviderRouteImport } from './routes/app/connect.$provider'
 import { Route as AppConnectionsIndexRouteImport } from './routes/app/connections.index'
 import { Route as AppConnectionsIdRouteImport } from './routes/app/connections.$id'
+import { Route as AppsCategoryIdRouteImport } from './routes/apps_.category.$id'
 import { Route as PWorkspaceProductRouteImport } from './routes/p.$workspace.$product'
 import { Route as ApiCliLoginPollRouteImport } from './routes/api/cli/login/poll'
 import { Route as PWorkspaceProductBadgeDotsvgRouteImport } from './routes/p.$workspace.$product_.badge[.]svg'
@@ -172,6 +176,16 @@ const DotwellKnownSplatRoute = DotwellKnownSplatRouteImport.update({
   path: '/.well-known/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlternativesIndexRoute = AlternativesIndexRouteImport.update({
+  id: '/alternatives/',
+  path: '/alternatives/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlternativesToolRoute = AlternativesToolRouteImport.update({
+  id: '/alternatives/$tool',
+  path: '/alternatives/$tool',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiConnectionsRoute = ApiConnectionsRouteImport.update({
   id: '/api/connections',
   path: '/api/connections',
@@ -226,6 +240,11 @@ const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AppRoute,
+} as any)
+const AppsSlugRoute = AppsSlugRouteImport.update({
+  id: '/apps_/$slug',
+  path: '/apps/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
@@ -362,6 +381,11 @@ const AppConnectionsIdRoute = AppConnectionsIdRouteImport.update({
   path: '/connections/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppsCategoryIdRoute = AppsCategoryIdRouteImport.update({
+  id: '/apps_/category/$id',
+  path: '/apps/category/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PWorkspaceProductRoute = PWorkspaceProductRouteImport.update({
   id: '/p/$workspace/$product',
   path: '/p/$workspace/$product',
@@ -406,6 +430,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/$': typeof DotwellKnownSplatRoute
+  '/alternatives/$tool': typeof AlternativesToolRoute
   '/api/connections': typeof ApiConnectionsRoute
   '/api/export.csv': typeof ApiExportDotcsvRoute
   '/api/journal.csv': typeof ApiJournalDotcsvRoute
@@ -416,6 +441,7 @@ export interface FileRoutesByFullPath {
   '/app/costs': typeof AppCostsRoute
   '/app/products': typeof AppProductsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/connect/$token': typeof ConnectTokenRoute
@@ -432,6 +458,7 @@ export interface FileRoutesByFullPath {
   '/oauth/register': typeof OauthRegisterRoute
   '/oauth/revoke': typeof OauthRevokeRoute
   '/oauth/token': typeof OauthTokenRoute
+  '/alternatives/': typeof AlternativesIndexRoute
   '/app/': typeof AppIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/data/': typeof DataIndexRoute
@@ -443,6 +470,7 @@ export interface FileRoutesByFullPath {
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/app/connect/$provider': typeof AppConnectProviderRoute
   '/app/connections/$id': typeof AppConnectionsIdRoute
+  '/apps/category/$id': typeof AppsCategoryIdRoute
   '/p/$workspace/$product': typeof PWorkspaceProductRoute
   '/app/connections/': typeof AppConnectionsIndexRoute
   '/api/cli/login/poll': typeof ApiCliLoginPollRoute
@@ -467,6 +495,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/$': typeof DotwellKnownSplatRoute
+  '/alternatives/$tool': typeof AlternativesToolRoute
   '/api/connections': typeof ApiConnectionsRoute
   '/api/export.csv': typeof ApiExportDotcsvRoute
   '/api/journal.csv': typeof ApiJournalDotcsvRoute
@@ -477,6 +506,7 @@ export interface FileRoutesByTo {
   '/app/costs': typeof AppCostsRoute
   '/app/products': typeof AppProductsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/connect/$token': typeof ConnectTokenRoute
@@ -493,6 +523,7 @@ export interface FileRoutesByTo {
   '/oauth/register': typeof OauthRegisterRoute
   '/oauth/revoke': typeof OauthRevokeRoute
   '/oauth/token': typeof OauthTokenRoute
+  '/alternatives': typeof AlternativesIndexRoute
   '/app': typeof AppIndexRoute
   '/blog': typeof BlogIndexRoute
   '/data': typeof DataIndexRoute
@@ -504,6 +535,7 @@ export interface FileRoutesByTo {
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/app/connect/$provider': typeof AppConnectProviderRoute
   '/app/connections/$id': typeof AppConnectionsIdRoute
+  '/apps/category/$id': typeof AppsCategoryIdRoute
   '/p/$workspace/$product': typeof PWorkspaceProductRoute
   '/app/connections': typeof AppConnectionsIndexRoute
   '/api/cli/login/poll': typeof ApiCliLoginPollRoute
@@ -532,6 +564,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/$': typeof DotwellKnownSplatRoute
+  '/alternatives/$tool': typeof AlternativesToolRoute
   '/api/connections': typeof ApiConnectionsRoute
   '/api/export.csv': typeof ApiExportDotcsvRoute
   '/api/journal.csv': typeof ApiJournalDotcsvRoute
@@ -542,6 +575,7 @@ export interface FileRoutesById {
   '/app/costs': typeof AppCostsRoute
   '/app/products': typeof AppProductsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/apps_/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/connect/$token': typeof ConnectTokenRoute
@@ -558,6 +592,7 @@ export interface FileRoutesById {
   '/oauth/register': typeof OauthRegisterRoute
   '/oauth/revoke': typeof OauthRevokeRoute
   '/oauth/token': typeof OauthTokenRoute
+  '/alternatives/': typeof AlternativesIndexRoute
   '/app/': typeof AppIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/data/': typeof DataIndexRoute
@@ -569,6 +604,7 @@ export interface FileRoutesById {
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/app/connect/$provider': typeof AppConnectProviderRoute
   '/app/connections/$id': typeof AppConnectionsIdRoute
+  '/apps_/category/$id': typeof AppsCategoryIdRoute
   '/p/$workspace/$product': typeof PWorkspaceProductRoute
   '/app/connections/': typeof AppConnectionsIndexRoute
   '/api/cli/login/poll': typeof ApiCliLoginPollRoute
@@ -598,6 +634,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/$'
+    | '/alternatives/$tool'
     | '/api/connections'
     | '/api/export.csv'
     | '/api/journal.csv'
@@ -608,6 +645,7 @@ export interface FileRouteTypes {
     | '/app/costs'
     | '/app/products'
     | '/app/settings'
+    | '/apps/$slug'
     | '/blog/$slug'
     | '/compare/$slug'
     | '/connect/$token'
@@ -624,6 +662,7 @@ export interface FileRouteTypes {
     | '/oauth/register'
     | '/oauth/revoke'
     | '/oauth/token'
+    | '/alternatives/'
     | '/app/'
     | '/blog/'
     | '/data/'
@@ -635,6 +674,7 @@ export interface FileRouteTypes {
     | '/api/polar/webhook'
     | '/app/connect/$provider'
     | '/app/connections/$id'
+    | '/apps/category/$id'
     | '/p/$workspace/$product'
     | '/app/connections/'
     | '/api/cli/login/poll'
@@ -659,6 +699,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/$'
+    | '/alternatives/$tool'
     | '/api/connections'
     | '/api/export.csv'
     | '/api/journal.csv'
@@ -669,6 +710,7 @@ export interface FileRouteTypes {
     | '/app/costs'
     | '/app/products'
     | '/app/settings'
+    | '/apps/$slug'
     | '/blog/$slug'
     | '/compare/$slug'
     | '/connect/$token'
@@ -685,6 +727,7 @@ export interface FileRouteTypes {
     | '/oauth/register'
     | '/oauth/revoke'
     | '/oauth/token'
+    | '/alternatives'
     | '/app'
     | '/blog'
     | '/data'
@@ -696,6 +739,7 @@ export interface FileRouteTypes {
     | '/api/polar/webhook'
     | '/app/connect/$provider'
     | '/app/connections/$id'
+    | '/apps/category/$id'
     | '/p/$workspace/$product'
     | '/app/connections'
     | '/api/cli/login/poll'
@@ -723,6 +767,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/$'
+    | '/alternatives/$tool'
     | '/api/connections'
     | '/api/export.csv'
     | '/api/journal.csv'
@@ -733,6 +778,7 @@ export interface FileRouteTypes {
     | '/app/costs'
     | '/app/products'
     | '/app/settings'
+    | '/apps_/$slug'
     | '/blog/$slug'
     | '/compare/$slug'
     | '/connect/$token'
@@ -749,6 +795,7 @@ export interface FileRouteTypes {
     | '/oauth/register'
     | '/oauth/revoke'
     | '/oauth/token'
+    | '/alternatives/'
     | '/app/'
     | '/blog/'
     | '/data/'
@@ -760,6 +807,7 @@ export interface FileRouteTypes {
     | '/api/polar/webhook'
     | '/app/connect/$provider'
     | '/app/connections/$id'
+    | '/apps_/category/$id'
     | '/p/$workspace/$product'
     | '/app/connections/'
     | '/api/cli/login/poll'
@@ -788,11 +836,13 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   DotwellKnownSplatRoute: typeof DotwellKnownSplatRoute
+  AlternativesToolRoute: typeof AlternativesToolRoute
   ApiConnectionsRoute: typeof ApiConnectionsRoute
   ApiExportDotcsvRoute: typeof ApiExportDotcsvRoute
   ApiJournalDotcsvRoute: typeof ApiJournalDotcsvRoute
   ApiProvidersRoute: typeof ApiProvidersRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
+  AppsSlugRoute: typeof AppsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CompareSlugRoute: typeof CompareSlugRoute
   ConnectTokenRoute: typeof ConnectTokenRoute
@@ -804,12 +854,14 @@ export interface RootRouteChildren {
   OauthRegisterRoute: typeof OauthRegisterRoute
   OauthRevokeRoute: typeof OauthRevokeRoute
   OauthTokenRoute: typeof OauthTokenRoute
+  AlternativesIndexRoute: typeof AlternativesIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DataIndexRoute: typeof DataIndexRoute
   IntegrationsIndexRoute: typeof IntegrationsIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiCliLoginRoute: typeof ApiCliLoginRouteWithChildren
   ApiPolarWebhookRoute: typeof ApiPolarWebhookRoute
+  AppsCategoryIdRoute: typeof AppsCategoryIdRoute
   PWorkspaceProductRoute: typeof PWorkspaceProductRoute
   PWorkspaceProductBadgeDotsvgRoute: typeof PWorkspaceProductBadgeDotsvgRoute
   PWorkspaceProductOgDotpngRoute: typeof PWorkspaceProductOgDotpngRoute
@@ -957,6 +1009,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotwellKnownSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alternatives/': {
+      id: '/alternatives/'
+      path: '/alternatives'
+      fullPath: '/alternatives/'
+      preLoaderRoute: typeof AlternativesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alternatives/$tool': {
+      id: '/alternatives/$tool'
+      path: '/alternatives/$tool'
+      fullPath: '/alternatives/$tool'
+      preLoaderRoute: typeof AlternativesToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/connections': {
       id: '/api/connections'
       path: '/api/connections'
@@ -1033,6 +1099,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/settings'
       preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/apps_/$slug': {
+      id: '/apps_/$slug'
+      path: '/apps/$slug'
+      fullPath: '/apps/$slug'
+      preLoaderRoute: typeof AppsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/': {
       id: '/blog/'
@@ -1223,6 +1296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConnectionsIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/apps_/category/$id': {
+      id: '/apps_/category/$id'
+      path: '/apps/category/$id'
+      fullPath: '/apps/category/$id'
+      preLoaderRoute: typeof AppsCategoryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/p/$workspace/$product': {
       id: '/p/$workspace/$product'
       path: '/p/$workspace/$product'
@@ -1343,11 +1423,13 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   DotwellKnownSplatRoute: DotwellKnownSplatRoute,
+  AlternativesToolRoute: AlternativesToolRoute,
   ApiConnectionsRoute: ApiConnectionsRoute,
   ApiExportDotcsvRoute: ApiExportDotcsvRoute,
   ApiJournalDotcsvRoute: ApiJournalDotcsvRoute,
   ApiProvidersRoute: ApiProvidersRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
+  AppsSlugRoute: AppsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   CompareSlugRoute: CompareSlugRoute,
   ConnectTokenRoute: ConnectTokenRoute,
@@ -1359,12 +1441,14 @@ const rootRouteChildren: RootRouteChildren = {
   OauthRegisterRoute: OauthRegisterRoute,
   OauthRevokeRoute: OauthRevokeRoute,
   OauthTokenRoute: OauthTokenRoute,
+  AlternativesIndexRoute: AlternativesIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   DataIndexRoute: DataIndexRoute,
   IntegrationsIndexRoute: IntegrationsIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiCliLoginRoute: ApiCliLoginRouteWithChildren,
   ApiPolarWebhookRoute: ApiPolarWebhookRoute,
+  AppsCategoryIdRoute: AppsCategoryIdRoute,
   PWorkspaceProductRoute: PWorkspaceProductRoute,
   PWorkspaceProductBadgeDotsvgRoute: PWorkspaceProductBadgeDotsvgRoute,
   PWorkspaceProductOgDotpngRoute: PWorkspaceProductOgDotpngRoute,
