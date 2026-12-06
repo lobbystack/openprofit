@@ -452,6 +452,50 @@ export const REPLACED_TOOLS: ReplacedTool[] = [
 			},
 		],
 	},
+	{
+		slug: "1password",
+		name: "1Password",
+		aliases: ["1Password"],
+		keyword: "1password alternatives",
+		title: "1Password alternatives: 3 free options",
+		description:
+			"1Password alternatives with prices: Bitwarden is free for unlimited devices, Vaultwarden is free on your own server, and KeePassXC keeps your passwords in one file you own.",
+		h1: "3 free 1Password alternatives",
+		intro:
+			"The 1Password alternatives below are Bitwarden, Vaultwarden and KeePassXC. Bitwarden stores unlimited passwords on unlimited devices for free. Vaultwarden is a free Bitwarden-compatible server you host yourself. KeePassXC keeps your passwords in one encrypted file with no cloud. 1Password's Individual plan lists at $3.99 a month, or $2.99 billed yearly.",
+		cost: "1Password's Individual plan lists at $3.99 a month, or $2.99 a month billed yearly.",
+		alternatives: [
+			{
+				app: "bitwarden",
+				post: "free-calendly-docusign-typeform-alternatives",
+				why: "Bitwarden stores unlimited passwords on unlimited devices for free, with a web vault, browser extension, desktop app and CLI. Premium adds a built-in authenticator for $1.65 a month.",
+			},
+			{
+				app: "vaultwarden",
+				post: "replace-6-subscriptions-self-hosted-apps",
+				why: "Vaultwarden keeps every password for you and your family in one vault, with shared folders, on a server you own. The official Bitwarden apps and browser extensions work with it, and it's free.",
+			},
+			{
+				app: "keepassxc",
+				post: "free-offline-apps-keep-data-on-your-computer",
+				why: "KeePassXC keeps your passwords in one encrypted file that you own, with no cloud, no ads and no subscription. France's national cybersecurity agency, ANSSI, gave it a security visa.",
+			},
+		],
+		faq: [
+			{
+				q: "What is a free alternative to 1Password?",
+				a: "Bitwarden stores unlimited passwords on unlimited devices for free. KeePassXC is free too and keeps your passwords in one encrypted file on your computer.",
+			},
+			{
+				q: "Can I host my own password manager?",
+				a: "Yes. Vaultwarden is a free Bitwarden-compatible server you run on your own machine.",
+			},
+			{
+				q: "How much does 1Password cost?",
+				a: "1Password's Individual plan lists at $3.99 a month, or $2.99 a month billed yearly.",
+			},
+		],
+	},
 ];
 
 export const REPLACED_TOOL_BY_SLUG = new Map(

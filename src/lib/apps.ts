@@ -3806,6 +3806,154 @@ export const APPS: App[] = [
 		connects: false,
 	},
 	{
+		slug: "noura",
+		name: "Noura",
+		url: "https://noura.app",
+		logo: {
+			light: "/blog/logos/noura.png",
+			fill: true,
+		},
+		screenshot: "/blog/free-offline-apps-keep-data-on-your-computer/noura.webp",
+		summary:
+			"Notes, tasks, projects, calendar, dictation, meeting transcription and AI in one folder on your computer.",
+		tagline: "a free, local-first workspace for notes, tasks and AI",
+		about:
+			"Noura puts your notes, tasks, projects, calendar, dictation, meeting transcription and AI in one folder on your computer. Your files stay plain notes you can open in any other app. It's free and MIT open source, with optional end-to-end encrypted sync.",
+		category: "office",
+		tags: ["local-first", "notes", "tasks", "ai"],
+		price: "Free",
+		replaces: [],
+		worksWith: [],
+		openSource: true,
+		selfHostable: false,
+		posts: ["free-offline-apps-keep-data-on-your-computer"],
+		connects: false,
+	},
+	{
+		slug: "jan",
+		name: "Jan",
+		url: "https://www.jan.ai/",
+		logo: {
+			light: "/blog/logos/jan.png",
+			fill: true,
+		},
+		screenshot: "/blog/free-offline-apps-keep-data-on-your-computer/jan.webp",
+		summary:
+			"An open-source ChatGPT replacement that runs open models like Llama, Gemma and Qwen on your own computer.",
+		tagline: "a free ChatGPT you run on your own computer",
+		about:
+			"Jan is an open-source ChatGPT replacement that runs on your own computer. You download open models like Llama, Gemma or Qwen, and your chats stay on your machine. It's free and Apache-2.0 licensed.",
+		category: "ai",
+		tags: ["local-ai", "offline", "open-models"],
+		price: "Free",
+		replaces: ["ChatGPT"],
+		worksWith: [],
+		openSource: true,
+		selfHostable: false,
+		posts: ["free-offline-apps-keep-data-on-your-computer"],
+		connects: false,
+	},
+	{
+		slug: "localsend",
+		name: "LocalSend",
+		url: "https://localsend.org/",
+		logo: {
+			light: "/blog/logos/localsend.png",
+			fill: true,
+		},
+		screenshot:
+			"/blog/free-offline-apps-keep-data-on-your-computer/localsend.webp",
+		summary:
+			"Sends files between any phone and computer over your local network, with no account.",
+		tagline: "free file sharing like AirDrop for every device",
+		about:
+			"LocalSend works like AirDrop for every phone and computer, on Windows, macOS, Linux, Android and iOS. Files travel straight across your local network with no account, and more than 35 million people have downloaded it. AirDrop works only between Apple devices.",
+		category: "privacy",
+		tags: ["file-transfer", "offline", "no-account"],
+		price: "Free",
+		replaces: ["AirDrop"],
+		worksWith: [],
+		openSource: true,
+		selfHostable: false,
+		posts: ["free-offline-apps-keep-data-on-your-computer"],
+		connects: false,
+	},
+	{
+		slug: "keepassxc",
+		name: "KeePassXC",
+		url: "https://keepassxc.org/",
+		logo: {
+			light: "/blog/logos/keepassxc.png",
+			fill: true,
+		},
+		screenshot:
+			"/blog/free-offline-apps-keep-data-on-your-computer/keepassxc.webp",
+		summary:
+			"Keeps your passwords in one encrypted file you own, with no cloud, no ads and no subscription.",
+		tagline: "a free password manager with no cloud",
+		about:
+			"KeePassXC keeps your passwords in one encrypted file that you own. Its site promises no cloud, no ads and no subscriptions, and France's national cybersecurity agency, ANSSI, gave it a security visa. It's free under GPLv3 and replaces a 1Password subscription.",
+		category: "privacy",
+		tags: ["passwords", "encryption", "offline"],
+		price: "Free",
+		replaces: ["1Password"],
+		worksWith: [],
+		openSource: true,
+		selfHostable: false,
+		posts: ["free-offline-apps-keep-data-on-your-computer"],
+		connects: false,
+	},
+	{
+		slug: "thunderbird",
+		name: "Thunderbird",
+		url: "https://www.thunderbird.net/",
+		logo: {
+			light: "/blog/logos/thunderbird.png",
+			fill: true,
+		},
+		screenshot:
+			"/blog/free-offline-apps-keep-data-on-your-computer/thunderbird.webp",
+		summary:
+			"Free, open-source email from the Mozilla family, with your mail, calendar and contacts in one app.",
+		tagline: "free email from the Mozilla family",
+		about:
+			"Thunderbird is free, open-source email from the Mozilla family. It holds your mail, calendar and contacts in one app on your computer. Its makers say they don't collect personal data, sell ads in your inbox, or secretly train AI with your private conversations.",
+		category: "email",
+		tags: ["email", "calendar", "mozilla"],
+		price: "Free",
+		replaces: ["Gmail", "Outlook"],
+		worksWith: [],
+		openSource: true,
+		selfHostable: false,
+		posts: ["free-offline-apps-keep-data-on-your-computer"],
+		connects: false,
+	},
+	{
+		slug: "upscayl",
+		name: "Upscayl",
+		url: "https://upscayl.org/",
+		logo: {
+			light: "/blog/logos/upscayl.png",
+			fill: true,
+		},
+		screenshot:
+			"/blog/free-offline-apps-keep-data-on-your-computer/upscayl.webp",
+		summary:
+			"Turns blurry photos sharp and up to 16 times bigger, with AI that runs on your own computer.",
+		tagline: "free AI photo upscaling on your own computer",
+		about:
+			"Upscayl turns blurry photos sharp and up to 16 times bigger. The AI runs on your own computer, so your photos stay on your machine. It's free and AGPL-3.0 open source, with versions for Windows, Mac and Linux.",
+		category: "design",
+		tags: ["photos", "local-ai", "upscaling"],
+		price: "Free",
+		replaces: [],
+		worksWith: [],
+		openSource: true,
+		selfHostable: false,
+		posts: ["free-offline-apps-keep-data-on-your-computer"],
+		connects: false,
+	},
+	{
 		slug: "opencode",
 		name: "OpenCode",
 		url: "https://opencode.ai/",
@@ -5646,6 +5794,14 @@ export const LISTS: AppList[] = [
 		title: "6 AI tools to run your business on autopilot",
 		hook: "Email, calls, books and your website, handled while you work.",
 		apps: ["fyxer", "lobbystack", "digits", "durable", "reclaim", "gumloop"],
+	},
+	{
+		slug: "free-offline-apps-keep-data-on-your-computer",
+		group: "home",
+		label: "Apps that keep your data local",
+		title: "6 free apps that keep your data on your computer",
+		hook: "Open source, offline, and nothing locked in someone's cloud.",
+		apps: ["noura", "jan", "localsend", "keepassxc", "thunderbird", "upscayl"],
 	},
 ];
 
