@@ -30,7 +30,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Next.js alternatives and other open-source web frameworks and runtimes: SvelteKit, TanStack Start, Hono, Bun, Go and Axum, with what each one replaces.",
 		intro: (s) =>
-			`Our posts cover ${s.n} frameworks and runtimes, and ${share(s.openSource, s.n)} of them are open source. SvelteKit and TanStack Start replace Next.js for full-stack apps. Hono, Elysia and Axum replace Express, and Bun and Go replace Node.js.`,
+			`Compare ${s.n} frameworks and runtimes, ${share(s.openSource, s.n)} of them open source. SvelteKit and TanStack Start replace Next.js for full-stack apps. Hono, Elysia and Axum replace Express, and Bun and Go replace Node.js.`,
 		faq: [
 			{
 				q: "What is the best alternative to Next.js?",
@@ -47,12 +47,12 @@ const COPY: Record<CategoryId, Copy> = {
 		],
 	},
 	hosting: {
-		title: "Vercel alternatives: hosting and deploy tools",
-		h1: "Vercel alternatives and hosting tools",
+		title: "Hosting and deploy tools, from Dokploy to Railway",
+		h1: "Hosting and deploy tools",
 		description:
-			"Vercel alternatives for your app: Dokploy and Coolify on your own server, Railway from $5 a month, and Cloudflare Workers, free for 100,000 requests a day.",
+			"Hosting and deploy tools for your app: Dokploy and Coolify on your own server, Railway from $5 a month, and Cloudflare Workers, free for 100,000 requests a day.",
 		intro: (s) =>
-			`Our posts cover ${s.n} hosting and deploy tools, ${share(s.openSource, s.n)} of them open source. Dokploy and Coolify turn your own server into a Vercel and cost nothing to self-host. Railway's Hobby plan starts at $5 a month, and Vercel Pro starts at $20.`,
+			`Compare ${s.n} hosting and deploy tools, ${share(s.openSource, s.n)} of them open source. Dokploy and Coolify turn your own server into a Vercel and cost nothing to self-host. Railway's Hobby plan starts at $5 a month, and Vercel Pro starts at $20.`,
 		faq: [
 			{
 				q: "What is the best self-hosted alternative to Vercel?",
@@ -69,12 +69,12 @@ const COPY: Record<CategoryId, Copy> = {
 		],
 	},
 	databases: {
-		title: "Supabase alternatives: databases and storage",
-		h1: "Supabase alternatives and other databases",
+		title: "Databases and storage: Postgres, SQLite, Neon and D1",
+		h1: "Databases and storage",
 		description:
-			"Supabase alternatives and other databases: Postgres and SQLite on your own server, Neon, Cloudflare D1 and R2, Valkey for caching, and PocketBase as a backend.",
+			"Databases and storage for your app: Postgres and SQLite on your own server, Neon, Cloudflare D1 and R2, Valkey for caching, and PocketBase as a backend.",
 		intro: (s) =>
-			`Our posts cover ${s.n} databases and storage tools. ${s.openSource} are open source, and you can run ${s.selfHostable} of them on your own server. Postgres next to your app replaces Supabase for free. Supabase Pro starts at $25 a month, and Neon's Launch plan costs about $20 with compute always on.`,
+			`Compare ${s.n} databases and storage tools. ${s.openSource} are open source, and you can run ${s.selfHostable} of them on your own server. Postgres next to your app replaces Supabase for free. Supabase Pro starts at $25 a month, and Neon's Launch plan costs about $20 with compute always on.`,
 		faq: [
 			{
 				q: "What is the best free alternative to Supabase?",
@@ -96,7 +96,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Open-source authentication that keeps users in your own database: Better Auth for TypeScript, Goth for Go, axum-login for Rust, and Turnstile for bots.",
 		intro: (s) =>
-			`Our posts cover ${s.n} sign-in and security tools, ${share(s.openSource, s.n)} of them open source. Better Auth, Goth, axum-login and axum_session_auth replace Clerk and keep your users in your own database. Cloudflare Turnstile keeps bots off your signup form for free, with unlimited challenges.`,
+			`Compare ${s.n} sign-in and security tools, ${share(s.openSource, s.n)} of them open source. Better Auth, Goth, axum-login and axum_session_auth replace Clerk and keep your users in your own database. Cloudflare Turnstile keeps bots off your signup form for free, with unlimited challenges.`,
 		faq: [
 			{
 				q: "What is the best free alternative to Clerk?",
@@ -118,7 +118,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Mailchimp and SendGrid alternatives: Resend, free for 3,000 emails a month, and Listmonk, an open-source newsletter app where you pay only your email provider.",
 		intro: (s) =>
-			`Our posts cover ${s.n} email tools. Resend sends email from your app with one API call and is free up to 3,000 emails a month, in place of SendGrid. Listmonk sends your newsletter to any number of subscribers from one small binary, and you pay only your email provider.`,
+			`Compare ${s.n} email tools. Resend sends email from your app with one API call and is free up to 3,000 emails a month, in place of SendGrid. Listmonk sends your newsletter to any number of subscribers from one small binary, and you pay only your email provider.`,
 		faq: [
 			{
 				q: "What is a free alternative to Mailchimp?",
@@ -140,7 +140,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Google Analytics alternatives and self-hosted monitoring: Umami, Plausible and PostHog for analytics, GlitchTip for errors, Uptime Kuma for uptime and Beszel.",
 		intro: (s) =>
-			`Our posts cover ${s.n} analytics and monitoring tools, and you can run ${s.selfHostable} of them on your own server. Umami and Plausible replace Google Analytics. Umami sets no cookies, and Plausible needs no cookie banner. GlitchTip replaces Sentry, and PostHog is free up to 1 million events a month.`,
+			`Compare ${s.n} analytics and monitoring tools, and you can run ${s.selfHostable} of them on your own server. Umami and Plausible replace Google Analytics. Umami sets no cookies, and Plausible needs no cookie banner. GlitchTip replaces Sentry, and PostHog is free up to 1 million events a month.`,
 		faq: [
 			{
 				q: "What is the best open-source alternative to Google Analytics?",
@@ -162,7 +162,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Stripe alternatives for selling software: Polar, Paddle and Lemon Squeezy as merchants of record for sales tax and VAT, next to Stripe's 2.9% + 30¢ a sale.",
 		intro: (s) =>
-			`Our posts cover ${s.n} ways to take payments. Stripe charges 2.9% + 30¢ a sale with no setup or monthly fees. Polar and Paddle act as merchants of record and take care of sales tax and VAT for you, and Paddle charges 5% + 50¢ a sale.`,
+			`Compare ${s.n} ways to take payments. Stripe charges 2.9% + 30¢ a sale with no setup or monthly fees. Polar and Paddle act as merchants of record and take care of sales tax and VAT for you, and Paddle charges 5% + 50¢ a sale.`,
 		faq: [
 			{
 				q: "What does a merchant of record do?",
@@ -184,7 +184,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Open-source AI tools, models and APIs: Ollama for local models, LobeHub for every chat model in one app, the AI SDK for agents, Claude and Workers AI.",
 		intro: (s) =>
-			`Our posts cover ${s.n} AI models and apps, ${share(s.openSource, s.n)} of them open source. Ollama runs open models like Qwen, Gemma and DeepSeek on your own computer with one command. Claude has a free plan and Pro at $20 a month, and Workers AI runs 50+ open-source models with a free daily allowance.`,
+			`Compare ${s.n} AI models and apps, ${share(s.openSource, s.n)} of them open source. Ollama runs open models like Qwen, Gemma and DeepSeek on your own computer with one command. Claude has a free plan and Pro at $20 a month, and Workers AI runs 50+ open-source models with a free daily allowance.`,
 		faq: [
 			{
 				q: "How do I run AI models on my own computer?",
@@ -206,7 +206,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"AI coding agents compared: Claude Code, Codex, OpenCode and Goose, plus CodeRabbit to review their pull requests and Context7 to feed them current docs.",
 		intro: (s) =>
-			`Our posts cover ${s.n} coding agents and agent tools, ${share(s.openSource, s.n)} of them open source. Claude Code, Codex, OpenCode and Goose read your repo and write the code. CodeRabbit reviews each pull request your agent opens, and Context7 feeds it the current docs for any library.`,
+			`Compare ${s.n} coding agents and agent tools, ${share(s.openSource, s.n)} of them open source. Claude Code, Codex, OpenCode and Goose read your repo and write the code. CodeRabbit reviews each pull request your agent opens, and Context7 feeds it the current docs for any library.`,
 		faq: [
 			{
 				q: "What is an open-source alternative to Claude Code?",
@@ -228,7 +228,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Open-source developer tools: Bruno in place of Postman, Zed in place of VS Code, uv in place of pip and Polars in place of pandas, plus GitHub's free plan.",
 		intro: (s) =>
-			`Our posts cover ${s.n} developer tools, ${share(s.openSource, s.n)} of them open source. Bruno replaces Postman and keeps your requests as plain files in your repo. Zed replaces VS Code, and uv installs Python packages 10 to 100 times faster than pip.`,
+			`Compare ${s.n} developer tools, ${share(s.openSource, s.n)} of them open source. Bruno replaces Postman and keeps your requests as plain files in your repo. Zed replaces VS Code, and uv installs Python packages 10 to 100 times faster than pip.`,
 		faq: [
 			{
 				q: "What is a good alternative to Postman?",
@@ -250,7 +250,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"AI voice agent platforms by price per minute: Vapi, Retell, open-source Dograh and LiveKit, OpenAI's GPT-Live at 5¢ a minute, and Twilio for the phone line.",
 		intro: (s) =>
-			`Our posts cover ${s.n} voice and phone tools. Vapi costs about 8 to 13¢ a minute with AI models included, and Retell costs 7 to 31¢ a minute. Dograh and LiveKit are open source, and with Dograh you pay only for the phone line and the AI models.`,
+			`Compare ${s.n} voice and phone tools. Vapi costs about 8 to 13¢ a minute with AI models included, and Retell costs 7 to 31¢ a minute. Dograh and LiveKit are open source, and with Dograh you pay only for the phone line and the AI models.`,
 		faq: [
 			{
 				q: "What is an open-source alternative to Vapi?",
@@ -272,7 +272,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Homelab apps for your home server: Immich in place of Google Photos, Jellyfin in place of Plex, Home Assistant, Pi-hole and Actual Budget, all open source.",
 		intro: (s) =>
-			`Our posts cover ${s.n} apps for your home server, ${share(s.openSource, s.n)} of them open source and ${share(s.selfHostable, s.n)} self-hostable. Immich backs up your phone's photos in place of Google Photos, and Jellyfin streams the movies you own in place of Plex. Home Assistant runs your lights, locks and cameras from over 1,000 brands.`,
+			`Compare ${s.n} apps for your home server, ${share(s.openSource, s.n)} of them open source and ${share(s.selfHostable, s.n)} self-hostable. Immich backs up your phone's photos in place of Google Photos, and Jellyfin streams the movies you own in place of Plex. Home Assistant runs your lights, locks and cameras from over 1,000 brands.`,
 		faq: [
 			{
 				q: "What is a self-hosted alternative to Google Photos?",
@@ -294,7 +294,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Open-source privacy apps: Bitwarden and Vaultwarden in place of 1Password, RustDesk in place of TeamViewer, Signal for chat, Jitsi Meet and Tailscale.",
 		intro: (s) =>
-			`Our posts cover ${s.n} privacy, messaging and remote-access apps, ${share(s.openSource, s.n)} of them open source. Bitwarden stores unlimited passwords on unlimited devices for free, and Vaultwarden runs a Bitwarden-compatible server on your own machine. RustDesk replaces TeamViewer and AnyDesk for free.`,
+			`Compare ${s.n} privacy, messaging and remote-access apps, ${share(s.openSource, s.n)} of them open source. Bitwarden stores unlimited passwords on unlimited devices for free, and Vaultwarden runs a Bitwarden-compatible server on your own machine. RustDesk replaces TeamViewer and AnyDesk for free.`,
 		faq: [
 			{
 				q: "What is the best free alternative to 1Password?",
@@ -311,12 +311,12 @@ const COPY: Record<CategoryId, Copy> = {
 		],
 	},
 	office: {
-		title: "Notion and Microsoft Office alternatives",
-		h1: "Notion and Microsoft Office alternatives",
+		title: "Notion alternatives and free office apps",
+		h1: "Notion alternatives and free office apps",
 		description:
-			"Notion and Microsoft Office alternatives: WordCraft, GridCraft and DeckCraft for Office files, AFFiNE and Docmost in place of Notion, and Stirling PDF for PDFs.",
+			"Notion alternatives and free office apps: AFFiNE and Docmost in place of Notion, WordCraft, GridCraft and DeckCraft for Office files, and Stirling PDF.",
 		intro: (s) =>
-			`Our posts cover ${s.n} apps for docs, notes and office work, ${share(s.openSource, s.n)} of them open source. WordCraft, GridCraft and DeckCraft open your Word, Excel and PowerPoint files for free. AFFiNE and Docmost replace Notion, and Stirling PDF gives you 60+ PDF tools in place of Adobe Acrobat.`,
+			`Compare ${s.n} apps for docs, notes and office work, ${share(s.openSource, s.n)} of them open source. WordCraft, GridCraft and DeckCraft open your Word, Excel and PowerPoint files for free. AFFiNE and Docmost replace Notion, and Stirling PDF gives you 60+ PDF tools in place of Adobe Acrobat.`,
 		faq: [
 			{
 				q: "What is a free alternative to Microsoft Office?",
@@ -338,7 +338,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Free video editors and Photoshop alternatives: FilmCraft in place of Premiere Pro, OpenCut in your browser, PhotoCraft for PSD files and Cap for Loom.",
 		intro: (s) =>
-			`Our posts cover ${s.n} design and video apps, ${share(s.openSource, s.n)} of them open source. FilmCraft cuts and color-grades video in place of Premiere Pro, and OpenCut edits video in your browser in place of CapCut. PhotoCraft opens and saves layered PSD files, and Cap replaces Loom for free.`,
+			`Compare ${s.n} design and video apps, ${share(s.openSource, s.n)} of them open source. FilmCraft cuts and color-grades video in place of Premiere Pro, and OpenCut edits video in your browser in place of CapCut. PhotoCraft opens and saves layered PSD files, and Cap replaces Loom for free.`,
 		faq: [
 			{
 				q: "What is a free alternative to Photoshop?",
@@ -360,7 +360,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Small business software with prices: Wave and Bigcapital in place of QuickBooks, Square and Mercury at $0 a month, Cal.com for bookings and Gusto for payroll.",
 		intro: (s) =>
-			`Our posts cover ${s.n} tools for running a small business, ${share(s.openSource, s.n)} of them open source. QuickBooks Simple Start costs $38 a month. Wave has a free plan, and Bigcapital is free when you host it yourself. Square and Mercury cost $0 a month.`,
+			`Compare ${s.n} tools for running a small business, ${share(s.openSource, s.n)} of them open source. QuickBooks Simple Start costs $38 a month. Wave has a free plan, and Bigcapital is free when you host it yourself. Square and Mercury cost $0 a month.`,
 		faq: [
 			{
 				q: "What is a free alternative to QuickBooks?",
@@ -382,7 +382,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Open-source agency tools: n8n and Activepieces in place of Zapier, Twenty in place of HubSpot, Documenso in place of DocuSign, and Postiz for social posts.",
 		intro: (s) =>
-			`Our posts cover ${s.n} tools for running an agency, ${share(s.openSource, s.n)} of them open source, and you can host ${s.selfHostable} yourself. n8n and Activepieces replace Zapier, Twenty replaces HubSpot and Salesforce, and Documenso replaces DocuSign. Twenty costs $9 a user a month on its cloud.`,
+			`Compare ${s.n} tools for running an agency, ${share(s.openSource, s.n)} of them open source, and you can host ${s.selfHostable} yourself. n8n and Activepieces replace Zapier, Twenty replaces HubSpot and Salesforce, and Documenso replaces DocuSign. Twenty costs $9 a user a month on its cloud.`,
 		faq: [
 			{
 				q: "What is a free alternative to Zapier?",
@@ -404,7 +404,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"Apps for contractors: CompanyCam for job photos, Hover to measure a house from a phone scan, JobTread for estimates, and Workyard for GPS time tracking.",
 		intro: (s) =>
-			`Our posts cover ${s.n} apps for contractors. CompanyCam files every job photo in its project, and Hover turns a phone scan of a house into a 3D model you can measure. JobTread keeps a job's estimates, contracts and invoices in one app, and Workyard tracks your crew's hours by GPS.`,
+			`Compare ${s.n} apps for contractors. CompanyCam files every job photo in its project, and Hover turns a phone scan of a house into a 3D model you can measure. JobTread keeps a job's estimates, contracts and invoices in one app, and Workyard tracks your crew's hours by GPS.`,
 		faq: [
 			{
 				q: "How do contractors keep track of job photos?",
@@ -426,7 +426,7 @@ const COPY: Record<CategoryId, Copy> = {
 		description:
 			"AI receptionists for small business compared by price: Reception.ai from $29 a month, Rosie, Smith.ai, Goodcall, white-label options and open-source LobbyStack.",
 		intro: (s) =>
-			`Our posts compare ${s.n} AI receptionists. Reception.ai starts at $29 a month for 75 minutes, Rosie at $49 for 250 minutes, and Goodcall at $79 for 100 customers. LobbyStack is open source, with a free plan, paid plans from $30 a month, and free self-hosting.`,
+			`Compare ${s.n} AI receptionists. Reception.ai starts at $29 a month for 75 minutes, Rosie at $49 for 250 minutes, and Goodcall at $79 for 100 customers. LobbyStack is open source, with a free plan, paid plans from $30 a month, and free self-hosting.`,
 		faq: [
 			{
 				q: "How much does an AI receptionist cost?",

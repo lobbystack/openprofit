@@ -98,7 +98,7 @@ const categoryPage = (id: string) => {
 		"",
 		...p.apps.map((a) => appLine(a.slug)),
 		"",
-		"## In our posts",
+		"## Guides with these apps",
 		"",
 		...LISTS.filter((l) => l.apps.some((s) => slugs.has(s))).map(
 			(l) => `- [${l.title}](https://openprofit.dev/blog/${l.slug}): ${l.hook}`,

@@ -1,3 +1,4 @@
+import { REPLACED_TOOLS } from "./alternatives";
 import { SITE_URL } from "./app";
 import {
 	APP_BY_SLUG,
@@ -364,6 +365,13 @@ export function appPage(
 			.map((p) => ({ slug: p, title: postTitle(p) }))
 			.filter((p): p is { slug: string; title: string } => !!p.title),
 		faq: faqFor(a, alternatives),
+		// Alternatives pages for this app, or for the tools it replaces.
+		compare: REPLACED_TOOLS.filter(
+			(t) => t.slug === a.slug || a.replaces.some((r) => t.aliases.includes(r)),
+		).map((t) => ({
+			href: `/alternatives/${t.slug}`,
+			label: `${t.name} alternatives`,
+		})),
 	};
 }
 
@@ -393,6 +401,12 @@ export function appPageMarkdown(p: AppPage) {
 		...p.facts.map((f) => `| ${f.label} | ${f.value} |`),
 		"",
 		`Website: ${a.url}`,
+		...(p.compare.length
+			? [
+					"",
+					`Compare: ${p.compare.map((c) => `[${c.label}](${SITE_URL}${c.href})`).join(", ")}`,
+				]
+			: []),
 		...(p.worksWith.length
 			? ["", "## Works with", "", ...p.worksWith.map(link)]
 			: []),

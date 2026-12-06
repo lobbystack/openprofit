@@ -11,9 +11,17 @@ import {
 	TableHeader,
 	TableRow,
 } from "#/components/ui/table";
+import { REPLACED_TOOLS } from "#/lib/alternatives";
 import { breadcrumbs, jsonLd, SITE_URL, seo } from "#/lib/app";
 import { CATEGORY_PAGE_BY_ID } from "#/lib/app-category-copy";
-import { APPS, CATEGORIES, type CategoryId, GROUPS, LISTS } from "#/lib/apps";
+import {
+	APP_BY_SLUG,
+	APPS,
+	CATEGORIES,
+	type CategoryId,
+	GROUPS,
+	LISTS,
+} from "#/lib/apps";
 import { getAppCategoryPage } from "#/server/app-categories.functions";
 
 // One page per category with enough apps (src/lib/app-category-pages.ts).
@@ -88,6 +96,10 @@ function CategoryPage() {
 		(c) => c !== id && CATEGORY_PAGE_BY_ID.has(c),
 	);
 
+	// Alternatives pages whose apps sit in this category.
+	const compare = REPLACED_TOOLS.filter((tool) =>
+		tool.alternatives.some((x) => APP_BY_SLUG.get(x.app)?.category === id),
+	);
 	return (
 		<>
 			<Nav />
@@ -119,6 +131,23 @@ function CategoryPage() {
 						</nav>
 						<h1 className="display mt-4 text-[36px]">{page.h1}</h1>
 						<p className="prose-landing mt-3 max-w-[640px]">{page.intro}</p>
+						{compare.length > 0 && (
+							<p className="mt-3 text-[14px] text-text-2">
+								Compare:{" "}
+								{compare.map((tool, i) => (
+									<span key={tool.slug}>
+										{i > 0 && ", "}
+										<Link
+											to="/alternatives/$tool"
+											params={{ tool: tool.slug }}
+											className="text-ink underline underline-offset-4"
+										>
+											{tool.name} alternatives
+										</Link>
+									</span>
+								))}
+							</p>
+						)}
 
 						<section className="mt-12">
 							<h2 className={h2}>Compare</h2>
@@ -177,7 +206,7 @@ function CategoryPage() {
 
 						{lists.length > 0 && (
 							<section className="mt-12">
-								<h2 className={h2}>In our posts</h2>
+								<h2 className={h2}>Guides with these apps</h2>
 								<ul className="mt-4 flex flex-col gap-3">
 									{lists.map((l) => (
 										<li key={l.slug}>

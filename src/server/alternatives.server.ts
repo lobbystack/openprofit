@@ -57,7 +57,7 @@ function toolMarkdown(t: ReplacedTool) {
 			"",
 			why,
 			"",
-			`Covered in [${postTitle(post)}](/blog/${post}). Website: [${site(a)}](${a.url}).`,
+			`Featured in [${postTitle(post)}](/blog/${post}). Website: [${site(a)}](${a.url}).`,
 		]),
 		"",
 		"## Common questions",
@@ -78,8 +78,6 @@ const BY_COUNT = [...REPLACED_TOOLS].sort(
 
 const indexMarkdown = [
 	`# ${INDEX_TITLE}`,
-	"",
-	"Each page lists the apps the OpenProfit blog uses in place of one tool, with the prices those posts give.",
 	"",
 	"| Tool | Alternatives | Apps |",
 	"|---|---|---|",

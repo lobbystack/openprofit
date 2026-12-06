@@ -1,3 +1,4 @@
+import { APP_BY_SLUG, hasPage } from "#/lib/apps";
 // The /alternatives pages: one page per tool that at least three catalog apps
 // replace (`replaces` in src/lib/apps.ts), with facts from the blog posts
 // only. Tools with fewer than three are thin and get no page.
@@ -43,8 +44,9 @@ export type ReplacedTool = {
 // Where an alternative's name links. App pages (/apps/<slug>) don't exist on
 // this branch yet, so names link to the post that covers the app; point this
 // at `/apps/${slug}` once they do.
-export function appHref(_slug: string, post: string) {
-	return `/blog/${post}`;
+export function appHref(slug: string, post: string) {
+	const app = APP_BY_SLUG.get(slug);
+	return app && hasPage(app) ? `/apps/${slug}` : `/blog/${post}`;
 }
 
 export const REPLACED_TOOLS: ReplacedTool[] = [

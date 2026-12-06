@@ -14,6 +14,10 @@ const PRERENDER_ALTERNATIVES = /^\/alternatives(\/[\w-]+)?\/?$/;
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
+	// The prerender crawls a preview server that Nitro puts on port 3000.
+	// Binding it to 127.0.0.1 keeps the crawl off a dev server listening on
+	// localhost:3000, whose pages would end up in the build.
+	preview: { host: "127.0.0.1" },
 	// PGlite docs: keep it out of Vite's dependency pre-bundling.
 	optimizeDeps: { exclude: ["@electric-sql/pglite"] },
 	// devtools first; tanstackStart before nitro and react.

@@ -131,6 +131,24 @@ function AppPage() {
 					</TableBody>
 				</Table>
 
+				{p.compare.length > 0 && (
+					<p className="mt-4 text-[14px] text-text-2">
+						Compare:{" "}
+						{p.compare.map((c, i) => (
+							<span key={c.href}>
+								{i > 0 && ", "}
+								<Link
+									to="/alternatives/$tool"
+									params={{ tool: c.href.slice("/alternatives/".length) }}
+									className="text-ink underline underline-offset-4"
+								>
+									{c.label}
+								</Link>
+							</span>
+						))}
+					</p>
+				)}
+
 				{a.screenshot && (
 					<img
 						src={a.screenshot}
@@ -155,7 +173,7 @@ function AppPage() {
 				)}
 
 				{p.posts.length > 0 && (
-					<Section title={`Posts about ${a.name}`}>
+					<Section title={`Guides with ${a.name}`}>
 						<ul className="flex flex-col gap-2 text-[15px]">
 							{p.posts.map((post) => (
 								<li key={post.slug}>
