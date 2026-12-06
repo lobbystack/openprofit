@@ -456,8 +456,8 @@ const COPY: Record<CategoryId, Copy> = {
 // catalog's facts.
 const PICKS: Record<CategoryId, { app: string; why: string }> = {
 	frameworks: {
-		app: "nextjs",
-		why: "A free, open-source React framework with the biggest community. Your pages, dashboard and API ship as one app, so there's one thing to deploy.",
+		app: "sveltekit",
+		why: "The full-stack Svelte framework, with pages, forms and API routes in one app. Free, open source and lighter than Next.js: one app with sign-in peaked under 100 MB of RAM.",
 	},
 	hosting: {
 		app: "dokploy",
