@@ -67,6 +67,7 @@ import { Route as ApiPolarWebhookRouteImport } from './routes/api/polar/webhook'
 import { Route as AppConnectProviderRouteImport } from './routes/app/connect.$provider'
 import { Route as AppConnectionsIndexRouteImport } from './routes/app/connections.index'
 import { Route as AppConnectionsIdRouteImport } from './routes/app/connections.$id'
+import { Route as AppsCategoryIdRouteImport } from './routes/apps_.category.$id'
 import { Route as PWorkspaceProductRouteImport } from './routes/p.$workspace.$product'
 import { Route as ApiCliLoginPollRouteImport } from './routes/api/cli/login/poll'
 import { Route as PWorkspaceProductBadgeDotsvgRouteImport } from './routes/p.$workspace.$product_.badge[.]svg'
@@ -362,6 +363,11 @@ const AppConnectionsIdRoute = AppConnectionsIdRouteImport.update({
   path: '/connections/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppsCategoryIdRoute = AppsCategoryIdRouteImport.update({
+  id: '/apps_/category/$id',
+  path: '/apps/category/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PWorkspaceProductRoute = PWorkspaceProductRouteImport.update({
   id: '/p/$workspace/$product',
   path: '/p/$workspace/$product',
@@ -443,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/app/connect/$provider': typeof AppConnectProviderRoute
   '/app/connections/$id': typeof AppConnectionsIdRoute
+  '/apps/category/$id': typeof AppsCategoryIdRoute
   '/p/$workspace/$product': typeof PWorkspaceProductRoute
   '/app/connections/': typeof AppConnectionsIndexRoute
   '/api/cli/login/poll': typeof ApiCliLoginPollRoute
@@ -504,6 +511,7 @@ export interface FileRoutesByTo {
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/app/connect/$provider': typeof AppConnectProviderRoute
   '/app/connections/$id': typeof AppConnectionsIdRoute
+  '/apps/category/$id': typeof AppsCategoryIdRoute
   '/p/$workspace/$product': typeof PWorkspaceProductRoute
   '/app/connections': typeof AppConnectionsIndexRoute
   '/api/cli/login/poll': typeof ApiCliLoginPollRoute
@@ -569,6 +577,7 @@ export interface FileRoutesById {
   '/api/polar/webhook': typeof ApiPolarWebhookRoute
   '/app/connect/$provider': typeof AppConnectProviderRoute
   '/app/connections/$id': typeof AppConnectionsIdRoute
+  '/apps_/category/$id': typeof AppsCategoryIdRoute
   '/p/$workspace/$product': typeof PWorkspaceProductRoute
   '/app/connections/': typeof AppConnectionsIndexRoute
   '/api/cli/login/poll': typeof ApiCliLoginPollRoute
@@ -635,6 +644,7 @@ export interface FileRouteTypes {
     | '/api/polar/webhook'
     | '/app/connect/$provider'
     | '/app/connections/$id'
+    | '/apps/category/$id'
     | '/p/$workspace/$product'
     | '/app/connections/'
     | '/api/cli/login/poll'
@@ -696,6 +706,7 @@ export interface FileRouteTypes {
     | '/api/polar/webhook'
     | '/app/connect/$provider'
     | '/app/connections/$id'
+    | '/apps/category/$id'
     | '/p/$workspace/$product'
     | '/app/connections'
     | '/api/cli/login/poll'
@@ -760,6 +771,7 @@ export interface FileRouteTypes {
     | '/api/polar/webhook'
     | '/app/connect/$provider'
     | '/app/connections/$id'
+    | '/apps_/category/$id'
     | '/p/$workspace/$product'
     | '/app/connections/'
     | '/api/cli/login/poll'
@@ -810,6 +822,7 @@ export interface RootRouteChildren {
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiCliLoginRoute: typeof ApiCliLoginRouteWithChildren
   ApiPolarWebhookRoute: typeof ApiPolarWebhookRoute
+  AppsCategoryIdRoute: typeof AppsCategoryIdRoute
   PWorkspaceProductRoute: typeof PWorkspaceProductRoute
   PWorkspaceProductBadgeDotsvgRoute: typeof PWorkspaceProductBadgeDotsvgRoute
   PWorkspaceProductOgDotpngRoute: typeof PWorkspaceProductOgDotpngRoute
@@ -1223,6 +1236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConnectionsIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/apps_/category/$id': {
+      id: '/apps_/category/$id'
+      path: '/apps/category/$id'
+      fullPath: '/apps/category/$id'
+      preLoaderRoute: typeof AppsCategoryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/p/$workspace/$product': {
       id: '/p/$workspace/$product'
       path: '/p/$workspace/$product'
@@ -1365,6 +1385,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiCliLoginRoute: ApiCliLoginRouteWithChildren,
   ApiPolarWebhookRoute: ApiPolarWebhookRoute,
+  AppsCategoryIdRoute: AppsCategoryIdRoute,
   PWorkspaceProductRoute: PWorkspaceProductRoute,
   PWorkspaceProductBadgeDotsvgRoute: PWorkspaceProductBadgeDotsvgRoute,
   PWorkspaceProductOgDotpngRoute: PWorkspaceProductOgDotpngRoute,

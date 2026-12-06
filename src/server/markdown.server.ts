@@ -1,4 +1,5 @@
 import home from "#/content/home.md?raw";
+import { CATEGORY_PAGE_BY_ID, CATEGORY_PAGES } from "#/lib/app-category-copy";
 import { APP_BY_SLUG, APPS, CATEGORIES, GROUPS, LISTS } from "#/lib/apps";
 import {
 	CHANGELOG,
@@ -67,6 +68,60 @@ const appsIndex = [
 	]),
 ].join("\n");
 
+// /apps/category/<id>: the same sections as the page.
+const categoryPage = (id: string) => {
+	const p = CATEGORY_PAGES.find((x) => x.id === id);
+	if (!p) return null;
+	const cell = (t: string) => t.replace(/\|/g, "\\|");
+	const slugs = new Set(p.apps.map((a) => a.slug));
+	const group = GROUPS.find((g) => g.categories.includes(p.id));
+	const siblings = (group?.categories ?? []).filter(
+		(c) => c !== p.id && CATEGORY_PAGE_BY_ID.has(c),
+	);
+	return [
+		`# ${p.h1}`,
+		"",
+		p.intro,
+		"",
+		"## Compare",
+		"",
+		"| App | What it does | Price | Open source | Self-hostable |",
+		"| --- | --- | --- | --- | --- |",
+		...p.apps.map(
+			(a) =>
+				`| [${a.name}](${a.url}) | ${cell(a.summary)} | ${cell(a.price ?? "Not listed")} | ${a.openSource ? "Yes" : "No"} | ${a.selfHostable ? "Yes" : "No"} |`,
+		),
+		"",
+		"## Apps",
+		"",
+		...p.apps.map((a) => appLine(a.slug)),
+		"",
+		"## In our posts",
+		"",
+		...LISTS.filter((l) => l.apps.some((s) => slugs.has(s))).map(
+			(l) => `- [${l.title}](https://openprofit.dev/blog/${l.slug}): ${l.hook}`,
+		),
+		...(group && siblings.length
+			? [
+					"",
+					`## More in ${group.label.toLowerCase()}`,
+					"",
+					...siblings.map(
+						(c) =>
+							`- [${CATEGORIES[c]}](https://openprofit.dev/apps/category/${c})`,
+					),
+				]
+			: []),
+		"",
+		"## Common questions",
+		"",
+		...p.faq.flatMap(({ q, a }) => [`**${q}** ${a}`, ""]),
+		"## See every cost in one place",
+		"",
+		"Connect your stack to OpenProfit and every bill lands in one place, next to the revenue Stripe brings in. You see what each product earns after its costs, every month. If one of your tools isn't on the [integrations list](https://openprofit.dev/integrations) yet, [request it on GitHub](https://github.com/lobbystack/openprofit/issues/new?template=connector.yml) and we'll add it.",
+	].join("\n");
+};
+
 // Markdown version of a public page, or null when the page has none.
 // Pages with live data (/open, /p/...) need the database, which this file
 // can't import, so their routes answer `Accept: text/markdown` themselves.
@@ -77,6 +132,8 @@ export function markdownFor(path: string): string | null {
 	if (p === "/changelog") return CHANGELOG.body;
 	if (p === "/blog") return blogIndex;
 	if (p === "/apps") return appsIndex;
+	if (p.startsWith("/apps/category/"))
+		return categoryPage(p.slice("/apps/category/".length));
 	if (p === "/privacy") return LEGAL_MD.privacy;
 	if (p === "/terms") return LEGAL_MD.terms;
 	if (p === "/cookies") return LEGAL_MD.cookies;

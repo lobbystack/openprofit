@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_DESCRIPTION, SITE_URL } from "#/lib/app";
+import { CATEGORY_PAGE_IDS, categoryPath } from "#/lib/app-category-pages";
+import { CATEGORIES } from "#/lib/apps";
 import { COMPARISONS, DATA, INTEGRATIONS, POSTS } from "#/lib/content";
 import { DOCS } from "#/lib/docs";
 
@@ -33,6 +35,7 @@ const BODY = [
 		"/apps",
 		"Self-hosted apps and open-source alternatives to paid tools, by category, with prices and what each one replaces",
 	),
+	`- App categories: ${[...CATEGORY_PAGE_IDS].map((c) => `[${CATEGORIES[c]}](${SITE_URL}${categoryPath(c)})`).join(", ")}`,
 	"",
 	"## Docs",
 	"",

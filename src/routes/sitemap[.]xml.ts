@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { eq, ne } from "drizzle-orm";
 import { SITE_URL } from "#/lib/app";
+import { CATEGORY_PAGE_IDS, categoryPath } from "#/lib/app-category-pages";
 import { COMPARISONS, INTEGRATIONS, POSTS } from "#/lib/content";
 import { DOCS } from "#/lib/docs";
 
@@ -13,6 +14,7 @@ const STATIC = [
 	"/blog",
 	...POSTS.map((p) => `/blog/${p.slug}`),
 	"/apps",
+	...[...CATEGORY_PAGE_IDS].map(categoryPath),
 	"/changelog",
 	"/privacy",
 	"/terms",
