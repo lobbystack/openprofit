@@ -477,6 +477,7 @@ export const APPS: App[] = [
 			"open-source-typescript-repos-free-swaps",
 			"business-stack-mercury-stripe-mailchimp",
 			"free-photoshop-premiere-notion-alternatives",
+			"best-free-productivity-apps",
 		],
 		connects: false,
 	},
@@ -2052,6 +2053,75 @@ export const APPS: App[] = [
 		connects: false,
 	},
 	{
+		slug: "obsidian",
+		name: "Obsidian",
+		url: "https://obsidian.md/",
+		logo: {
+			light: "/blog/logos/obsidian.svg",
+		},
+		screenshot: "/blog/best-free-productivity-apps/obsidian.webp",
+		summary:
+			"Private notes stored on your device, linked together and available offline.",
+		tagline: "private, linked notes that work offline",
+		about:
+			"Obsidian stores your notes privately on your device, so you can open them quickly, even offline. Your notes link to each other, like a second brain. It's free without limits for everything you write.",
+		category: "office",
+		tags: ["notes", "offline", "local-first"],
+		price: "Free",
+		replaces: [],
+		worksWith: [],
+		openSource: false,
+		selfHostable: false,
+		posts: ["best-free-productivity-apps"],
+		connects: false,
+	},
+	{
+		slug: "notion",
+		name: "Notion",
+		url: "https://www.notion.com/",
+		logo: {
+			light: "/blog/logos/notion.svg",
+		},
+		screenshot: "/blog/best-free-productivity-apps/notion.webp",
+		summary:
+			"Docs, wikis and project trackers linked in one workspace, free for individuals.",
+		tagline: "docs, wikis and trackers in one workspace",
+		about:
+			"Notion lets you build docs, wikis and project trackers your own way, all linked inside one workspace. It's free for individuals at $0. The Plus plan, for small teams, costs $10 per seat a month.",
+		category: "office",
+		tags: ["docs", "wiki", "project-management"],
+		price: "Free for individuals, Plus $10 a seat a month",
+		replaces: [],
+		worksWith: [],
+		openSource: false,
+		selfHostable: false,
+		posts: ["best-free-productivity-apps"],
+		connects: false,
+	},
+	{
+		slug: "todoist",
+		name: "Todoist",
+		url: "https://todoist.com/",
+		logo: {
+			light: "/blog/logos/todoist.svg",
+		},
+		screenshot: "/blog/best-free-productivity-apps/todoist.webp",
+		summary:
+			"The to-do list more than 50 million professionals use, free to start.",
+		tagline: "a to-do list on every device",
+		about:
+			"Todoist is the to-do list more than 50 million professionals use to plan their day, on every device. The Beginner plan is free. Pro costs $5 a month billed yearly.",
+		category: "office",
+		tags: ["tasks", "to-do", "free-plan"],
+		price: "Free, Pro $5 a month billed yearly",
+		replaces: [],
+		worksWith: [],
+		openSource: false,
+		selfHostable: false,
+		posts: ["best-free-productivity-apps"],
+		connects: false,
+	},
+	{
 		slug: "clickup",
 		name: "ClickUp",
 		url: "https://clickup.com/",
@@ -2071,7 +2141,10 @@ export const APPS: App[] = [
 		worksWith: [],
 		openSource: false,
 		selfHostable: false,
-		posts: ["business-stack-clickup-wave-rippling"],
+		posts: [
+			"business-stack-clickup-wave-rippling",
+			"best-free-productivity-apps",
+		],
 		connects: false,
 	},
 	{
@@ -3826,7 +3899,10 @@ export const APPS: App[] = [
 		worksWith: [],
 		openSource: true,
 		selfHostable: false,
-		posts: ["free-offline-apps-keep-data-on-your-computer"],
+		posts: [
+			"free-offline-apps-keep-data-on-your-computer",
+			"best-free-productivity-apps",
+		],
 		connects: false,
 	},
 	{
@@ -5227,6 +5303,14 @@ export type AppList = {
 };
 
 export const LISTS: AppList[] = [
+	{
+		slug: "best-free-productivity-apps",
+		group: "business",
+		label: "Best free productivity apps",
+		title: "The 6 best productivity apps in 2026",
+		hook: "From your notes to your whole team's projects.",
+		apps: ["noura", "obsidian", "clickup", "notion", "affine", "todoist"],
+	},
 	{
 		slug: "saas-tech-stack",
 		group: "tech",
