@@ -33,6 +33,11 @@ const BODY = [
 		"/apps",
 		"Self-hosted apps and open-source alternatives to paid tools, by category, with prices and what each one replaces",
 	),
+	item(
+		"Alternatives",
+		"/alternatives",
+		"One page per tool, such as Supabase, Vercel or Clerk, comparing the apps that replace it on price, open source and self-hosting",
+	),
 	"",
 	"## Docs",
 	"",

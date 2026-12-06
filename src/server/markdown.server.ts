@@ -9,6 +9,7 @@ import {
 } from "#/lib/content";
 import { DOCS } from "#/lib/docs";
 import { LEGAL_MD } from "#/lib/legal";
+import { ALTERNATIVES_INDEX, alternativesPage } from "./alternatives.server";
 
 const integrationsIndex = [
 	"# Integrations",
@@ -77,6 +78,9 @@ export function markdownFor(path: string): string | null {
 	if (p === "/changelog") return CHANGELOG.body;
 	if (p === "/blog") return blogIndex;
 	if (p === "/apps") return appsIndex;
+	if (p === "/alternatives") return ALTERNATIVES_INDEX.md;
+	if (p.startsWith("/alternatives/"))
+		return alternativesPage(p.slice("/alternatives/".length))?.md ?? null;
 	if (p === "/privacy") return LEGAL_MD.privacy;
 	if (p === "/terms") return LEGAL_MD.terms;
 	if (p === "/cookies") return LEGAL_MD.cookies;
