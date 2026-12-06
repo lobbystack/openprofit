@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_DESCRIPTION, SITE_URL } from "#/lib/app";
+import { CATEGORY_PAGE_IDS, categoryPath } from "#/lib/app-category-pages";
+import { CATEGORIES } from "#/lib/apps";
 import { COMPARISONS, DATA, INTEGRATIONS, POSTS } from "#/lib/content";
 import { DOCS } from "#/lib/docs";
 
@@ -38,6 +40,7 @@ const BODY = [
 		"/apps/dokploy",
 		"One page per app at /apps/<slug>, like this one for Dokploy, with its price, what it replaces, alternatives, the apps it works with and the posts that cover it",
 	),
+	`- App categories: ${[...CATEGORY_PAGE_IDS].map((c) => `[${CATEGORIES[c]}](${SITE_URL}${categoryPath(c)})`).join(", ")}`,
 	"",
 	"## Docs",
 	"",

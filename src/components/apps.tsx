@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "#/components/ui/badge";
+import { CATEGORY_PAGE_IDS } from "#/lib/app-category-pages";
 import {
 	type App,
 	CATEGORIES,
@@ -148,22 +149,36 @@ export function AppsSidebar({
 				<div key={g.id}>
 					<h2 className="px-2 text-[12px] text-text-3">{g.label}</h2>
 					<ul className="mt-1">
-						{g.categories.map((c) => (
-							<li key={c}>
-								<Link
-									to="/apps"
-									search={{ category: c }}
-									className={`${item} flex items-center justify-between gap-2`}
-									data-on={selection.kind === "category" && selection.id === c}
-									onClick={onPick}
-								>
-									<span>{CATEGORIES[c]}</span>
-									<span className="num text-[12px] text-text-3">
-										{counts[c]}
-									</span>
-								</Link>
-							</li>
-						))}
+						{g.categories.map((c) => {
+							const props = {
+								className: `${item} flex items-center justify-between gap-2`,
+								"data-on": selection.kind === "category" && selection.id === c,
+								onClick: onPick,
+								children: (
+									<>
+										<span>{CATEGORIES[c]}</span>
+										<span className="num text-[12px] text-text-3">
+											{counts[c]}
+										</span>
+									</>
+								),
+							};
+							// Categories with their own page link there; the rest
+							// stay filters of /apps.
+							return (
+								<li key={c}>
+									{CATEGORY_PAGE_IDS.has(c) ? (
+										<Link
+											to="/apps/category/$id"
+											params={{ id: c }}
+											{...props}
+										/>
+									) : (
+										<Link to="/apps" search={{ category: c }} {...props} />
+									)}
+								</li>
+							);
+						})}
 					</ul>
 				</div>
 			))}
