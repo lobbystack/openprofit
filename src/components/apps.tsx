@@ -7,6 +7,7 @@ import {
 	type CategoryId,
 	GROUPS,
 	type GroupId,
+	hasPage,
 	LIST_BY_SLUG,
 	LISTS,
 } from "#/lib/apps";
@@ -47,8 +48,9 @@ export function LogoTile({
 	);
 }
 
-// The card links to the app's site; the line under it links to the post
-// that covers the app, so the directory passes crawlers on to the blog.
+// The card links to the app's page, or to its site when it has none; the
+// line under it links to the post that covers the app, so the directory
+// passes crawlers on to the blog.
 export function AppCard({ app, eager }: { app: App; eager?: boolean }) {
 	const post = app.posts.map((p) => LIST_BY_SLUG.get(p)).find(Boolean);
 	return (
@@ -57,14 +59,24 @@ export function AppCard({ app, eager }: { app: App; eager?: boolean }) {
 				<LogoTile logo={app.logo} eager={eager} />
 				<div className="min-w-0">
 					<h3 className="truncate text-[15px]">
-						<a
-							href={app.url}
-							target="_blank"
-							rel="noopener"
-							className="after:absolute after:inset-0 after:rounded-xl"
-						>
-							{app.name}
-						</a>
+						{hasPage(app) ? (
+							<Link
+								to="/apps/$slug"
+								params={{ slug: app.slug }}
+								className="after:absolute after:inset-0 after:rounded-xl"
+							>
+								{app.name}
+							</Link>
+						) : (
+							<a
+								href={app.url}
+								target="_blank"
+								rel="noopener"
+								className="after:absolute after:inset-0 after:rounded-xl"
+							>
+								{app.name}
+							</a>
+						)}
 					</h3>
 					<p className="truncate text-[12px] text-text-3">
 						{CATEGORIES[app.category]}

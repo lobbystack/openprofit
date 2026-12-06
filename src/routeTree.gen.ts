@@ -40,6 +40,7 @@ import { Route as AppBooksRouteImport } from './routes/app/books'
 import { Route as AppCostsRouteImport } from './routes/app/costs'
 import { Route as AppProductsRouteImport } from './routes/app/products'
 import { Route as AppSettingsRouteImport } from './routes/app/settings'
+import { Route as AppsSlugRouteImport } from './routes/apps_.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CompareSlugRouteImport } from './routes/compare.$slug'
@@ -226,6 +227,11 @@ const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AppRoute,
+} as any)
+const AppsSlugRoute = AppsSlugRouteImport.update({
+  id: '/apps_/$slug',
+  path: '/apps/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
@@ -416,6 +422,7 @@ export interface FileRoutesByFullPath {
   '/app/costs': typeof AppCostsRoute
   '/app/products': typeof AppProductsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/connect/$token': typeof ConnectTokenRoute
@@ -477,6 +484,7 @@ export interface FileRoutesByTo {
   '/app/costs': typeof AppCostsRoute
   '/app/products': typeof AppProductsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/apps/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/connect/$token': typeof ConnectTokenRoute
@@ -542,6 +550,7 @@ export interface FileRoutesById {
   '/app/costs': typeof AppCostsRoute
   '/app/products': typeof AppProductsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/apps_/$slug': typeof AppsSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/compare/$slug': typeof CompareSlugRoute
   '/connect/$token': typeof ConnectTokenRoute
@@ -608,6 +617,7 @@ export interface FileRouteTypes {
     | '/app/costs'
     | '/app/products'
     | '/app/settings'
+    | '/apps/$slug'
     | '/blog/$slug'
     | '/compare/$slug'
     | '/connect/$token'
@@ -669,6 +679,7 @@ export interface FileRouteTypes {
     | '/app/costs'
     | '/app/products'
     | '/app/settings'
+    | '/apps/$slug'
     | '/blog/$slug'
     | '/compare/$slug'
     | '/connect/$token'
@@ -733,6 +744,7 @@ export interface FileRouteTypes {
     | '/app/costs'
     | '/app/products'
     | '/app/settings'
+    | '/apps_/$slug'
     | '/blog/$slug'
     | '/compare/$slug'
     | '/connect/$token'
@@ -793,6 +805,7 @@ export interface RootRouteChildren {
   ApiJournalDotcsvRoute: typeof ApiJournalDotcsvRoute
   ApiProvidersRoute: typeof ApiProvidersRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
+  AppsSlugRoute: typeof AppsSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CompareSlugRoute: typeof CompareSlugRoute
   ConnectTokenRoute: typeof ConnectTokenRoute
@@ -1033,6 +1046,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/settings'
       preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/apps_/$slug': {
+      id: '/apps_/$slug'
+      path: '/apps/$slug'
+      fullPath: '/apps/$slug'
+      preLoaderRoute: typeof AppsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/': {
       id: '/blog/'
@@ -1348,6 +1368,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiJournalDotcsvRoute: ApiJournalDotcsvRoute,
   ApiProvidersRoute: ApiProvidersRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
+  AppsSlugRoute: AppsSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   CompareSlugRoute: CompareSlugRoute,
   ConnectTokenRoute: ConnectTokenRoute,

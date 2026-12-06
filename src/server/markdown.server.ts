@@ -1,4 +1,5 @@
 import home from "#/content/home.md?raw";
+import { appPage, appPageMarkdown } from "#/lib/app-pages";
 import { APP_BY_SLUG, APPS, CATEGORIES, GROUPS, LISTS } from "#/lib/apps";
 import {
 	CHANGELOG,
@@ -77,6 +78,14 @@ export function markdownFor(path: string): string | null {
 	if (p === "/changelog") return CHANGELOG.body;
 	if (p === "/blog") return blogIndex;
 	if (p === "/apps") return appsIndex;
+	// App pages: /apps/<slug> for the apps that have one.
+	if (p.startsWith("/apps/")) {
+		const page = appPage(
+			p.slice(6),
+			(s) => POSTS.find((x) => x.slug === s)?.title,
+		);
+		if (page) return appPageMarkdown(page);
+	}
 	if (p === "/privacy") return LEGAL_MD.privacy;
 	if (p === "/terms") return LEGAL_MD.terms;
 	if (p === "/cookies") return LEGAL_MD.cookies;

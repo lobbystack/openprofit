@@ -33,6 +33,11 @@ const BODY = [
 		"/apps",
 		"Self-hosted apps and open-source alternatives to paid tools, by category, with prices and what each one replaces",
 	),
+	item(
+		"App pages",
+		"/apps/dokploy",
+		"One page per app at /apps/<slug>, like this one for Dokploy, with its price, what it replaces, alternatives, the apps it works with and the posts that cover it",
+	),
 	"",
 	"## Docs",
 	"",
