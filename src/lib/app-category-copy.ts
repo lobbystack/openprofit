@@ -508,8 +508,8 @@ const PICKS: Record<CategoryId, { app: string; why: string }> = {
 		why: "Unlimited passwords on unlimited devices for free, with apps for web, desktop and your browser. Premium costs $1.65 a month.",
 	},
 	office: {
-		app: "affine",
-		why: "Docs, whiteboards and databases in one open-source workspace, free for up to 3 members. Notion's Plus plan costs $10 a seat a month.",
+		app: "noura",
+		why: "Notes, tasks, your calendar, dictation, meeting notes and AI in one folder on your computer. Free and open source, and your files stay plain notes you can open anywhere.",
 	},
 	design: {
 		app: "canva",
