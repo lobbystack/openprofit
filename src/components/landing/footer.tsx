@@ -14,6 +14,7 @@ const COLUMNS: [string, [string, string][]][] = [
 			["Changelog", "/changelog"],
 			["Blog", "/blog"],
 			["Apps", "/apps"],
+			["Alternatives", "/alternatives"],
 		],
 	],
 	[

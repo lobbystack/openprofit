@@ -29,6 +29,8 @@ import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as DotwellKnownSplatRouteImport } from './routes/[.]well-known/$'
+import { Route as AlternativesIndexRouteImport } from './routes/alternatives.index'
+import { Route as AlternativesToolRouteImport } from './routes/alternatives.$tool'
 import { Route as ApiConnectionsRouteImport } from './routes/api/connections'
 import { Route as ApiExportDotcsvRouteImport } from './routes/api/export[.]csv'
 import { Route as ApiJournalDotcsvRouteImport } from './routes/api/journal[.]csv'
@@ -172,6 +174,16 @@ const TermsRoute = TermsRouteImport.update({
 const DotwellKnownSplatRoute = DotwellKnownSplatRouteImport.update({
   id: '/.well-known/$',
   path: '/.well-known/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlternativesIndexRoute = AlternativesIndexRouteImport.update({
+  id: '/alternatives/',
+  path: '/alternatives/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlternativesToolRoute = AlternativesToolRouteImport.update({
+  id: '/alternatives/$tool',
+  path: '/alternatives/$tool',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiConnectionsRoute = ApiConnectionsRouteImport.update({
@@ -418,6 +430,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/$': typeof DotwellKnownSplatRoute
+  '/alternatives/$tool': typeof AlternativesToolRoute
   '/api/connections': typeof ApiConnectionsRoute
   '/api/export.csv': typeof ApiExportDotcsvRoute
   '/api/journal.csv': typeof ApiJournalDotcsvRoute
@@ -445,6 +458,7 @@ export interface FileRoutesByFullPath {
   '/oauth/register': typeof OauthRegisterRoute
   '/oauth/revoke': typeof OauthRevokeRoute
   '/oauth/token': typeof OauthTokenRoute
+  '/alternatives/': typeof AlternativesIndexRoute
   '/app/': typeof AppIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/data/': typeof DataIndexRoute
@@ -481,6 +495,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/$': typeof DotwellKnownSplatRoute
+  '/alternatives/$tool': typeof AlternativesToolRoute
   '/api/connections': typeof ApiConnectionsRoute
   '/api/export.csv': typeof ApiExportDotcsvRoute
   '/api/journal.csv': typeof ApiJournalDotcsvRoute
@@ -508,6 +523,7 @@ export interface FileRoutesByTo {
   '/oauth/register': typeof OauthRegisterRoute
   '/oauth/revoke': typeof OauthRevokeRoute
   '/oauth/token': typeof OauthTokenRoute
+  '/alternatives': typeof AlternativesIndexRoute
   '/app': typeof AppIndexRoute
   '/blog': typeof BlogIndexRoute
   '/data': typeof DataIndexRoute
@@ -548,6 +564,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/.well-known/$': typeof DotwellKnownSplatRoute
+  '/alternatives/$tool': typeof AlternativesToolRoute
   '/api/connections': typeof ApiConnectionsRoute
   '/api/export.csv': typeof ApiExportDotcsvRoute
   '/api/journal.csv': typeof ApiJournalDotcsvRoute
@@ -575,6 +592,7 @@ export interface FileRoutesById {
   '/oauth/register': typeof OauthRegisterRoute
   '/oauth/revoke': typeof OauthRevokeRoute
   '/oauth/token': typeof OauthTokenRoute
+  '/alternatives/': typeof AlternativesIndexRoute
   '/app/': typeof AppIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/data/': typeof DataIndexRoute
@@ -616,6 +634,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/$'
+    | '/alternatives/$tool'
     | '/api/connections'
     | '/api/export.csv'
     | '/api/journal.csv'
@@ -643,6 +662,7 @@ export interface FileRouteTypes {
     | '/oauth/register'
     | '/oauth/revoke'
     | '/oauth/token'
+    | '/alternatives/'
     | '/app/'
     | '/blog/'
     | '/data/'
@@ -679,6 +699,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/$'
+    | '/alternatives/$tool'
     | '/api/connections'
     | '/api/export.csv'
     | '/api/journal.csv'
@@ -706,6 +727,7 @@ export interface FileRouteTypes {
     | '/oauth/register'
     | '/oauth/revoke'
     | '/oauth/token'
+    | '/alternatives'
     | '/app'
     | '/blog'
     | '/data'
@@ -745,6 +767,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/.well-known/$'
+    | '/alternatives/$tool'
     | '/api/connections'
     | '/api/export.csv'
     | '/api/journal.csv'
@@ -772,6 +795,7 @@ export interface FileRouteTypes {
     | '/oauth/register'
     | '/oauth/revoke'
     | '/oauth/token'
+    | '/alternatives/'
     | '/app/'
     | '/blog/'
     | '/data/'
@@ -812,6 +836,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   DotwellKnownSplatRoute: typeof DotwellKnownSplatRoute
+  AlternativesToolRoute: typeof AlternativesToolRoute
   ApiConnectionsRoute: typeof ApiConnectionsRoute
   ApiExportDotcsvRoute: typeof ApiExportDotcsvRoute
   ApiJournalDotcsvRoute: typeof ApiJournalDotcsvRoute
@@ -829,6 +854,7 @@ export interface RootRouteChildren {
   OauthRegisterRoute: typeof OauthRegisterRoute
   OauthRevokeRoute: typeof OauthRevokeRoute
   OauthTokenRoute: typeof OauthTokenRoute
+  AlternativesIndexRoute: typeof AlternativesIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DataIndexRoute: typeof DataIndexRoute
   IntegrationsIndexRoute: typeof IntegrationsIndexRoute
@@ -981,6 +1007,20 @@ declare module '@tanstack/react-router' {
       path: '/.well-known/$'
       fullPath: '/.well-known/$'
       preLoaderRoute: typeof DotwellKnownSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alternatives/': {
+      id: '/alternatives/'
+      path: '/alternatives'
+      fullPath: '/alternatives/'
+      preLoaderRoute: typeof AlternativesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alternatives/$tool': {
+      id: '/alternatives/$tool'
+      path: '/alternatives/$tool'
+      fullPath: '/alternatives/$tool'
+      preLoaderRoute: typeof AlternativesToolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/connections': {
@@ -1383,6 +1423,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   DotwellKnownSplatRoute: DotwellKnownSplatRoute,
+  AlternativesToolRoute: AlternativesToolRoute,
   ApiConnectionsRoute: ApiConnectionsRoute,
   ApiExportDotcsvRoute: ApiExportDotcsvRoute,
   ApiJournalDotcsvRoute: ApiJournalDotcsvRoute,
@@ -1400,6 +1441,7 @@ const rootRouteChildren: RootRouteChildren = {
   OauthRegisterRoute: OauthRegisterRoute,
   OauthRevokeRoute: OauthRevokeRoute,
   OauthTokenRoute: OauthTokenRoute,
+  AlternativesIndexRoute: AlternativesIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   DataIndexRoute: DataIndexRoute,
   IntegrationsIndexRoute: IntegrationsIndexRoute,

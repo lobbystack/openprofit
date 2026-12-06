@@ -41,6 +41,11 @@ const BODY = [
 		"One page per app at /apps/<slug>, like this one for Dokploy, with its price, what it replaces, alternatives, the apps it works with and the posts that cover it",
 	),
 	`- App categories: ${[...CATEGORY_PAGE_IDS].map((c) => `[${CATEGORIES[c]}](${SITE_URL}${categoryPath(c)})`).join(", ")}`,
+	item(
+		"Alternatives",
+		"/alternatives",
+		"One page per tool, such as Supabase, Vercel or Clerk, comparing the apps that replace it on price, open source and self-hosting",
+	),
 	"",
 	"## Docs",
 	"",

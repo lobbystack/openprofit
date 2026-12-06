@@ -9,6 +9,8 @@ import { defineConfig } from "vite";
 
 const PRERENDER =
 	/^\/(|changelog|privacy|terms|cookies|security|integrations|blog|apps|(docs|integrations|compare|blog)\/[\w-]+|apps\/category\/[\w-]+|apps\/[\w-]+)\/?$/;
+// The /alternatives pages, kept apart so the two patterns stay easy to read.
+const PRERENDER_ALTERNATIVES = /^\/alternatives(\/[\w-]+)?\/?$/;
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
@@ -25,7 +27,8 @@ const config = defineConfig({
 			prerender: {
 				enabled: true,
 				crawlLinks: true,
-				filter: ({ path }) => PRERENDER.test(path),
+				filter: ({ path }) =>
+					PRERENDER.test(path) || PRERENDER_ALTERNATIVES.test(path),
 			},
 		}),
 		nitro({
