@@ -37,17 +37,34 @@ export async function rateFor(
 		const rate = await bankOfCanada(date, from);
 		if (rate) return rate;
 	}
-	const res = await fetch(
-		`https://api.frankfurter.dev/v1/${date}?base=${from}&symbols=${to}`,
-	);
-	if (!res.ok) throw new Error(`FX ${from}->${to} ${date}: ${res.status}`);
-	const json = (await res.json()) as { rates: Record<string, number> };
-	const rate = json.rates[to];
-	if (!rate) throw new Error(`FX ${from}->${to} ${date}: no rate`);
+	const rate = await ecbRate(date, from, to);
 	await db
 		.insert(schema.fxRates)
 		.values({ date, base: from, currency: to, rate })
 		.onConflictDoNothing();
+	return rate;
+}
+
+const FRANKFURTER = "https://api.frankfurter.dev/v1";
+
+// FX_FALLBACK_URL is a second host with Frankfurter's response shape, asked
+// only when Frankfurter is unreachable or answers 429 or 5xx. Unset by default.
+// Any other status, such as 404 for an unknown currency, is final.
+async function ecbRate(date: string, from: string, to: string) {
+	const fallback = process.env.FX_FALLBACK_URL?.trim().replace(/\/+$/, "");
+	const query = `${date}?base=${from}&symbols=${to}`;
+	let res: Response | undefined;
+	try {
+		res = await fetch(`${FRANKFURTER}/${query}`);
+	} catch (err) {
+		if (!fallback) throw err;
+	}
+	if (fallback && (!res || res.status === 429 || res.status >= 500))
+		res = await fetch(`${fallback}/${query}`);
+	if (!res?.ok) throw new Error(`FX ${from}->${to} ${date}: ${res?.status}`);
+	const json = (await res.json()) as { rates: Record<string, number> };
+	const rate = json.rates[to];
+	if (!rate) throw new Error(`FX ${from}->${to} ${date}: no rate`);
 	return rate;
 }
 

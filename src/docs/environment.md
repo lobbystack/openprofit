@@ -63,6 +63,14 @@ OpenProfit runs its scheduled jobs inside the server process:
 | --- | --- | --- |
 | `SYNC_SCHEDULER` | `on` | Set to `off` to stop the sync, weekly email and usage ping jobs, for example on a second instance that shares the database. The weekly email job runs hourly and sends to each workspace at the day and hour picked in **Settings**, in that workspace’s time zone |
 
+## Exchange rates
+
+Syncs convert each line at the ECB rate for its date, read from Frankfurter and cached in the database. Without a fallback, a sync that needs an uncached rate fails while Frankfurter is down and retries later:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `FX_FALLBACK_URL` | None | A second host, asked only when Frankfurter is unreachable or answers 429 or 5xx. It must serve Frankfurter’s `/{date}?base=&symbols=` shape: your own Frankfurter instance, or `https://allratestoday.com/api/compat/frankfurter`, which accepts 30 requests a minute per IP address, has a monthly limit and asks for a credit link where its rates are shown publicly |
+
 ## Public demo
 
 The demo at `/demo` shows the dashboard with sample numbers. Anyone can open it without signing in, and nobody can change it:
