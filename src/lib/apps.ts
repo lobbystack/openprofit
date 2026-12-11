@@ -2075,6 +2075,7 @@ export const APPS: App[] = [
 		posts: [
 			"best-free-productivity-apps",
 			"best-free-note-taking-apps-plain-files",
+			"free-notion-and-obsidian-alternative",
 		],
 		connects: false,
 	},
@@ -2098,7 +2099,10 @@ export const APPS: App[] = [
 		worksWith: [],
 		openSource: false,
 		selfHostable: false,
-		posts: ["best-free-productivity-apps"],
+		posts: [
+			"best-free-productivity-apps",
+			"free-notion-and-obsidian-alternative",
+		],
 		connects: false,
 	},
 	{
@@ -3907,7 +3911,7 @@ export const APPS: App[] = [
 		category: "office",
 		tags: ["local-first", "notes", "tasks", "ai"],
 		price: "Free",
-		replaces: [],
+		replaces: ["Notion", "Obsidian"],
 		worksWith: [],
 		openSource: true,
 		selfHostable: false,
@@ -3919,6 +3923,8 @@ export const APPS: App[] = [
 			"run-ai-locally-free-apps",
 			"best-free-note-taking-apps-plain-files",
 			"free-notes-tasks-app-with-ai-noura",
+			"free-notion-and-obsidian-alternative",
+			"free-all-in-one-productivity-app",
 		],
 		connects: false,
 	},
