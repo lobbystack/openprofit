@@ -1,86 +1,92 @@
 ---
-title: A free notes and tasks app with AI: noura.app
-description: noura.app is a free notes and tasks app with AI. Notes, project boards, a calendar and AI chat sit in one folder on your computer, and Claude Desktop or Cursor can connect to it.
-date: 2026-12-08
+title: A free AI note taking app with an agent: noura.app
+description: This free AI note taking app brings notes, tasks and an AI agent together. noura.app's agent writes tasks from your notes, runs on a schedule and keeps everything as plain files.
+date: 2026-12-11
 author: Raphael Morency
 ---
 
-# One free app for notes, tasks and AI
+# This free app brings notes, tasks and AI together
 
-<p class="post-hook">noura.app keeps all of it in one folder on your computer.</p>
+<p class="post-hook">noura.app gives you an AI agent that works right in your files.</p>
 
 <div class="post-logos">
 <span class="fill"><img src="/blog/logos/noura.png" alt="noura.app"></span>
 </div>
 
-noura.app is a free notes and tasks app with AI built in. It keeps your notes, task boards, calendar and AI chat in one folder on your computer, and every note is a file you can open in another app. The code is MIT open source, and you turn each feature on or off per folder. Facts from its README, checked December 8, 2026.
+noura.app is a free AI note taking app with an agent built in. Your notes, tasks and calendar live in one folder on your computer. Ask the agent to turn a meeting's open questions into tasks, and it writes them and sets the due dates. You approve each change. Facts from noura.app's own site and README, checked December 11, 2026.
 
-## What does noura.app do?
+## What does this free AI note taking app do?
 
 | Feature | What you get |
 |---|---|
 | Notes | A clean editor next to your PDFs and images |
-| Tasks and projects | Priorities, due dates and progress on project boards |
-| Calendar | Events and due tasks by month, week or day |
-| AI chat | Ten providers or local models, with every edit approved by you |
-| Your AI tools | Claude Desktop or Cursor reading and updating your workspace |
-| Plugins | Features you switch on per folder, or write yourself |
+| Tasks and calendar | Priorities and due dates on project boards, with every due date on your calendar |
+| An AI agent | Reads your notes, writes tasks and sets due dates |
+| Your whole workspace | Ten AI providers or a local model, with you approving each change |
+| Agents on autopilot | Agents that run on a schedule or after a meeting |
+| Plain files | Notes, tasks, agents and chats you can open in any app |
 
-Download it from [noura.app](https://noura.app). It costs nothing.
+Download it from [noura.app](https://noura.app). It's free and MIT open source.
 
 ## noura.app for notes
 
 ![noura.app's notes editor, with a PDF open beside a note](/blog/free-notes-tasks-app-with-ai-noura/notes.webp)
 
-Write in a clean editor, right next to your PDFs and images. Every note is a plain file you can open in any other app, even without noura.app.
+Write in a clean editor, right next to your PDFs and images. Every note is a plain file in a folder you choose, and those are the same files the AI works on.
 
-That makes the folder yours to keep. If you ever leave, your notes are already where you left them.
-
-## noura.app for tasks and projects
+## noura.app for tasks and your calendar
 
 ![noura.app's task boards](/blog/free-notes-tasks-app-with-ai-noura/tasks.webp)
 
-Track priorities, due dates and progress on project boards that link back to your notes. Tasks and notes live in the same folder, so nothing gets lost between apps.
-
-## noura.app for your calendar
+Give tasks priorities and due dates, and group them on project boards that link back to your notes. Every due date lands on your calendar by itself, whether you set it in Tasks or the AI did.
 
 ![noura.app's calendar](/blog/free-notes-tasks-app-with-ai-noura/calendar.webp)
 
-See your events and due tasks by month, week or day. The calendar sits in the same folder as the notes and projects those dates belong to.
+## An AI agent that acts on your notes
 
-## noura.app for AI chat
+![noura.app's AI agent turning a note's open questions into a task](/blog/free-notes-tasks-app-with-ai-noura/agent.webp)
 
-![noura.app's AI chat](/blog/free-notes-tasks-app-with-ai-noura/ai-chat.webp)
+Type "Turn the open questions in Website relaunch into tasks." The agent reads the note, sees that an existing task already covers the analytics question, adds a new one for the shop redirects and sets it due Monday.
 
-Ask AI about your whole workspace, using any of ten providers or a local model. The AI proposes edits, and you approve each one before it touches a file.
+The new task shows up on your boards and your calendar like any task you wrote yourself.
 
-Pair it with a local model through Ollama and the whole setup runs on your computer for free.
+## An AI agent that sees your whole workspace
 
-## noura.app for your other AI tools
+![noura.app's AI chat listing what's left before a launch](/blog/free-notes-tasks-app-with-ai-noura/ai-chat.webp)
 
-![noura.app connected to AI tools](/blog/free-notes-tasks-app-with-ai-noura/ai-tools.webp)
+The agent reads your notes, tasks and projects, so a question like "What's left before the website relaunch?" gets an answer built from your own lists, with late and due-today items called out.
 
-Connect Claude Desktop or Cursor, and they can read and update your notes, tasks and calendar. They use the same tools you do, so the folder stays the single source of truth.
+By default you approve each change before it writes to a file. Pick any of ten cloud AI providers, or run a local model through Ollama.
 
-## noura.app plugins
+## Agents on autopilot
 
-![noura.app's plugin settings](/blog/free-notes-tasks-app-with-ai-noura/plugins.webp)
+![noura.app's page on Orbs, agents you define in plain files](/blog/free-notes-tasks-app-with-ai-noura/orbs.webp)
 
-Turn each feature on or off per folder, dictation and meeting notes included.
+An Orb is an agent you describe in a file in your workspace. Schedule it for weekdays at 8:30, or have it run after a meeting is transcribed.
 
-You can also write your own plugin in TypeScript or Rust. The app is free and open source under the MIT license.
+Each Orb gets only the tools its file lists, such as reading notes, listing tasks and creating tasks. A morning Orb can only do what you wrote down for it.
+
+## Plain files
+
+![noura.app's file tree of folders and notes](/blog/free-notes-tasks-app-with-ai-noura/plain-files.webp)
+
+Notes, tasks, agents and chats all stay plain files in a folder on your computer. You can read them in any other app, even without noura.app.
+
+That keeps the folder yours. If you ever leave, everything is already where you left it.
 
 ## Common questions
 
-**What is noura.app?** A free, open-source app that holds your notes, tasks, projects, calendar and AI in one folder on your computer.
+**What is noura.app?** A free, open-source app that brings your notes, tasks, calendar and an AI agent together in one folder on your computer.
 
 **Is noura.app free?** Yes. It's free and MIT open source.
 
-**Where does noura.app keep my notes?** In a folder on your computer, as plain files you can open in any other app.
+**What can the AI agent do?** It reads your notes, tasks and projects, then creates or updates tasks and sets due dates. You approve each change before it writes to a file.
 
-**Which AI does noura.app work with?** Ten providers, plus local models through Ollama. You approve each edit before it touches a file.
+**What are Orbs?** Agents you describe in a file in your workspace. They run on a schedule, such as weekdays at 8:30, or after a meeting is transcribed, with only the tools the file lists.
 
-**Can Claude Desktop or Cursor use my notes?** Yes. Connect either one, and it can read and update your notes, tasks and calendar through the same tools you use.
+**Which AI does noura.app work with?** Ten cloud providers, plus local models through Ollama.
+
+**Where does noura.app keep my notes?** In a folder on your computer, as plain files you can open in any other app. Your tasks, agents and chats are plain files too.
 
 ## See every cost in one place
 
