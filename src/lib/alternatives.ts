@@ -496,6 +496,50 @@ export const REPLACED_TOOLS: ReplacedTool[] = [
 			},
 		],
 	},
+	{
+		slug: "notion",
+		name: "Notion",
+		aliases: ["Notion"],
+		keyword: "notion alternative",
+		title: "Notion alternative: 3 free and open-source picks",
+		description:
+			"A free Notion alternative for your notes and docs: noura.app, AFFiNE and Docmost, all open source, compared with Notion's Plus plan at $10 a seat a month.",
+		h1: "3 free Notion alternatives",
+		intro:
+			"The Notion alternatives below are noura.app, AFFiNE and Docmost, and all three are open source. noura.app keeps notes, tasks and a calendar as plain files on your computer, AFFiNE adds whiteboards with a free plan for up to 3 members, and Docmost is a team wiki you host yourself. Notion's Plus plan costs $10 a seat a month.",
+		cost: "Notion's Plus plan costs $10 a seat a month, billed yearly, and Business costs $20 a seat, which full Notion AI and AI meeting notes need.",
+		alternatives: [
+			{
+				app: "noura",
+				post: "free-notion-and-obsidian-alternative",
+				why: "noura.app starts from a folder instead of nested pages, and every note, task and project is a plain file, so there is nothing to export. Tasks, projects, a calendar and meeting transcription are built in, and the app is free and MIT open source.",
+			},
+			{
+				app: "affine",
+				post: "free-photoshop-premiere-notion-alternatives",
+				why: "AFFiNE puts docs, whiteboards and databases in one open-source workspace, and your notes stay on your device. The free plan syncs 10 GB to the cloud for up to 3 members.",
+			},
+			{
+				app: "docmost",
+				post: "replace-6-subscriptions-self-hosted-apps",
+				why: "Docmost is a shared wiki your team edits together in real time, with Excalidraw and Draw.io built in. It imports your pages from Notion, and it's free when you host it yourself.",
+			},
+		],
+		faq: [
+			{
+				q: "What is the best free Notion alternative?",
+				a: "noura.app, AFFiNE and Docmost are all free and open source. noura.app suits notes, tasks and a calendar in plain files on your computer, AFFiNE suits docs with whiteboards, and Docmost suits a team wiki you host.",
+			},
+			{
+				q: "Is there an open-source Notion alternative?",
+				a: "Yes. noura.app is MIT licensed, AFFiNE's editor is open source, and Docmost is open source and self-hosted.",
+			},
+			{
+				q: "How much does Notion cost?",
+				a: "Notion is free for personal use. Plus costs $10 a seat a month and Business $20 a seat, billed yearly.",
+			},
+		],
+	},
 ];
 
 export const REPLACED_TOOL_BY_SLUG = new Map(
