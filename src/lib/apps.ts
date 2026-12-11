@@ -3901,9 +3901,9 @@ export const APPS: App[] = [
 		screenshot: "/blog/free-offline-apps-keep-data-on-your-computer/noura.webp",
 		summary:
 			"Notes, tasks, projects, calendar, dictation, meeting transcription and AI in one folder on your computer.",
-		tagline: "a free, local-first workspace for notes, tasks and AI",
+		tagline: "a free, local-first workspace for notes, tasks and an AI agent",
 		about:
-			"Noura puts your notes, tasks, projects, calendar, dictation, meeting transcription and AI in one folder on your computer. Your files stay plain notes you can open in any other app. It's free and MIT open source, with optional end-to-end encrypted sync.",
+			"Noura puts your notes, tasks, projects, calendar, dictation, meeting transcription and AI in one folder on your computer. Its AI is an agent that reads your workspace, writes tasks and sets due dates, and you approve each change. You can also describe agents in a file that run on a schedule or after a meeting. Your files stay plain notes you can open in any other app. It's free and MIT open source, with optional end-to-end encrypted sync.",
 		category: "office",
 		tags: ["local-first", "notes", "tasks", "ai"],
 		price: "Free",
