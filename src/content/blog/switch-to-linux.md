@@ -1,6 +1,6 @@
 ---
 title: Switch to Linux in 2026: AI, Office files and apps
-description: Should you switch to Linux? Claude Code and Codex fix errors for you, WordCraft, GridCraft and DeckCraft open Office files, Flathub installs apps and Nextcloud syncs files.
+description: Should you switch to Linux? Claude Code and Codex fix errors for you, WordCraft, GridCraft and DeckCraft open Office files, Flathub installs apps, LocalSend and Nextcloud move your files.
 date: 2026-12-12
 author: Raphael Morency
 ---
@@ -16,10 +16,11 @@ author: Raphael Morency
 <span class="fill"><img src="/blog/logos/gridcraft.webp" alt="GridCraft"></span>
 <span class="fill"><img src="/blog/logos/deckcraft.webp" alt="DeckCraft"></span>
 <span class="fill"><img src="/blog/logos/flathub.png" alt="Flathub"></span>
+<span class="fill"><img src="/blog/logos/localsend.png" alt="LocalSend"></span>
 <span class="fill"><img src="/blog/logos/nextcloud.png" alt="Nextcloud"></span>
 </div>
 
-Should you switch to Linux? If you use AI, yes: Claude Code and Codex run the commands and fix problems for you. WordCraft, GridCraft and DeckCraft open your Word, Excel and PowerPoint files, Flathub installs apps like Spotify and Discord, and Nextcloud syncs your files with your phone. All of it is free to start.
+Should you switch to Linux? If you use AI, yes: Claude Code and Codex run the commands and fix problems for you. WordCraft, GridCraft and DeckCraft open your Word, Excel and PowerPoint files, Flathub installs apps like Spotify and Discord, LocalSend sends files to your phone like AirDrop, and Nextcloud syncs your files. All of it is free to start.
 
 ## What does it take to switch to Linux?
 
@@ -28,6 +29,7 @@ Should you switch to Linux? If you use AI, yes: Claude Code and Codex run the co
 | Fixing errors and settings | [Claude Code](https://claude.com/product/claude-code) and [Codex](https://openai.com/codex/) | Claude plan or ChatGPT plan | Searching forums |
 | Documents, spreadsheets, slides | [WordCraft, GridCraft and DeckCraft](https://getartcraft.com/apps) | Free, open source | Microsoft Office |
 | Installing apps | [Flathub](https://flathub.org/) | Free | The Windows app hunt |
+| Sending files to your phone | [LocalSend](https://localsend.org/) | Free, open source | AirDrop |
 | Files, calendar and contacts | [Nextcloud](https://nextcloud.com/) | Free and open source when you host it | Google Drive and OneDrive |
 
 ## Claude Code and Codex, so you never get stuck
@@ -53,6 +55,14 @@ They're native apps built in Rust, free and open source, with installers for Lin
 [Flathub](https://flathub.org/) calls itself the app store for Linux, and most distros use it. Its popular apps include Spotify, Discord, Google Chrome and Steam, each installed in one click.
 
 Two caveats. Spotify's Flathub package is community-provided. Microsoft Teams has no official Linux app, but an unofficial client, Teams for Linux, is on Flathub.
+
+## LocalSend, instead of AirDrop
+
+![LocalSend's website](/blog/switch-to-linux/localsend.webp)
+
+AirDrop is the thing Mac users miss most, and it only works between Apple devices. [LocalSend](https://localsend.org/) does the same job between your Linux PC and any iPhone or Android phone. Files go straight over your Wi-Fi, with no account, no login and no internet connection.
+
+It's free and open source, on Linux, Windows, macOS, Android and iOS, and 35 million people have downloaded it.
 
 ## Nextcloud, instead of Google Drive and OneDrive
 

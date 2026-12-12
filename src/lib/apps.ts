@@ -4006,7 +4006,7 @@ export const APPS: App[] = [
 		worksWith: [],
 		openSource: true,
 		selfHostable: false,
-		posts: ["free-offline-apps-keep-data-on-your-computer"],
+		posts: ["free-offline-apps-keep-data-on-your-computer", "switch-to-linux"],
 		connects: false,
 	},
 	{
@@ -5724,6 +5724,7 @@ export const LISTS: AppList[] = [
 			"gridcraft",
 			"deckcraft",
 			"flathub",
+			"localsend",
 			"nextcloud",
 		],
 	},
