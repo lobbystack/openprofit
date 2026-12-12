@@ -3837,7 +3837,7 @@ export const APPS: App[] = [
 		worksWith: [],
 		openSource: true,
 		selfHostable: true,
-		posts: ["free-photoshop-premiere-notion-alternatives", "switch-to-linux"],
+		posts: ["free-photoshop-premiere-notion-alternatives"],
 		connects: false,
 	},
 	{
@@ -3957,6 +3957,7 @@ export const APPS: App[] = [
 			"free-notes-tasks-app-with-ai-noura",
 			"free-notion-and-obsidian-alternative",
 			"free-all-in-one-productivity-app",
+			"switch-to-linux",
 		],
 		connects: false,
 	},
@@ -5720,12 +5721,12 @@ export const LISTS: AppList[] = [
 		apps: [
 			"claude-code",
 			"codex",
+			"noura",
 			"wordcraft",
 			"gridcraft",
 			"deckcraft",
 			"flathub",
 			"localsend",
-			"nextcloud",
 		],
 	},
 	{

@@ -1,6 +1,6 @@
 ---
 title: Switch to Linux in 2026: AI, Office files and apps
-description: Should you switch to Linux? Claude Code and Codex fix errors for you, WordCraft, GridCraft and DeckCraft open Office files, Flathub installs apps, LocalSend and Nextcloud move your files.
+description: Should you switch to Linux? Claude Code and Codex fix errors for you, Noura.app runs your notes and tasks, the Craft Apps open Office files and Flathub installs apps.
 date: 2026-12-12
 author: Raphael Morency
 ---
@@ -12,25 +12,25 @@ author: Raphael Morency
 <div class="post-logos">
 <span><img src="/blog/logos/claude.svg" alt="Claude Code"></span>
 <span><img class="logo-light" src="/blog/logos/codex.svg" alt="Codex"><img class="logo-dark" src="/blog/logos/codex-dark.svg" alt=""></span>
+<span class="fill"><img src="/blog/logos/noura.png" alt="Noura.app"></span>
 <span class="fill"><img src="/blog/logos/wordcraft.webp" alt="WordCraft"></span>
 <span class="fill"><img src="/blog/logos/gridcraft.webp" alt="GridCraft"></span>
 <span class="fill"><img src="/blog/logos/deckcraft.webp" alt="DeckCraft"></span>
 <span class="fill"><img src="/blog/logos/flathub.png" alt="Flathub"></span>
 <span class="fill"><img src="/blog/logos/localsend.png" alt="LocalSend"></span>
-<span class="fill"><img src="/blog/logos/nextcloud.png" alt="Nextcloud"></span>
 </div>
 
-Should you switch to Linux? If you use AI, yes: Claude Code and Codex run the commands and fix problems for you. WordCraft, GridCraft and DeckCraft open your Word, Excel and PowerPoint files, Flathub installs apps like Spotify and Discord, LocalSend sends files to your phone like AirDrop, and Nextcloud syncs your files. All of it is free to start.
+Should you switch to Linux? If you use AI, yes: Claude Code and Codex run the commands and fix problems for you. Noura.app keeps your notes, calendar, tasks and sync in one app. WordCraft, GridCraft and DeckCraft open your Word, Excel and PowerPoint files, Flathub installs apps like Spotify and Discord and LocalSend sends files to your phone like AirDrop. All of it is free to start.
 
 ## What does it take to switch to Linux?
 
 | Job | Tool | Cost | Instead of |
 |---|---|---|---|
 | Fixing errors and settings | [Claude Code](https://claude.com/product/claude-code) and [Codex](https://openai.com/codex/) | Claude plan or ChatGPT plan | Searching forums |
+| Notes, calendar, tasks and sync | [Noura.app](https://noura.app) | Free, open source | |
 | Documents, spreadsheets, slides | [WordCraft, GridCraft and DeckCraft](https://getartcraft.com/apps) | Free, open source | Microsoft Office |
 | Installing apps | [Flathub](https://flathub.org/) | Free | The Windows app hunt |
 | Sending files to your phone | [LocalSend](https://localsend.org/) | Free, open source | AirDrop |
-| Files, calendar and contacts | [Nextcloud](https://nextcloud.com/) | Free and open source when you host it | Google Drive and OneDrive |
 
 ## Claude Code and Codex, so you never get stuck
 
@@ -39,6 +39,14 @@ Should you switch to Linux? If you use AI, yes: Claude Code and Codex run the co
 The old fear about Linux is the terminal: one error and you're reading forum threads at midnight. [Claude Code](https://claude.com/product/claude-code) and [Codex](https://openai.com/codex/) take that job. You describe the problem in plain words, and they run the commands, fix it and tell you what they changed.
 
 Claude Code works in the terminal with your command line tools, and it runs on Linux, macOS and Windows. Codex runs in ChatGPT, in your editor and in the terminal, and it can use computer and browser tools. Both are agents you can ask about a broken driver, a setting you can't find or an install that failed.
+
+## Noura.app, your all-in-one productivity app
+
+![Noura.app's website](/blog/switch-to-linux/noura.webp)
+
+[Noura.app](https://noura.app) is an all-in-one productivity app: notes, calendar, tasks and sync in one place. Your notes, tasks and projects stay plain files in a folder on your computer, and you can open them in any other app.
+
+It's free and MIT open source, with installers for Linux, macOS and Windows. Optional end-to-end encrypted sync keeps your devices in step, with a free plan for up to 4 people.
 
 ## WordCraft, GridCraft and DeckCraft, instead of Microsoft Office
 
@@ -64,14 +72,6 @@ AirDrop is the thing Mac users miss most, and it only works between Apple device
 
 It's free and open source, on Linux, Windows, macOS, Android and iOS, and 35 million people have downloaded it.
 
-## Nextcloud, instead of Google Drive and OneDrive
-
-![Nextcloud's website](/blog/switch-to-linux/nextcloud.webp)
-
-[Nextcloud](https://nextcloud.com/) syncs your files between your Linux PC and your phone, with desktop and mobile clients. It adds a calendar, contacts and mail, and tasks through the Nextcloud Tasks app.
-
-It's open source, and it's free when you host it yourself. You decide where your files live instead of renting space from Google or Microsoft.
-
 ## Common questions
 
 **Should I switch to Linux?** If you use AI, it's a good time. Claude Code and Codex fix errors for you, the Craft Apps open your Office files and Flathub installs your everyday apps.
@@ -82,7 +82,7 @@ It's open source, and it's free when you host it yourself. You decide where your
 
 **Do I need to know the terminal?** No. Claude Code and Codex run the commands for you and tell you what they changed.
 
-**What replaces Google Drive on Linux?** Nextcloud. It syncs files with desktop and mobile clients, and adds a calendar and contacts.
+**Is there an all-in-one productivity app for Linux?** Yes. Noura.app puts your notes, calendar, tasks and sync in one free, open-source app, with plain files on your computer.
 
 ## See every cost in one place
 
