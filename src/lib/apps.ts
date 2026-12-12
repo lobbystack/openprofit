@@ -930,7 +930,11 @@ export const APPS: App[] = [
 		worksWith: ["railway", "resend", "posthog", "polar"],
 		openSource: false,
 		selfHostable: false,
-		posts: ["saas-tech-stack", "add-ai-receptionist-to-your-app"],
+		posts: [
+			"saas-tech-stack",
+			"add-ai-receptionist-to-your-app",
+			"switch-to-linux",
+		],
 		connects: false,
 	},
 	{
@@ -954,7 +958,11 @@ export const APPS: App[] = [
 		worksWith: ["dioxus", "turso", "axum-session-auth", "bacon"],
 		openSource: true,
 		selfHostable: false,
-		posts: ["open-source-projects-written-in-rust", "rust-vibe-coding-stack"],
+		posts: [
+			"open-source-projects-written-in-rust",
+			"rust-vibe-coding-stack",
+			"switch-to-linux",
+		],
 		connects: false,
 	},
 	{
@@ -2481,7 +2489,7 @@ export const APPS: App[] = [
 		worksWith: ["wordcraft", "gridcraft", "designcraft"],
 		openSource: true,
 		selfHostable: false,
-		posts: ["microsoft-office-alternatives"],
+		posts: ["microsoft-office-alternatives", "switch-to-linux"],
 		connects: false,
 	},
 	{
@@ -3106,7 +3114,7 @@ export const APPS: App[] = [
 		worksWith: ["wordcraft", "deckcraft", "designcraft"],
 		openSource: true,
 		selfHostable: false,
-		posts: ["microsoft-office-alternatives"],
+		posts: ["microsoft-office-alternatives", "switch-to-linux"],
 		connects: false,
 	},
 	{
@@ -3785,6 +3793,30 @@ export const APPS: App[] = [
 		connects: false,
 	},
 	{
+		slug: "flathub",
+		name: "Flathub",
+		url: "https://flathub.org/",
+		logo: {
+			light: "/blog/logos/flathub.png",
+			fill: true,
+		},
+		screenshot: "/blog/switch-to-linux/flathub-popular.webp",
+		summary:
+			"The app store for Linux, with Spotify, Discord, Google Chrome and Steam a click away.",
+		tagline: "the app store for Linux",
+		about:
+			"Flathub calls itself the app store for Linux, and most distros use it. Its popular apps include Spotify, Discord, Google Chrome and Steam, each installed in one click. Spotify's package is community-provided, and Microsoft Teams is there only as an unofficial client.",
+		category: "dev-tools",
+		tags: ["linux", "app-store"],
+		price: "Free",
+		replaces: [],
+		worksWith: ["nextcloud"],
+		openSource: true,
+		selfHostable: false,
+		posts: ["switch-to-linux"],
+		connects: false,
+	},
+	{
 		slug: "nextcloud",
 		name: "Nextcloud",
 		url: "https://nextcloud.com/",
@@ -3801,11 +3833,11 @@ export const APPS: App[] = [
 			"Nextcloud stores, syncs and shares your files on a server you control, with calendar, contacts and online docs built in. It's free and open source, in place of Dropbox.",
 		category: "office",
 		tags: ["file-storage", "self-hosted", "homelab"],
-		replaces: ["Dropbox"],
+		replaces: ["Dropbox", "Google Drive", "OneDrive"],
 		worksWith: [],
 		openSource: true,
 		selfHostable: true,
-		posts: ["free-photoshop-premiere-notion-alternatives"],
+		posts: ["free-photoshop-premiere-notion-alternatives", "switch-to-linux"],
 		connects: false,
 	},
 	{
@@ -5035,7 +5067,7 @@ export const APPS: App[] = [
 		worksWith: ["gridcraft", "deckcraft", "designcraft"],
 		openSource: true,
 		selfHostable: false,
-		posts: ["microsoft-office-alternatives"],
+		posts: ["microsoft-office-alternatives", "switch-to-linux"],
 		connects: false,
 	},
 	{
@@ -5679,6 +5711,22 @@ export type AppList = {
 };
 
 export const LISTS: AppList[] = [
+	{
+		slug: "switch-to-linux",
+		group: "home",
+		label: "Switch to Linux",
+		title: "If you use AI, there's never been a better time to switch to Linux",
+		hook: "The tools that make Linux easy in 2026.",
+		apps: [
+			"claude-code",
+			"codex",
+			"wordcraft",
+			"gridcraft",
+			"deckcraft",
+			"flathub",
+			"nextcloud",
+		],
+	},
 	{
 		slug: "best-free-productivity-apps",
 		group: "business",
